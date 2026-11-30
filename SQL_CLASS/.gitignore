@@ -1,0 +1,13 @@
+# system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Word / Excel lock files while a document is open
+~$*
+
+# local exports and backups
+*.bak
+*_backup.sql

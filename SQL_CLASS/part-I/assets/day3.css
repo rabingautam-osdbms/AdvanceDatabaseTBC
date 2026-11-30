@@ -1,0 +1,86 @@
+/* ============================================================
+   Day 3 add-on: AI-assisted ER design and ER -> SQL.
+   Loaded after theme.css, day1.css and er.css.
+   Adds chat mock-ups, prompt anatomy, tool cards, table cards,
+   "good vs bad" panels and rule badges.
+   ============================================================ */
+
+.reveal section[data-part="5"] { --pc: #38bdf8; }
+
+/* ---------- chat mock-up ---------- */
+.reveal .chat { background: #0a1030; border: 1px solid rgba(148,163,255,.25); border-radius: 18px; overflow: hidden; box-shadow: 0 26px 54px -26px rgba(0,0,0,.9); text-align: left; }
+.reveal .chat .cbar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #111a45; border-bottom: 1px solid var(--hair); font: 600 13px var(--sans); color: #aab4d4; }
+.reveal .chat .cbar i { width: 9px; height: 9px; border-radius: 50%; background: #34d399; display: inline-block; }
+.reveal .chat .cbody { padding: 14px 16px; display: grid; gap: 12px; }
+.reveal .chat .msg { display: grid; gap: 4px; }
+.reveal .chat .msg .who { font: 700 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.reveal .chat .msg.user { justify-items: end; }
+.reveal .chat .msg.user .who { color: #67e8f9; }
+.reveal .chat .msg.ai .who { color: #c4b5fd; }
+.reveal .chat .bub { max-width: 94%; padding: 11px 15px; border-radius: 16px; font: 500 15.5px/1.5 var(--sans); color: #eef2ff; }
+.reveal .chat .msg.user .bub { background: linear-gradient(135deg, #1d4ed8, #6d28d9); border-bottom-right-radius: 5px; }
+.reveal .chat .msg.ai .bub { background: #17205a; border: 1px solid rgba(148,163,255,.2); border-bottom-left-radius: 5px; }
+.reveal .chat .bub b { color: #fff; }
+.reveal .chat .bub .k { font-weight: 800; letter-spacing: .04em; }
+.reveal .chat .bub pre { margin: 0; background: transparent; box-shadow: none; width: auto; font: 500 12.5px/1.5 var(--mono); color: #dbe4ff; white-space: pre; }
+.reveal .chat.sm .bub { font-size: 14px; padding: 9px 13px; }
+
+/* ---------- prompt anatomy ---------- */
+.reveal .pa { display: grid; gap: 8px; }
+.reveal .pa .row { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: stretch; }
+.reveal .pa .lab { display: flex; align-items: center; justify-content: center; border-radius: 12px; font: 800 14px var(--sans); letter-spacing: .08em; color: #06131f; padding: 8px 6px; text-align: center; }
+.reveal .pa .txt { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 8px 14px; font: 500 16px/1.45 var(--sans); color: var(--ink-dim); }
+.reveal .pa .txt b { color: var(--ink); }
+.reveal .pa .r1 .lab { background: #a78bfa; } .reveal .pa .r2 .lab { background: #22d3ee; } .reveal .pa .r3 .lab { background: #34d399; }
+.reveal .pa .r4 .lab { background: #fbbf24; } .reveal .pa .r5 .lab { background: #f472b6; } .reveal .pa .r6 .lab { background: #fb923c; }
+
+/* ---------- good vs bad ---------- */
+.reveal .gb { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.reveal .gb > div { border-radius: 16px; padding: 12px 16px 14px; border: 1.5px solid; }
+.reveal .gb .bad { border-color: rgba(251,113,133,.55); background: rgba(251,113,133,.07); }
+.reveal .gb .good { border-color: rgba(52,211,153,.55); background: rgba(52,211,153,.07); }
+.reveal .gb h4 { font: 800 14px var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
+.reveal .gb .bad h4 { color: #fda4af; } .reveal .gb .good h4 { color: #6ee7b7; }
+.reveal .gb p { font: 500 16px/1.45 var(--sans); color: var(--ink); margin: 0; }
+.reveal .gb .note { font-size: 13.5px; color: var(--ink-dim); margin-top: 6px; }
+
+/* ---------- tool cards ---------- */
+.reveal .tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.reveal .tcol { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 12px 14px 14px; }
+.reveal .tcol > h3 { font-family: var(--display); font-size: 20px; margin: 0 0 8px; color: var(--ink); }
+.reveal .tcol > h3 small { display: block; font: 500 13px var(--sans); color: var(--ink-faint); margin-top: 2px; }
+.reveal .tool { display: grid; grid-template-columns: 34px 1fr; gap: 2px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--hair); }
+.reveal .tool:first-of-type { border-top: 0; }
+.reveal .tool .ti { grid-row: span 2; font-size: 24px; text-align: center; }
+.reveal .tool b { font: 700 16px var(--sans); color: var(--ink); }
+.reveal .tool span { font: 500 13px var(--sans); color: var(--ink-dim); }
+.reveal .tool code { font: 600 12.5px var(--mono); color: #67e8f9; background: transparent; padding: 0; }
+
+/* ---------- table cards ---------- */
+.reveal .tc3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.reveal .tcard { background: #0c1336; border: 1px solid rgba(148,163,255,.24); border-radius: 12px; overflow: hidden; }
+.reveal .tcard h5 { margin: 0; padding: 6px 12px; background: #17225f; font: 700 14.5px var(--mono); color: #e9fbff; text-transform: none; letter-spacing: 0; }
+.reveal .tcard ul { list-style: none; margin: 0; padding: 4px 0 5px; }
+.reveal .tcard li { margin: 0; padding: 1.5px 12px; font: 500 12.8px/1.45 var(--mono); color: #dbe4ff; display: flex; gap: 8px; }
+.reveal .tcard li i { font-style: normal; font-weight: 800; font-size: 10.5px; width: 34px; flex: 0 0 34px; text-align: left; padding-top: 1px; }
+.reveal .tcard li i.pk { color: #fbbf24; } .reveal .tcard li i.fk { color: #f9a8d4; } .reveal .tcard li i.uk { color: #67e8f9; }
+
+/* ---------- rule badge + arrows ---------- */
+.reveal .rule { display: inline-flex; align-items: center; gap: 8px; font: 800 14px var(--sans); letter-spacing: .06em; padding: 5px 13px; border-radius: 999px; background: color-mix(in srgb, var(--pc) 16%, transparent); border: 1.5px solid var(--pc); color: var(--ink); }
+.reveal .rule b { color: var(--pc); }
+.reveal .bigarrow { text-align: center; font-size: 34px; color: var(--pc); line-height: 1; margin: 6px 0; }
+.reveal .tinyflow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font: 600 15px var(--sans); color: var(--ink-dim); }
+.reveal .tinyflow span.bx { background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 5px 11px; color: var(--ink); }
+.reveal .tinyflow span.ar { color: var(--pc); font-weight: 800; }
+
+/* sql highlight tweak so comments are readable */
+.reveal .sqlwin pre code .hljs-comment { color: #8b96c2; font-style: italic; }
+.reveal .sqlwin.xs pre { font-size: 12px; line-height: 1.45; }
+.reveal .sqlwin .bar .kb { color: var(--lab); }
+.reveal .miss { color: #fda4af; font-weight: 700; }
+.reveal .okc  { color: #6ee7b7; font-weight: 700; }
+.reveal ol.chk { list-style: none; counter-reset: ck; margin: 0; padding: 0; display: grid; gap: 7px; }
+.reveal ol.chk li { counter-increment: ck; position: relative; margin: 0; padding: 7px 12px 7px 46px; font: 500 16px/1.4 var(--sans); color: var(--ink-dim); background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; }
+.reveal ol.chk li::before { content: counter(ck); position: absolute; left: 12px; top: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--mono); color: #06131f; background: var(--pc); }
+.reveal ol.chk li b { color: var(--ink); }
+.reveal ol.chk.two { grid-template-columns: 1fr 1fr; }

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — Part I · Design it, build it, prove it</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+<link rel="stylesheet" href="assets/er.css">
+<link rel="stylesheet" href="assets/day3.css">
+<link rel="stylesheet" href="assets/nov18.css">
+<link rel="stylesheet" href="assets/part1.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 ─────────────────────────────────────────────── TITLE -->
+<section data-label="Welcome" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(34,211,238,.13), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases · Part I</p>
+      <h1>Design it. Build it.<br><span class="grad">Prove it.</span></h1>
+      <p class="sub">The skills behind portfolio Task 1: normalise a spreadsheet to 3NF, draw the ER diagram, import and back up a large MySQL database, find and test constraints, change data safely with DDL, DML and TCL, write report queries, and capture the evidence a marker needs.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>🧾 <b>Kirana bill sheet</b> (design)</span><span>🏦 <b>sajilo_practice</b> (build · prove)</span><span>▶ every query here was run</span></div>
+    </div>
+    <div class="hero-art"><svg class="ersvg" viewBox="0 0 500 540" role="img" aria-label="Design, build and prove: sheet, 3NF tables, ER diagram, MySQL, evidence"><defs><radialGradient id="hg1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".18"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><circle cx="250" cy="270" r="230" fill="url(#hg1)"/><path d="M120,70 L330,150" stroke="#22d3ee" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 7" class="flow-dash"/><path d="M330,150 L140,270" stroke="#a78bfa" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 7" class="flow-dash"/><path d="M140,270 L350,370" stroke="#34d399" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 7" class="flow-dash"/><path d="M350,370 L150,470" stroke="#f472b6" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 7" class="flow-dash"/><rect x="28" y="36" width="184" height="68" rx="16" fill="#101a4a" stroke="#fbbf24" stroke-width="2"/><text class="tn" x="58.0" y="70.0" text-anchor="middle" dominant-baseline="central" style="font-size:26px">🧾</text><text class="te" x="86.0" y="59.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:17px">sheet</text><text class="mono" x="86.0" y="83.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">0NF</text><rect x="238" y="116" width="184" height="68" rx="16" fill="#101a4a" stroke="#22d3ee" stroke-width="2"/><text class="tn" x="268.0" y="150.0" text-anchor="middle" dominant-baseline="central" style="font-size:26px">🧩</text><text class="te" x="296.0" y="139.0" text-anchor="start" dominant-baseline="central" style="fill:#22d3ee;font-size:17px">tables</text><text class="mono" x="296.0" y="163.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">3NF</text><rect x="48" y="236" width="184" height="68" rx="16" fill="#101a4a" stroke="#a78bfa" stroke-width="2"/><text class="tn" x="78.0" y="270.0" text-anchor="middle" dominant-baseline="central" style="font-size:26px">🗺️</text><text class="te" x="106.0" y="259.0" text-anchor="start" dominant-baseline="central" style="fill:#a78bfa;font-size:17px">ER diagram</text><text class="mono" x="106.0" y="283.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">PK · FK · 1:N</text><rect x="258" y="336" width="184" height="68" rx="16" fill="#101a4a" stroke="#34d399" stroke-width="2"/><text class="tn" x="288.0" y="370.0" text-anchor="middle" dominant-baseline="central" style="font-size:26px">🛢️</text><text class="te" x="316.0" y="359.0" text-anchor="start" dominant-baseline="central" style="fill:#34d399;font-size:17px">MySQL</text><text class="mono" x="316.0" y="383.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">import · constraints</text><rect x="58" y="436" width="184" height="68" rx="16" fill="#101a4a" stroke="#f472b6" stroke-width="2"/><text class="tn" x="88.0" y="470.0" text-anchor="middle" dominant-baseline="central" style="font-size:26px">📸</text><text class="te" x="116.0" y="459.0" text-anchor="start" dominant-baseline="central" style="fill:#f472b6;font-size:17px">evidence</text><text class="mono" x="116.0" y="483.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">before → after</text></svg></div>
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── OUTCOMES -->
+<section data-label="Outcomes">
+<div class="toprow"><span class="kicker">After this class</span><span class="tag min">about 2 h 35 with practice</span></div>
+  <h2>What you will be able to do</h2>
+  <table class="tmap">
+    <tr><th>Task 1</th><th>You can…</th><th>Slides</th><th style="text-align:right">min</th></tr>
+    <tr><td>(a)</td><td><b>Normalise a spreadsheet to 3NF</b>: read semicolon cells, then write 0NF → 1NF → 2NF → 3NF with every table, its key, the rule applied and the dependencies removed</td><td class="s">4 – 10</td><td class="m">35</td></tr>
+    <tr><td>(b)</td><td><b>Draw the ER diagram</b> of your 3NF tables in Crow's Foot (or Chen / UML) with entities, attributes, PK, FK and cardinality, and check it in MySQL</td><td class="s">11 – 14</td><td class="m">20</td></tr>
+    <tr><td>(c)</td><td><b>Import</b> a large .sql file, <b>count rows</b> properly, <b>back up</b> with mysqldump and <b>restore</b> into a new database, then prove the copy matches</td><td class="s">15 – 18</td><td class="m">20</td></tr>
+    <tr><td>(d)</td><td><b>Find and explain</b> PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT and NOT NULL, build a table that uses them, and <b>make each rule fire</b></td><td class="s">19 – 22</td><td class="m">25</td></tr>
+    <tr><td>(e)</td><td>Run <b>DDL, UPDATE, DELETE and TCL</b> with before/after evidence, and read the log a <b>trigger</b> writes</td><td class="s">23 – 28</td><td class="m">30</td></tr>
+    <tr><td>(f)</td><td>Write <b>report queries</b>: one row per group, top-N, "never did X", count and average per category</td><td class="s">29 – 31</td><td class="m">20</td></tr>
+    <tr><td>✔</td><td><b>Hand in</b> screenshots a marker can trust: code + result + label</td><td class="s">23 · 32</td><td class="m">5</td></tr>
+  </table>
+  <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🧭 Method, not answers</span>Today we practise on a shop's bill sheet and on <span class="mono">sajilo_practice</span>. Your portfolio uses other data (the EVS spreadsheet and the HimalMart database), so you repeat each method there yourself. If a step works here, it works there.</div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── SET-UP -->
+<section data-label="Set-up">
+<div class="toprow"><span class="kicker">Before you start</span><span class="tag min">5 minutes that save hours</span></div>
+  <h2>Set-up: version, tools, files, settings</h2>
+  <div class="split">
+    <div>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>1 · which MySQL am I on?</span></div><pre><code class="language-sql">SELECT DATABASE() AS current_db,
+       CURRENT_USER()  AS logged_in_as,
+       @@autocommit    AS autocommit;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th>current_db</th><th>logged_in_as</th><th class="n">autocommit</th></tr><tr><td>sajilo_practice</td><td>root@localhost</td><td class="n">1</td></tr></table></div>
+      <div class="dlist mt1" style="gap:7px">
+        <div class="icard pc"><span class="ic">🔢</span><h4>Version matters: run <span class="mono">SELECT VERSION();</span></h4><p>Use <b>MySQL 8.0.16 or later</b>. Older servers accept a CHECK but never enforce it, and <span class="mono">DEFAULT (CURRENT_DATE)</span> needs 8.0.13.</p></div>
+        <div class="icard pc"><span class="ic">📂</span><h4>Files for today</h4><p><span class="mono">SajiloBank_Practice_DB.sql</span> (you have it) · in the <span class="mono">part-I</span> folder: <span class="mono">kirana_demo.sql</span> and <span class="mono">PartI_demo.sql</span>, which runs every demo in order.</p></div>
+      </div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">⚡</span><h4>Workbench: run one statement</h4><p><kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the statement under the cursor; the plain ⚡ runs the whole tab. Results appear in the grid; "<b>n row(s) affected</b>" appears in the <b>Action Output</b> panel below it.</p></div>
+      <div class="icard pc"><span class="ic">✂️</span><h4>Workbench adds LIMIT 1000</h4><p>The "Limit to 1000 rows" box cuts long lists silently. For proof, use <span class="mono">COUNT(*)</span>, not the number of grid rows.</p></div>
+      <div class="icard pc"><span class="ic">🛡️</span><h4>Safe Updates (error 1175)</h4><p>Workbench blocks UPDATE/DELETE whose WHERE does not use a key. Use the key, or <span class="mono">SET SQL_SAFE_UPDATES = 0;</span> for this session only.</p></div>
+      <div class="icard pc"><span class="ic">💻</span><h4>Command line on Windows</h4><p><span class="mono">mysql.exe</span> lives in <span class="mono">C:\Program Files\MySQL\MySQL Server 8.0\bin</span>. Add it to PATH or <span class="mono">cd</span> there first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── KEYS AND FDs -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Part A · Normalisation</span><span class="tag min">the vocabulary</span><span class="tag th">📖 Theory</span></div>
+  <h2>Keys and dependencies in five ideas</h2>
+  <div class="split">
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">➡️</span><h4>Functional dependency A → B</h4><p>Knowing A gives exactly <b>one</b> B. <span class="mono">customer_id → mobile</span> holds; <span class="mono">customer_id → account_no</span> does not (one customer, many accounts).</p></div>
+      <div class="icard pc"><span class="ic">🔑</span><h4>Primary key</h4><p>The smallest set of columns that determines <b>every</b> other column in the row. Unique and never NULL.</p></div>
+      <div class="icard pc"><span class="ic">🧷</span><h4>Composite key</h4><p>Two or more columns that are only unique together: <span class="mono">(account_id, customer_id)</span> in <span class="mono">account_holder</span>.</p></div>
+      <div class="icard pc"><span class="ic">🧩</span><h4>Partial dependency</h4><p>A non-key column that depends on <b>part</b> of a composite key. Only possible when the key has two or more columns.</p></div>
+      <div class="icard pc"><span class="ic">⛓️</span><h4>Transitive dependency</h4><p>key → X → Y, where X is <b>not</b> a key: Y depends on the key only through X.</p></div>
+    </div>
+    <div>
+      <table class="ctab">
+        <tr><th>Form</th><th>The rule</th><th>What you remove</th></tr>
+        <tr><td>0NF</td><td>The data as it arrives: lists in cells, repeating groups</td><td>nothing yet</td></tr>
+        <tr><td>1NF</td><td>One value per cell, no repeating groups, a primary key</td><td>lists and repeating groups</td></tr>
+        <tr><td>2NF</td><td>1NF + every non-key column depends on the <b>whole</b> key</td><td>partial dependencies</td></tr>
+        <tr><td>3NF</td><td>2NF + no non-key column depends on another non-key column</td><td>transitive dependencies</td></tr>
+      </table>
+      <div class="callout tip mt1" style="font-size:16px"><span class="lbl">🧠 The sentence to remember</span>Every non-key column depends on <b>the key</b> (1NF), <b>the whole key</b> (2NF), and <b>nothing but the key</b> (3NF).</div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">⚠️ Dependencies come from the business rules</span>Read the scenario's rules ("each X has one Y") and the data. A rule like "a branch is in one district" is the dependency <span class="mono">branch → district</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── 0NF -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Worked example · step 0</span><span class="tag min">0NF · un-normalised</span><span class="tag th">📖 Theory</span></div>
+  <h2>The sheet as it arrives: a shop's bills</h2>
+  <div class="split" style="grid-template-columns:1fr 1.05fr;gap:16px">
+    <div class="dlist" style="gap:6px">
+      <div class="icard pc"><span class="ic">🧾</span><h4>The shop's rules</h4><p>Each <b>bill</b> has a unique BillNo and a date-time; it is printed at <b>one branch</b> and served by <b>one cashier</b>. A branch (BranchCode) has a name; a cashier (CashierID) has a name.</p></div>
+      <div class="icard pc"><span class="ic">🛒</span><h4>…and the products</h4><p>A <b>product</b> (ProductCode) has a name and belongs to <b>one category</b> (CategoryCode, with a name). One bill lists <b>several products</b>, each with the quantity and the unit price charged on that bill.</p></div>
+    </div>
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🔢 How to read a semicolon cell</span>Values pair up <b>by position</b>: on bill B1001 the 1st code <span class="mono">P01</span> goes with the 1st name <span class="mono">Wai Wai Noodles</span>, the 1st category <span class="mono">NDL</span>, the 1st Qty <span class="mono">4</span> and the 1st price <span class="mono">25</span>. Count the values: every list on one row must have the same length.</div>
+  </div>
+  <table class="nf sm mt1" style="width:100%">
+    <caption>BILL_SHEET <small>0NF · 3 rows · yellow cells hold several values</small></caption>
+    <tr><th>BillNo</th><th>BillDateTime</th><th>BranchCode</th><th>BranchName</th><th>CashierID</th><th>CashierName</th><th>ProductCode</th><th>ProductName</th><th>CategoryCode</th><th>CategoryName</th><th>Qty</th><th>UnitPrice</th></tr>
+    <tr><td>B1001</td><td>2026-11-02 09:15</td><td>KTM1</td><td>New Road</td><td>C07</td><td>Sita Rai</td><td class="multi">P01;P05;P09</td><td class="multi">Wai Wai Noodles;<wbr>Coke 500ml;<wbr>Basmati Rice 5kg</td><td class="multi">NDL;BEV;GRN</td><td class="multi">Noodles;<wbr>Beverages;<wbr>Grains</td><td class="multi">4;2;1</td><td class="multi">25;80;950</td></tr>
+    <tr><td>B1002</td><td>2026-11-02 10:40</td><td>KTM1</td><td>New Road</td><td>C08</td><td>Hari KC</td><td class="multi">P05;P11</td><td class="multi">Coke 500ml;<wbr>Dettol Soap</td><td class="multi">BEV;PRC</td><td class="multi">Beverages;<wbr>Personal care</td><td class="multi">1;3</td><td class="multi">80;65</td></tr>
+    <tr><td>B1003</td><td>2026-11-03 18:05</td><td>PKR1</td><td>Lakeside</td><td>C12</td><td>Gita Thapa</td><td class="multi">P01;P09</td><td class="multi">Wai Wai Noodles;<wbr>Basmati Rice 5kg</td><td class="multi">NDL;GRN</td><td class="multi">Noodles;<wbr>Grains</td><td class="multi">10;2</td><td class="multi">25;940</td></tr>
+  </table>
+  <p class="cap">0NF = <b>BILL_SHEET</b> (BillNo, BillDateTime, BranchCode, BranchName, CashierID, CashierName, <b>{</b>ProductCode, ProductName, CategoryCode, CategoryName, Qty, UnitPrice<b>}</b>) · the braces mark the <b>repeating group</b>.</p>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── 1NF -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Step 1</span><span class="tag min">0NF → 1NF</span><span class="tag th">📖 Theory</span></div>
+  <h2>1NF: one value per cell, one row per product on a bill</h2>
+  <table class="nf sm" style="width:100%">
+    <caption>BILL_ITEM <small>1NF · 7 rows · key = (BillNo, ProductCode)</small></caption>
+    <tr><th class="pk">BillNo</th><th>BillDateTime</th><th>BranchCode</th><th>BranchName</th><th>CashierID</th><th>CashierName</th><th class="pk">ProductCode</th><th>ProductName</th><th>CategoryCode</th><th>CategoryName</th><th>Qty</th><th>UnitPrice</th></tr>
+    <tr class="grp"><td>B1001</td><td>2026-11-02 09:15</td><td>KTM1</td><td>New Road</td><td>C07</td><td>Sita Rai</td><td>P01</td><td>Wai Wai Noodles</td><td>NDL</td><td>Noodles</td><td>4</td><td>25</td></tr>
+    <tr><td>B1001</td><td class="dup">2026-11-02 09:15</td><td class="dup">KTM1</td><td class="dup">New Road</td><td class="dup">C07</td><td class="dup">Sita Rai</td><td>P05</td><td>Coke 500ml</td><td>BEV</td><td>Beverages</td><td>2</td><td>80</td></tr>
+    <tr><td>B1001</td><td class="dup">2026-11-02 09:15</td><td class="dup">KTM1</td><td class="dup">New Road</td><td class="dup">C07</td><td class="dup">Sita Rai</td><td>P09</td><td>Basmati Rice 5kg</td><td>GRN</td><td>Grains</td><td>1</td><td>950</td></tr>
+    <tr class="grp"><td>B1002</td><td>2026-11-02 10:40</td><td>KTM1</td><td>New Road</td><td>C08</td><td>Hari KC</td><td>P05</td><td class="dup">Coke 500ml</td><td class="dup">BEV</td><td class="dup">Beverages</td><td>1</td><td>80</td></tr>
+    <tr><td>B1002</td><td class="dup">2026-11-02 10:40</td><td class="dup">KTM1</td><td class="dup">New Road</td><td class="dup">C08</td><td class="dup">Hari KC</td><td>P11</td><td>Dettol Soap</td><td>PRC</td><td>Personal care</td><td>3</td><td>65</td></tr>
+    <tr class="grp"><td>B1003</td><td>2026-11-03 18:05</td><td>PKR1</td><td>Lakeside</td><td>C12</td><td>Gita Thapa</td><td>P01</td><td class="dup">Wai Wai Noodles</td><td class="dup">NDL</td><td class="dup">Noodles</td><td>10</td><td>25</td></tr>
+    <tr><td>B1003</td><td class="dup">2026-11-03 18:05</td><td class="dup">PKR1</td><td class="dup">Lakeside</td><td class="dup">C12</td><td class="dup">Gita Thapa</td><td>P09</td><td class="dup">Basmati Rice 5kg</td><td class="dup">GRN</td><td class="dup">Grains</td><td>2</td><td>940</td></tr>
+  </table>
+  <div class="g3 mt1" style="gap:10px">
+    <div class="icard pc"><span class="ic">✂️</span><h4>What we did</h4><p>Split every list at the semicolons, <b>paired the values by position</b>, and copied the bill's own details down to each new row. 2 + 3 + 2 values → 3 + 2 + 2 = 7 rows.</p></div>
+    <div class="icard pc"><span class="ic">🔑</span><h4>Why this key</h4><p>BillNo repeats (B1001 × 3) and ProductCode repeats (P01 on two bills), but the <b>pair</b> never repeats: <span class="mono">(BillNo, ProductCode)</span>.</p></div>
+    <div class="icard pc"><span class="ic">🩸</span><h4>Still wrong: anomalies</h4><p>Pink cells are copies. <b>Update</b>: rename Coke in 2 rows. <b>Insert</b>: no row for a product never sold. <b>Delete</b>: drop B1002 and Hari KC disappears.</p></div>
+  </div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── DEPENDENCIES -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Step 1½</span><span class="tag min">find every dependency before you split</span><span class="tag th">📖 Theory</span></div>
+  <h2>Map the dependencies of the 1NF table</h2>
+  <div class="diag pad"><svg class="ersvg fdsvg" viewBox="0 0 1180 214" role="img" aria-label="Functional dependencies of the 1NF bill table"><defs><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker></defs><rect class="fdbox" x="5.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="51.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">ProductName</text><rect class="fdbox" x="103.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="149.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">CategoryCode</text><rect class="fdbox" x="201.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="247.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">CategoryName</text><rect class="fdbox key" x="299.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="345.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#fde68a;text-decoration:underline">ProductCode</text><rect class="fdbox key" x="397.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="443.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#fde68a;text-decoration:underline">BillNo</text><rect class="fdbox" x="495.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="541.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">Qty</text><rect class="fdbox" x="593.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="639.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">UnitPrice</text><rect class="fdbox" x="691.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="737.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">BillDateTime</text><rect class="fdbox" x="789.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="835.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">BranchCode</text><rect class="fdbox" x="887.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="933.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">BranchName</text><rect class="fdbox" x="985.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="1031.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">CashierID</text><rect class="fdbox" x="1083.0" y="78" width="92.0" height="34" rx="7"/><text class="mono" x="1129.0" y="95.0" text-anchor="middle" dominant-baseline="central" style="font-size:11px">CashierName</text><path d="M345.0,78.0 L345.0,40" stroke="#fbbf24" stroke-width="2" fill="none"/><path d="M51.0,40 L345.0,40" stroke="#fbbf24" stroke-width="2" fill="none"/><path d="M51.0,40 L51.0,76" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ara)"/><path d="M149.0,40 L149.0,76" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ara)"/><path d="M443.0,78.0 L443.0,40" stroke="#fbbf24" stroke-width="2" fill="none"/><path d="M443.0,40 L1031.0,40" stroke="#fbbf24" stroke-width="2" fill="none"/><path d="M737.0,40 L737.0,76" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ara)"/><path d="M835.0,40 L835.0,76" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ara)"/><path d="M1031.0,40 L1031.0,76" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ara)"/><text class="tn" x="149.0" y="24.0" text-anchor="middle" dominant-baseline="central" style="fill:#fcd34d;font-size:12px">partial: ProductCode → …</text><text class="tn" x="835.0" y="24.0" text-anchor="middle" dominant-baseline="central" style="fill:#fcd34d;font-size:12px">partial: BillNo → …</text><path d="M345.0,114 L345.0,124 L443.0,124 L443.0,114" stroke="#34d399" stroke-width="2" fill="none"/><path d="M394.0,124.0 L394.0,150" stroke="#34d399" stroke-width="2" fill="none"/><path d="M394.0,150 L639.0,150" stroke="#34d399" stroke-width="2" fill="none"/><path d="M541.0,150 L541.0,114" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arg)"/><path d="M639.0,150 L639.0,114" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arg)"/><text class="tn" x="516.5" y="168.0" text-anchor="middle" dominant-baseline="central" style="fill:#6ee7b7;font-size:12px">full: (BillNo, ProductCode) → …</text><path d="M149.0,112.0 L149.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M149.0,150 L247.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M247.0,150 L247.0,114" stroke="#f472b6" stroke-width="2" fill="none" marker-end="url(#arp)"/><path d="M835.0,112.0 L835.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M835.0,150 L933.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M933.0,150 L933.0,114" stroke="#f472b6" stroke-width="2" fill="none" marker-end="url(#arp)"/><path d="M1031.0,112.0 L1031.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M1031.0,150 L1129.0,150" stroke="#f472b6" stroke-width="2" fill="none"/><path d="M1129.0,150 L1129.0,114" stroke="#f472b6" stroke-width="2" fill="none" marker-end="url(#arp)"/><text class="tn" x="198.0" y="168.0" text-anchor="middle" dominant-baseline="central" style="fill:#f9a8d4;font-size:12px">transitive</text><text class="tn" x="982.0" y="168.0" text-anchor="middle" dominant-baseline="central" style="fill:#f9a8d4;font-size:12px">transitive: non-key → non-key</text><rect x="70" y="194" width="14" height="10" rx="2" fill="#fde68a"/><text class="tn" x="92.0" y="199.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px;fill:#dbe4ff">key: (BillNo, ProductCode)</text><rect x="305.4" y="194" width="14" height="10" rx="2" fill="#34d399"/><text class="tn" x="327.4" y="199.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px;fill:#dbe4ff">full dependency: stays with the key</text><rect x="602.9" y="194" width="14" height="10" rx="2" fill="#fbbf24"/><text class="tn" x="624.9" y="199.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px;fill:#dbe4ff">partial: removed in 2NF</text><rect x="817.6" y="194" width="14" height="10" rx="2" fill="#f472b6"/><text class="tn" x="839.6" y="199.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px;fill:#dbe4ff">transitive: removed in 3NF</text></svg></div>
+  <div class="split mt1" style="grid-template-columns:1.05fr 1fr;gap:16px">
+    <div class="rel" style="font-size:13px;line-height:1.75">
+      (BillNo, ProductCode) → Qty, UnitPrice<br>
+      BillNo → BillDateTime, BranchCode, CashierID<br>
+      ProductCode → ProductName, CategoryCode<br>
+      BranchCode → BranchName · CashierID → CashierName<br>
+      CategoryCode → CategoryName
+    </div>
+    <div class="callout warn mt0" style="font-size:14px"><span class="lbl">🔍 Check the data, not just the names</span>Is UnitPrice a fact about the <b>product</b> or about the <b>line</b>? Basmati Rice costs 950 on B1001 but 940 on B1003, so the price depends on the whole key and stays on the line. If the sheet always showed the same price, it would be <span class="mono">ProductCode → UnitPrice</span> instead.</div>
+  </div>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── 2NF -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Step 2</span><span class="tag min">1NF → 2NF</span><span class="tag th">📖 Theory</span></div>
+  <h2>2NF: move what depends on part of the key</h2>
+  <div class="nfrow">
+    <table class="nf sm">
+      <caption>BILL <small>key BillNo</small></caption>
+      <tr><th class="pk">BillNo</th><th>BillDateTime</th><th>BranchCode</th><th>BranchName</th><th>CashierID</th><th>CashierName</th></tr>
+      <tr><td>B1001</td><td>2026-11-02 09:15</td><td>KTM1</td><td>New Road</td><td>C07</td><td>Sita Rai</td></tr>
+      <tr><td>B1002</td><td>2026-11-02 10:40</td><td>KTM1</td><td class="dup">New Road</td><td>C08</td><td>Hari KC</td></tr>
+      <tr><td>B1003</td><td>2026-11-03 18:05</td><td>PKR1</td><td>Lakeside</td><td>C12</td><td>Gita Thapa</td></tr>
+    </table>
+    <table class="nf sm">
+      <caption>PRODUCT <small>key ProductCode</small></caption>
+      <tr><th class="pk">ProductCode</th><th>ProductName</th><th>CategoryCode</th><th>CategoryName</th></tr>
+      <tr><td>P01</td><td>Wai Wai Noodles</td><td>NDL</td><td>Noodles</td></tr>
+      <tr><td>P05</td><td>Coke 500ml</td><td>BEV</td><td>Beverages</td></tr>
+      <tr><td>P09</td><td>Basmati Rice 5kg</td><td>GRN</td><td>Grains</td></tr>
+      <tr><td>P11</td><td>Dettol Soap</td><td>PRC</td><td>Personal care</td></tr>
+    </table>
+    <table class="nf sm">
+      <caption>BILL_LINE <small>key (BillNo, ProductCode)</small></caption>
+      <tr><th class="pk fk">BillNo</th><th class="pk fk">ProductCode</th><th>Qty</th><th>UnitPrice</th></tr>
+      <tr><td>B1001</td><td>P01</td><td>4</td><td>25</td></tr>
+      <tr><td>B1001</td><td>P05</td><td>2</td><td>80</td></tr>
+      <tr><td>B1001</td><td>P09</td><td>1</td><td>950</td></tr>
+      <tr><td>B1002</td><td>P05</td><td>1</td><td>80</td></tr>
+      <tr><td>B1002</td><td>P11</td><td>3</td><td>65</td></tr>
+      <tr><td>B1003</td><td>P01</td><td>10</td><td>25</td></tr>
+      <tr><td>B1003</td><td>P09</td><td>2</td><td>940</td></tr>
+    </table>
+  </div>
+  <div class="split mt1" style="gap:16px">
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">📏 Rule applied</span>1NF, and every non-key column depends on the <b>whole</b> key. Each partial dependency moves to a new table whose key is the part it depends on; the part stays behind as a foreign key.</div>
+    <div class="callout warn mt0" style="font-size:14.5px"><span class="lbl">🗑️ Dependencies removed</span><span class="mono">BillNo → BillDateTime, BranchCode, BranchName, CashierID, CashierName</span> and <span class="mono">ProductCode → ProductName, CategoryCode, CategoryName</span>. Coke now appears once, not twice.</div>
+  </div>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── 3NF -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">Step 3</span><span class="tag min">2NF → 3NF</span><span class="tag th">📖 Theory</span></div>
+  <h2>3NF: nothing but the key</h2>
+  <div class="nfrow" style="gap:12px 14px">
+    <table class="nf sm"><caption>BRANCH</caption><tr><th class="pk">BranchCode</th><th>BranchName</th></tr><tr><td>KTM1</td><td>New Road</td></tr><tr><td>PKR1</td><td>Lakeside</td></tr></table>
+    <table class="nf sm"><caption>CASHIER</caption><tr><th class="pk">CashierID</th><th>CashierName</th></tr><tr><td>C07</td><td>Sita Rai</td></tr><tr><td>C08</td><td>Hari KC</td></tr><tr><td>C12</td><td>Gita Thapa</td></tr></table>
+    <table class="nf sm"><caption>BILL</caption><tr><th class="pk">BillNo</th><th>BillDateTime</th><th class="fk">BranchCode</th><th class="fk">CashierID</th></tr><tr><td>B1001</td><td>2026-11-02 09:15</td><td>KTM1</td><td>C07</td></tr><tr><td>B1002</td><td>2026-11-02 10:40</td><td>KTM1</td><td>C08</td></tr><tr><td>B1003</td><td>2026-11-03 18:05</td><td>PKR1</td><td>C12</td></tr></table>
+    <table class="nf sm"><caption>CATEGORY</caption><tr><th class="pk">CategoryCode</th><th>CategoryName</th></tr><tr><td>NDL</td><td>Noodles</td></tr><tr><td>BEV</td><td>Beverages</td></tr><tr><td>GRN</td><td>Grains</td></tr><tr><td>PRC</td><td>Personal care</td></tr></table>
+    <table class="nf sm"><caption>PRODUCT</caption><tr><th class="pk">ProductCode</th><th>ProductName</th><th class="fk">CategoryCode</th></tr><tr><td>P01</td><td>Wai Wai Noodles</td><td>NDL</td></tr><tr><td>P05</td><td>Coke 500ml</td><td>BEV</td></tr><tr><td>P09</td><td>Basmati Rice 5kg</td><td>GRN</td></tr><tr><td>P11</td><td>Dettol Soap</td><td>PRC</td></tr></table>
+    <table class="nf sm"><caption>BILL_LINE <small>unchanged from 2NF</small></caption><tr><th class="pk fk">BillNo</th><th class="pk fk">ProductCode</th><th>Qty</th><th>UnitPrice</th></tr><tr><td>B1001</td><td>P01</td><td>4</td><td>25</td></tr><tr><td>B1001</td><td>P05</td><td>2</td><td>80</td></tr><tr><td>B1001</td><td>P09</td><td>1</td><td>950</td></tr><tr><td>B1002</td><td>P05</td><td>1</td><td>80</td></tr><tr><td>B1002</td><td>P11</td><td>3</td><td>65</td></tr><tr><td>B1003</td><td>P01</td><td>10</td><td>25</td></tr><tr><td>B1003</td><td>P09</td><td>2</td><td>940</td></tr></table>
+  </div>
+  <div class="split mt1" style="grid-template-columns:1.1fr 1fr;gap:16px">
+    <div class="rel" style="font-size:12.5px;line-height:1.7;background:rgba(9,14,36,.55);border:1px solid var(--card-border);border-radius:12px;padding:8px 12px">
+      <b>BRANCH</b> (<u>BranchCode</u>, BranchName)<br>
+      <b>CASHIER</b> (<u>CashierID</u>, CashierName)<br>
+      <b>BILL</b> (<u>BillNo</u>, BillDateTime, <i>BranchCode</i>, <i>CashierID</i>)<br>
+      <b>CATEGORY</b> (<u>CategoryCode</u>, CategoryName)<br>
+      <b>PRODUCT</b> (<u>ProductCode</u>, ProductName, <i>CategoryCode</i>)<br>
+      <b>BILL_LINE</b> (<u><i>BillNo</i></u>, <u><i>ProductCode</i></u>, Qty, UnitPrice)
+    </div>
+    <div class="callout tip mt0" style="font-size:14px"><span class="lbl">📏 Rule applied · removed</span>2NF, and no non-key column depends on another non-key column. Removed <span class="mono">BranchCode → BranchName</span>, <span class="mono">CashierID → CashierName</span>, <span class="mono">CategoryCode → CategoryName</span>. Each determinant became a table's key; it stays in the old table as a <b>foreign key</b> (<i>pink italics</i>).</div>
+  </div>
+</section>
+
+<!-- 10 ─────────────────────────────────────────────── WRITE-UP -->
+<section data-label="Normalisation">
+<div class="toprow"><span class="kicker">For the marks</span><span class="tag min">what each step must show</span></div>
+  <h2>Writing up normalisation so a marker can follow it</h2>
+  <div class="split" style="grid-template-columns:1.05fr 1fr">
+    <div>
+      <table class="ctab">
+        <tr><th>Step</th><th>Show</th><th>Explain (one or two lines)</th></tr>
+        <tr><td>0NF</td><td>The sheet as one table; mark the repeating group</td><td>Which cells hold several values and how they pair</td></tr>
+        <tr><td>1NF</td><td>The flattened table (or its first rows) and its <b>key</b></td><td>Atomic values; why this key is unique</td></tr>
+        <tr><td>FDs</td><td>The list of dependencies <span class="mono">A → B, C</span></td><td>Which are full, partial, transitive</td></tr>
+        <tr><td>2NF</td><td><b>All</b> tables with PK and FK marked</td><td>Each partial dependency you removed</td></tr>
+        <tr><td>3NF</td><td><b>All</b> tables with PK and FK marked</td><td>Each transitive dependency you removed</td></tr>
+      </table>
+      <p class="cap">Mark keys the same way everywhere: <u>underline</u> or "PK" for primary keys, <i>italics</i>, # or "FK" for foreign keys.</p>
+    </div>
+    <div class="gb" style="grid-template-columns:1fr">
+      <div class="bad"><h4>🚫 Marks lost here</h4><p style="font-size:14px;line-height:1.5">Starting at 1NF with no 0NF · tables with no key marked · "removed redundancy" without naming the dependency · showing only the changed tables at a step · a value that depends on the whole key (Qty) put in a header table · IDs the scenario never mentions · lists still inside cells at 2NF</p></div>
+      <div class="good"><h4>✅ Easy marks</h4><p style="font-size:14px;line-height:1.5">One sentence per step: "Rule: … Removed: A → B because …" · the same table names from step to step · a final check that every original column appears in exactly one 3NF table (keys excepted)</p></div>
+    </div>
+  </div>
+  <div class="callout discuss mt1" style="font-size:14.5px"><span class="lbl">✍️ Practice stop · 3 min</span>Without looking back: write the FD list for the 1NF bill table, then say which dependency would move if Qty were the same on every bill. (Answer: none: Qty still depends on the whole key, it just happens to repeat.)</div>
+</section>
+
+<!-- 11 ─────────────────────────────────────────────── NOTATION -->
+<section data-label="ER diagram">
+<div class="toprow"><span class="kicker">Part B · ER diagram</span><span class="tag min">Crow's Foot · Chen · UML</span><span class="tag th">📖 Theory</span></div>
+  <h2>Four line ends say everything about cardinality</h2>
+  <div class="split" style="grid-template-columns:0.95fr 1.05fr;gap:20px">
+    <div class="diag pad"><svg class="ersvg" viewBox="0 0 470 236" role="img" aria-label="Crow's foot end symbols"><path class="l" d="M20,30 L170,30"/><rect class="box" x="170" y="12" width="56" height="36" rx="6"/><line class="cf" x1="162.0" y1="38.0" x2="162.0" y2="22.0"/><line class="cf" x1="155.0" y1="38.0" x2="155.0" y2="22.0"/><text class="tn b" x="252.0" y="22.0" text-anchor="start" dominant-baseline="central" style="font-size:16px">exactly one</text><text class="tn" x="252.0" y="42.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">mandatory, one · drawn ||</text><path class="l" d="M20,86 L170,86"/><rect class="box" x="170" y="68" width="56" height="36" rx="6"/><line class="cf" x1="162.0" y1="94.0" x2="162.0" y2="78.0"/><circle class="cfo" cx="155.0" cy="86.0" r="5.5"/><text class="tn b" x="252.0" y="78.0" text-anchor="start" dominant-baseline="central" style="font-size:16px">zero or one</text><text class="tn" x="252.0" y="98.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">optional, one · drawn o|</text><path class="l" d="M20,142 L170,142"/><rect class="box" x="170" y="124" width="56" height="36" rx="6"/><line class="cf" x1="155.0" y1="142.0" x2="170.0" y2="133.0"/><line class="cf" x1="155.0" y1="142.0" x2="170.0" y2="142.0"/><line class="cf" x1="155.0" y1="142.0" x2="170.0" y2="151.0"/><line class="cf" x1="148.0" y1="150.0" x2="148.0" y2="134.0"/><text class="tn b" x="252.0" y="134.0" text-anchor="start" dominant-baseline="central" style="font-size:16px">one or many</text><text class="tn" x="252.0" y="154.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">mandatory, many · drawn |<</text><path class="l" d="M20,198 L170,198"/><rect class="box" x="170" y="180" width="56" height="36" rx="6"/><line class="cf" x1="155.0" y1="198.0" x2="170.0" y2="189.0"/><line class="cf" x1="155.0" y1="198.0" x2="170.0" y2="198.0"/><line class="cf" x1="155.0" y1="198.0" x2="170.0" y2="207.0"/><circle class="cfo" cx="144.0" cy="198.0" r="5.5"/><text class="tn b" x="252.0" y="190.0" text-anchor="start" dominant-baseline="central" style="font-size:16px">zero or many</text><text class="tn" x="252.0" y="210.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">optional, many · drawn o<</text></svg></div>
+    <div>
+      <div class="dlist" style="gap:7px">
+        <div class="icard pc"><span class="ic">🔭</span><h4>Read from the far end</h4><p>The symbol <b>next to an entity</b> says how many of <b>that</b> entity go with one of the other. Inner mark = maximum (bar = one, crow = many); outer mark = minimum (circle = zero, bar = one).</p></div>
+        <div class="icard pc"><span class="ic">🦶</span><h4>The crow sits on the FK side</h4><p>The table that holds the foreign key is the "many" end. One FK column = one relationship line.</p></div>
+      </div>
+      <table class="ctab mt1">
+        <tr><th>Idea</th><th>Crow's Foot</th><th>Chen</th><th>UML</th></tr>
+        <tr><td>Entity</td><td>box with columns</td><td>rectangle, attributes in ovals</td><td>class box</td></tr>
+        <tr><td>PK / FK</td><td>PK, FK labels</td><td>underlined oval / none</td><td>«PK» «FK» or {id}</td></tr>
+        <tr><td>1 : N</td><td>||——o&lt;</td><td>diamond with 1 and N</td><td>1 ——— 0..*</td></tr>
+        <tr><td>M : N</td><td>junction table</td><td>diamond with M and N</td><td>association class</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ─────────────────────────────────────────────── ERD -->
+<section data-label="ER diagram">
+<div class="toprow"><span class="kicker">Worked example</span><span class="tag min">the 3NF bill design as Crow's Foot</span><span class="tag th">📖 Theory</span></div>
+  <h2>The ER diagram of our six 3NF tables</h2>
+  <div class="diag pad"><svg class="ersvg" viewBox="0 0 1170 338" role="img" aria-label="Crow's foot ER diagram of the 3NF bill design"><path class="l" d="M180,90 L250,90"/><line class="cf" x1="188.0" y1="82.0" x2="188.0" y2="98.0"/><line class="cf" x1="195.0" y1="82.0" x2="195.0" y2="98.0"/><line class="cf" x1="235.0" y1="90.0" x2="250.0" y2="81.0"/><line class="cf" x1="235.0" y1="90.0" x2="250.0" y2="90.0"/><line class="cf" x1="235.0" y1="90.0" x2="250.0" y2="99.0"/><circle class="cfo" cx="224.0" cy="90.0" r="5.5"/><text class="tr" x="215.0" y="76.0" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">issues</text><path class="l" d="M440,90 L520,90"/><line class="cf" x1="448.0" y1="82.0" x2="448.0" y2="98.0"/><line class="cf" x1="455.0" y1="82.0" x2="455.0" y2="98.0"/><line class="cf" x1="505.0" y1="90.0" x2="520.0" y2="81.0"/><line class="cf" x1="505.0" y1="90.0" x2="520.0" y2="90.0"/><line class="cf" x1="505.0" y1="90.0" x2="520.0" y2="99.0"/><line class="cf" x1="498.0" y1="98.0" x2="498.0" y2="82.0"/><text class="tr" x="480.0" y="76.0" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">contains</text><path class="l" d="M725,90 L805,90"/><line class="cf" x1="740.0" y1="90.0" x2="725.0" y2="99.0"/><line class="cf" x1="740.0" y1="90.0" x2="725.0" y2="90.0"/><line class="cf" x1="740.0" y1="90.0" x2="725.0" y2="81.0"/><circle class="cfo" cx="751.0" cy="90.0" r="5.5"/><line class="cf" x1="797.0" y1="98.0" x2="797.0" y2="82.0"/><line class="cf" x1="790.0" y1="98.0" x2="790.0" y2="82.0"/><text class="tr" x="765.0" y="76.0" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">appears on</text><path class="l" d="M345,158 L345,222"/><line class="cf" x1="345.0" y1="173.0" x2="336.0" y2="158.0"/><line class="cf" x1="345.0" y1="173.0" x2="345.0" y2="158.0"/><line class="cf" x1="345.0" y1="173.0" x2="354.0" y2="158.0"/><circle class="cfo" cx="345.0" cy="184.0" r="5.5"/><line class="cf" x1="337.0" y1="214.0" x2="353.0" y2="214.0"/><line class="cf" x1="337.0" y1="207.0" x2="353.0" y2="207.0"/><text class="tr" x="357.0" y="190.0" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">served by</text><path class="l" d="M897,137 L897,222"/><line class="cf" x1="897.0" y1="152.0" x2="888.0" y2="137.0"/><line class="cf" x1="897.0" y1="152.0" x2="897.0" y2="137.0"/><line class="cf" x1="897.0" y1="152.0" x2="906.0" y2="137.0"/><circle class="cfo" cx="897.0" cy="163.0" r="5.5"/><line class="cf" x1="889.0" y1="214.0" x2="905.0" y2="214.0"/><line class="cf" x1="889.0" y1="207.0" x2="905.0" y2="207.0"/><text class="tr" x="909.0" y="179.5" text-anchor="start" dominant-baseline="central" style="font-size:11.5px">belongs to</text><text class="tn" x="520.0" y="236.0" text-anchor="start" dominant-baseline="central" style="font-size:13px;fill:#dbe4ff">Read each line both ways:</text><text class="tn" x="520.0" y="258.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">• a BRANCH issues zero or many BILLs;</text><text class="tn" x="520.0" y="276.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">   each BILL comes from exactly one BRANCH</text><text class="tn" x="520.0" y="298.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">• a BILL contains one or many BILL_LINEs;</text><text class="tn" x="520.0" y="316.0" text-anchor="start" dominant-baseline="central" style="font-size:12.5px">   each BILL_LINE is on exactly one BILL</text><rect class="box" x="10" y="40" width="170" height="76" rx="7"/><rect class="boxh" x="10" y="40" width="170" height="28" rx="7"/><text class="tn b" x="95.0" y="54.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">BRANCH</text><text class="mono" x="19.0" y="81.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK</text><text class="mono" x="58.0" y="81.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">branch_code</text><text class="mono" x="58.0" y="102.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">branch_name</text><rect class="box" x="250" y="40" width="190" height="118" rx="7"/><rect class="boxh" x="250" y="40" width="190" height="28" rx="7"/><text class="tn b" x="345.0" y="54.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">BILL</text><text class="mono" x="259.0" y="81.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK</text><text class="mono" x="298.0" y="81.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">bill_no</text><text class="mono" x="298.0" y="102.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">bill_at</text><text class="mono" x="259.0" y="123.0" text-anchor="start" dominant-baseline="central" style="fill:#f9a8d4;font-size:10px">FK</text><text class="mono" x="298.0" y="123.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">branch_code</text><text class="mono" x="259.0" y="144.0" text-anchor="start" dominant-baseline="central" style="fill:#f9a8d4;font-size:10px">FK</text><text class="mono" x="298.0" y="144.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">cashier_id</text><rect class="box" x="520" y="40" width="205" height="118" rx="7"/><rect class="boxh" x="520" y="40" width="205" height="28" rx="7"/><text class="tn b" x="622.5" y="54.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">BILL_LINE</text><text class="mono" x="529.0" y="81.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK FK</text><text class="mono" x="568.0" y="81.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">bill_no</text><text class="mono" x="529.0" y="102.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK FK</text><text class="mono" x="568.0" y="102.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">product_code</text><text class="mono" x="568.0" y="123.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">qty</text><text class="mono" x="568.0" y="144.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">unit_price</text><rect class="box" x="805" y="40" width="185" height="97" rx="7"/><rect class="boxh" x="805" y="40" width="185" height="28" rx="7"/><text class="tn b" x="897.5" y="54.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">PRODUCT</text><text class="mono" x="814.0" y="81.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK</text><text class="mono" x="853.0" y="81.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">product_code</text><text class="mono" x="853.0" y="102.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">product_name</text><text class="mono" x="814.0" y="123.0" text-anchor="start" dominant-baseline="central" style="fill:#f9a8d4;font-size:10px">FK</text><text class="mono" x="853.0" y="123.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">category_code</text><rect class="box" x="805" y="222" width="185" height="76" rx="7"/><rect class="boxh" x="805" y="222" width="185" height="28" rx="7"/><text class="tn b" x="897.5" y="236.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">CATEGORY</text><text class="mono" x="814.0" y="263.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK</text><text class="mono" x="853.0" y="263.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">category_code</text><text class="mono" x="853.0" y="284.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">category_name</text><rect class="box" x="250" y="222" width="190" height="76" rx="7"/><rect class="boxh" x="250" y="222" width="190" height="28" rx="7"/><text class="tn b" x="345.0" y="236.0" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px">CASHIER</text><text class="mono" x="259.0" y="263.0" text-anchor="start" dominant-baseline="central" style="fill:#fbbf24;font-size:10px">PK</text><text class="mono" x="298.0" y="263.0" text-anchor="start" dominant-baseline="central" style="font-size:12px;text-decoration:underline">cashier_id</text><text class="mono" x="298.0" y="284.0" text-anchor="start" dominant-baseline="central" style="font-size:12px">cashier_name</text></svg></div>
+  <div class="g3 mt1" style="gap:10px">
+    <div class="icard pc"><span class="ic">🧩</span><h4>BILL_LINE resolves M : N</h4><p>A bill has many products and a product is on many bills. The junction holds the facts of the pair: Qty and UnitPrice.</p></div>
+    <div class="icard pc"><span class="ic">⭕</span><h4>Minimums come from the rules</h4><p>A new branch has no bills yet → circle. A bill with no products makes no sense → bar.</p></div>
+    <div class="icard pc"><span class="ic">🏷️</span><h4>Label every line</h4><p>A verb read left to right ("issues", "contains"), every PK and FK marked, the same names as your 3NF tables.</p></div>
+  </div>
+</section>
+
+<!-- 13 ─────────────────────────────────────────────── RECIPE -->
+<section data-label="ER diagram">
+<div class="toprow"><span class="kicker">Recipe</span><span class="tag min">from 3NF tables to a marked ER diagram</span></div>
+  <h2>From tables to a diagram in five steps</h2>
+  <div class="steps-h">
+    <div class="sh ddl"><span class="pill">1</span><h4>Entities</h4><p>One box per 3NF table, same name.</p><code>BILL, PRODUCT…</code></div>
+    <div class="sh dml"><span class="pill">2</span><h4>Attributes</h4><p>All columns; mark PK and FK.</p><code>PK bill_no</code></div>
+    <div class="sh dql"><span class="pill">3</span><h4>Lines</h4><p>One line per foreign key, crow on the FK side.</p><code>BILL.branch_code</code></div>
+    <div class="sh dcl"><span class="pill">4</span><h4>Minimums</h4><p>Zero or one? Ask the business rules.</p><code>o&lt; or |&lt;</code></div>
+    <div class="sh tcl"><span class="pill">5</span><h4>Labels</h4><p>A verb per line, a legend, your name.</p><code>"contains"</code></div>
+  </div>
+  <div class="split mt1">
+    <div class="gb" style="grid-template-columns:1fr">
+      <div class="good"><h4>✅ What a marker checks</h4><p style="font-size:14.5px;line-height:1.5">Every 3NF table is an entity · every FK is a line · cardinality at <b>both</b> ends · PK and FK visible · one notation throughout · readable when printed (no tiny screenshot)</p></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">🖊️</span><h4>Tools</h4><p><b>draw.io</b> (diagrams.net, free: "Entity Relation" shapes), Lucidchart, or MySQL Workbench: Database → <b>Reverse Engineer</b> draws boxes from real tables.</p></div>
+      <div class="icard pc"><span class="ic">⚠️</span><h4>Reverse engineering is a draft</h4><p>Workbench guesses the minimums from NULL / NOT NULL and cannot know your business rules. Check every end by hand and add the verbs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ─────────────────────────────────────────────── PROVE THE DESIGN -->
+<section data-label="ER diagram">
+<div class="toprow"><span class="kicker">Prove the design</span><span class="tag ddl">DDL</span><span class="tag dql">DQL</span><span class="tag min">kirana_demo.sql</span></div>
+  <h2>Build the 3NF tables, then rebuild the original sheet</h2>
+  <div class="split" style="grid-template-columns:0.9fr 1.1fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>kirana_demo.sql · the junction table</span></div><pre><code class="language-sql">CREATE TABLE bill_line (
+  bill_no      CHAR(5)      NOT NULL,
+  product_code CHAR(3)      NOT NULL,
+  qty          SMALLINT     NOT NULL,
+  unit_price   DECIMAL(8,2) NOT NULL,
+  PRIMARY KEY (bill_no, product_code),
+  FOREIGN KEY (bill_no)
+      REFERENCES bill (bill_no) ON DELETE CASCADE,
+  FOREIGN KEY (product_code)
+      REFERENCES product (product_code),
+  CHECK (qty &gt; 0)
+);</code></pre></div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🔁 Lossless</span>If a join of your 3NF tables gives back exactly the 0NF sheet, your split lost nothing. <span class="mono">GROUP_CONCAT(… SEPARATOR ';')</span> puts the lists back into one cell.</div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>3NF tables → the 0NF sheet again</span></div><pre><code class="language-sql">SELECT b.bill_no, br.branch_name, c.cashier_name,
+       GROUP_CONCAT(p.product_name ORDER BY l.product_code
+                    SEPARATOR ';') AS products,
+       GROUP_CONCAT(l.qty ORDER BY l.product_code
+                    SEPARATOR ';') AS qtys
+FROM   bill b
+JOIN   branch    br ON br.branch_code = b.branch_code
+JOIN   cashier   c  ON c.cashier_id   = b.cashier_id
+JOIN   bill_line l  ON l.bill_no      = b.bill_no
+JOIN   product   p  ON p.product_code = l.product_code
+GROUP  BY b.bill_no;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>3 rows</b></div><table class="grid"><tr><th>bill_no</th><th>branch_name</th><th>cashier_name</th><th>products</th><th>qtys</th></tr><tr><td>B1001</td><td>New Road</td><td>Sita Rai</td><td>Wai Wai Noodles;Coke 500ml;Basmati Rice 5kg</td><td>4;2;1</td></tr><tr><td>B1002</td><td>New Road</td><td>Hari KC</td><td>Coke 500ml;Dettol Soap</td><td>1;3</td></tr><tr><td>B1003</td><td>Lakeside</td><td>Gita Thapa</td><td>Wai Wai Noodles;Basmati Rice 5kg</td><td>10;2</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ─────────────────────────────────────────────── IMPORT -->
+<section data-label="Import · backup">
+<div class="toprow"><span class="kicker">Part C · Import</span><span class="tag min">a .sql file of several MB</span><span class="tag th">📖 Theory</span></div>
+  <h2>Three ways to import a large .sql file</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal · macOS, Linux, Windows cmd.exe</span></div><pre><code class="nohighlight plain">mysql -u root -p &lt; SajiloBank_Practice_DB.sql</code></pre></div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>PowerShell · '&lt;' is not allowed there</span></div><pre><code class="nohighlight plain">cmd /c "mysql -u root -p &lt; SajiloBank_Practice_DB.sql"</code></pre></div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>inside the mysql&gt; prompt (not Workbench)</span></div><pre><code class="nohighlight plain">SOURCE C:/Users/you/Downloads/SajiloBank_Practice_DB.sql</code></pre></div>
+      <div class="dlist mt1" style="gap:7px">
+        <div class="icard pc"><span class="ic">🐬</span><h4>Workbench</h4><p>Server → <b>Data Import</b> → Import from Self-Contained File → <b>Start Import</b>. Opening a 6 MB file in the editor tab works but is slow.</p></div>
+        <div class="icard pc"><span class="ic">🧯</span><h4>"The '&lt;' operator is reserved"</h4><p>That is PowerShell, not MySQL. Use the <span class="mono">cmd /c</span> line above. Use forward slashes in <span class="mono">SOURCE</span> paths.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>proof 1 · the tables (and views) exist</span></div><pre><code class="language-sql">USE sajilo_practice;
+SHOW FULL TABLES;</code></pre></div><div class="sqlwin res" style="max-height:none"><div class="rtab"><b>10 rows</b></div><table class="grid"><tr><th>Tables_in_sajilo_practice</th><th>Table_type</th></tr><tr><td>account</td><td>BASE TABLE</td></tr><tr><td>account_holder</td><td>BASE TABLE</td></tr><tr><td>account_type</td><td>BASE TABLE</td></tr><tr><td>branch</td><td>BASE TABLE</td></tr><tr><td>card</td><td>BASE TABLE</td></tr><tr><td>customer</td><td>BASE TABLE</td></tr><tr><td>employee</td><td>BASE TABLE</td></tr><tr><td>loan</td><td>BASE TABLE</td></tr><tr><td>loan_payment</td><td>BASE TABLE</td></tr><tr><td>txn</td><td>BASE TABLE</td></tr></table></div>
+      <p class="cap">Table_type tells tables from views: a ready-made view shows as <b>VIEW</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ─────────────────────────────────────────────── COUNTS -->
+<section data-label="Import · backup">
+<div class="toprow"><span class="kicker">Proof 2</span><span class="tag dql">DQL</span><span class="tag min">counts you can trust</span></div>
+  <h2>Count rows with COUNT(*), not with an estimate</h2>
+  <div class="split" style="grid-template-columns:1.15fr 0.85fr;gap:18px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>exact counts next to information_schema's estimate</span></div><pre><code class="language-sql">SELECT 'customer' AS table_name,
+       (SELECT COUNT(*) FROM customer) AS exact_rows,
+       (SELECT table_rows FROM information_schema.tables
+        WHERE  table_schema = 'sajilo_practice'
+          AND  table_name   = 'customer') AS estimate
+UNION ALL
+SELECT 'account', (SELECT COUNT(*) FROM account),
+       (SELECT table_rows FROM information_schema.tables
+        WHERE table_schema = 'sajilo_practice' AND table_name = 'account')
+UNION ALL
+SELECT 'txn', (SELECT COUNT(*) FROM txn),
+       (SELECT table_rows FROM information_schema.tables
+        WHERE table_schema = 'sajilo_practice' AND table_name = 'txn');</code></pre></div><div class="sqlwin res"><div class="rtab"><b>3 rows</b></div><table class="grid"><tr><th>table_name</th><th class="n">exact_rows</th><th class="n">estimate</th></tr><tr><td>customer</td><td class="n">1200</td><td class="n">1200</td></tr><tr><td>account</td><td class="n">1390</td><td class="n">1390</td></tr><tr class="hit"><td>txn</td><td class="n">21002</td><td class="n">21052</td></tr></table></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">🎯</span><h4>COUNT(*) is exact</h4><p>It reads the table now. Use it for every number you put in a report.</p></div>
+      <div class="icard pc"><span class="ic">🎲</span><h4>table_rows is a guess</h4><p>For InnoDB it is a sample-based estimate: look at <b>txn</b>. Workbench's "Table Inspector" shows the same estimate.</p></div>
+      <div class="icard pc"><span class="ic">🧱</span><h4>UNION ALL = one screenshot</h4><p>Three counts in one result is easier to read (and to compare after a restore) than three separate queries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 ─────────────────────────────────────────────── MYSQLDUMP -->
+<section data-label="Import · backup">
+<div class="toprow"><span class="kicker">Back up</span><span class="tag min">mysqldump</span><span class="tag th">📖 Theory</span></div>
+  <h2>mysqldump: what each part of the command does</h2>
+  <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>Terminal · back up one database to a file</span></div><pre><code class="nohighlight plain">mysqldump -u root -p --single-transaction --routines --triggers --events --set-gtid-purged=OFF sajilo_practice &gt; sajilo_practice_backup.sql</code></pre></div>
+  <div class="g3 mt1" style="gap:10px">
+    <div class="icard pc"><span class="ic">📸</span><h4>--single-transaction</h4><p>Reads all InnoDB tables from one consistent snapshot without locking them.</p></div>
+    <div class="icard pc"><span class="ic">⚙️</span><h4>--routines · --triggers · --events</h4><p>Also save procedures and functions, triggers (on by default, write it anyway) and scheduled events. Views are always saved.</p></div>
+    <div class="icard pc"><span class="ic">🆔</span><h4>--set-gtid-purged=OFF</h4><p>Leaves out the GTID line that makes a restore fail on a server with GTIDs ("GTID error").</p></div>
+    <div class="icard pc"><span class="ic">🎯</span><h4>sajilo_practice</h4><p>The database name alone: the file gets <b>no</b> CREATE DATABASE and <b>no</b> USE, so you choose where it goes.</p></div>
+    <div class="icard pc"><span class="ic">💾</span><h4>&gt; file.sql</h4><p>Sends the output to a file. In <b>PowerShell</b> use <span class="mono">--result-file=file.sql</span> instead: '&gt;' there can write UTF-16 and break the restore.</p></div>
+    <div class="icard pc"><span class="ic">🐬</span><h4>Workbench</h4><p>Server → <b>Data Export</b>: tick the schema, "Dump Stored Procedures", "Dump Events", "Dump Triggers", Export to Self-Contained File.</p></div>
+  </div>
+  <div class="split mt1" style="grid-template-columns:0.9fr 1.1fr;gap:16px">
+    <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>what our real backup file contains</span></div><pre><code class="nohighlight plain">size                 2.5M
+CREATE TABLE lines   10
+INSERT INTO lines    11
+CREATE DATABASE      0
+USE lines            0</code></pre></div>
+    <div class="callout tip mt0" style="font-size:14px"><span class="lbl">🔍 Look inside the file</span>It is plain SQL: open it in a text editor. The header says <span class="mono">-- Host: … Database: sajilo_practice</span>, then one <span class="mono">CREATE TABLE</span> per table and long multi-row <span class="mono">INSERT</span>s. A backup you never opened is a backup you never tested.</div>
+  </div>
+</section>
+
+<!-- 18 ─────────────────────────────────────────────── RESTORE -->
+<section data-label="Import · backup">
+<div class="toprow"><span class="kicker">Restore and prove</span><span class="tag min">into a NEW database</span></div>
+  <h2>Restore the backup somewhere new, then prove it matches</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal · 1 create the target, 2 load the file</span></div><pre><code class="nohighlight plain">mysql -u root -p -e "CREATE DATABASE sajilo_restore_demo"
+mysql -u root -p sajilo_restore_demo &lt; sajilo_practice_backup.sql</code></pre></div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">⚠️ The --databases trap</span><span class="mono">mysqldump --databases sajilo_practice</span> writes <span class="mono">CREATE DATABASE</span> and <span class="mono">USE sajilo_practice</span> into the file. Restoring it then overwrites the <b>original</b>, whatever target you type.</div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>proof 2 · checksums agree too</span></div><pre><code class="language-sql">CHECKSUM TABLE sajilo_practice.txn,
+               sajilo_restore_demo.txn;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>2 rows</b></div><table class="grid"><tr><th>Table</th><th class="n">Checksum</th></tr><tr><td>sajilo_practice.txn</td><td class="n">888054452</td></tr><tr><td>sajilo_restore_demo.txn</td><td class="n">888054452</td></tr></table></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>proof 1 · same counts, side by side</span></div><pre><code class="language-sql">SELECT 'customer' AS table_name,
+  (SELECT COUNT(*) FROM sajilo_practice.customer)     AS original,
+  (SELECT COUNT(*) FROM sajilo_restore_demo.customer) AS restored
+UNION ALL
+SELECT 'account',
+  (SELECT COUNT(*) FROM sajilo_practice.account),
+  (SELECT COUNT(*) FROM sajilo_restore_demo.account)
+UNION ALL
+SELECT 'txn',
+  (SELECT COUNT(*) FROM sajilo_practice.txn),
+  (SELECT COUNT(*) FROM sajilo_restore_demo.txn);</code></pre></div><div class="sqlwin res"><div class="rtab"><b>3 rows</b></div><table class="grid"><tr><th>table_name</th><th class="n">original</th><th class="n">restored</th></tr><tr><td>customer</td><td class="n">1200</td><td class="n">1200</td></tr><tr><td>account</td><td class="n">1390</td><td class="n">1390</td></tr><tr><td>txn</td><td class="n">21002</td><td class="n">21002</td></tr></table></div>
+      <p class="cap">A <b>database.table</b> name reads another database without <span class="mono">USE</span>, so one query compares both copies.</p>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">📸 Evidence</span>Screenshot the two commands (or the Workbench import log), then this one result. "Original = restored" on every row is the proof.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ─────────────────────────────────────────────── SIX CONSTRAINTS -->
+<section data-label="Constraints">
+<div class="toprow"><span class="kicker">Part D · Constraints</span><span class="tag ddl">DDL</span><span class="tag th">📖 Theory</span></div>
+  <h2>Six constraints, one example each from sajilo_practice</h2>
+  <table class="ctab">
+    <tr><th>Constraint</th><th>Example in sajilo_practice</th><th>The rule it enforces (one sentence)</th><th>In SHOW CREATE TABLE</th></tr>
+    <tr><td>PRIMARY KEY</td><td class="mono">account.account_id</td><td>Every account has an id, and no two accounts share it.</td><td class="mono">PRIMARY KEY (`account_id`)</td></tr>
+    <tr><td>FOREIGN KEY</td><td class="mono">account.branch_id → branch</td><td>An account can only point at a branch that exists.</td><td class="mono">CONSTRAINT `fk_account_branch` FOREIGN KEY …</td></tr>
+    <tr><td>UNIQUE</td><td class="mono">customer.mobile</td><td>Two customers can never have the same mobile number.</td><td class="mono">UNIQUE KEY `uq_customer_mobile`</td></tr>
+    <tr><td>CHECK</td><td class="mono">account.balance</td><td>A balance can never be negative.</td><td class="mono">CHECK ((`balance` &gt;= 0))</td></tr>
+    <tr><td>DEFAULT</td><td class="mono">account.status</td><td>A new account is ACTIVE unless the INSERT says otherwise.</td><td class="mono">DEFAULT 'ACTIVE'</td></tr>
+    <tr><td>NOT NULL</td><td class="mono">customer.first_name</td><td>A customer row cannot be saved without a first name.</td><td class="mono">`first_name` … NOT NULL</td></tr>
+  </table>
+  <div class="split mt1" style="gap:16px">
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🧭 Table, column, rule</span>A good answer names the <b>table and column</b>, then says the rule in business words ("cannot be negative"), not just the syntax.</div>
+    <div class="callout warn mt0" style="font-size:14.5px"><span class="lbl">⚠️ UNIQUE ≠ PRIMARY KEY</span>A table has one PK but can have many UNIQUE keys, and a UNIQUE column may allow NULL (<span class="mono">customer.email</span> does).</div>
+  </div>
+</section>
+
+<!-- 20 ─────────────────────────────────────────────── FIND THEM -->
+<section data-label="Constraints">
+<div class="toprow"><span class="kicker">Find them yourself</span><span class="tag dql">DQL</span><span class="tag min">information_schema</span></div>
+  <h2>Let MySQL list the constraints of any database</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>PK, FK, UNIQUE and CHECK: how many, and one example</span></div><pre><code class="language-sql">SELECT constraint_type,
+       COUNT(*) AS how_many,
+       MIN(CONCAT(table_name, '.', constraint_name)) AS example
+FROM   information_schema.table_constraints
+WHERE  table_schema = 'sajilo_practice'
+GROUP  BY constraint_type;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>CONSTRAINT_TYPE</th><th class="n">how_many</th><th>example</th></tr><tr><td>PRIMARY KEY</td><td class="n">10</td><td>account.PRIMARY</td></tr><tr><td>UNIQUE</td><td class="n">5</td><td>account.uq_account_no</td></tr><tr><td>FOREIGN KEY</td><td class="n">10</td><td>account.fk_account_branch</td></tr><tr><td>CHECK</td><td class="n">8</td><td>account.chk_account_balance</td></tr></table></div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>DEFAULT and NOT NULL live on the columns</span></div><pre><code class="language-sql">SELECT table_name, column_name, column_default, is_nullable
+FROM   information_schema.columns
+WHERE  table_schema = 'sajilo_practice'
+  AND  column_default IS NOT NULL
+ORDER  BY table_name, ordinal_position;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>12 rows</b></div><table class="grid"><tr><th>TABLE_NAME</th><th>COLUMN_NAME</th><th>COLUMN_DEFAULT</th><th>IS_NULLABLE</th></tr><tr><td>account</td><td>balance</td><td>0.00</td><td>NO</td></tr><tr><td>account</td><td>status</td><td>ACTIVE</td><td>NO</td></tr><tr><td>account</td><td>created_at</td><td>CURRENT_TIMESTAMP</td><td>NO</td></tr><tr><td colspan="4" class="more">… 9 more rows</td></tr></table></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">🥇</span><h4>Fastest for one table</h4><p><span class="mono">SHOW CREATE TABLE account;</span> shows all six kinds at once. It is also the clearest screenshot.</p></div>
+      <div class="icard pc"><span class="ic">🔗</span><h4>Which tables point here?</h4><p><span class="mono">information_schema.referential_constraints</span> lists each FK with its <b>DELETE_RULE</b> (slide 22).</p></div>
+      <div class="icard pc"><span class="ic">🧪</span><h4>CHECK clauses</h4><p><span class="mono">information_schema.check_constraints</span> shows the condition text of every CHECK.</p></div>
+      <div class="icard pc"><span class="ic">🚫</span><h4>NOT NULL</h4><p>Columns with <span class="mono">is_nullable = 'NO'</span>. Every PK column is NOT NULL automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 ─────────────────────────────────────────────── BUILD A CHILD TABLE -->
+<section data-label="Constraints">
+<div class="toprow"><span class="kicker">Build one</span><span class="tag ddl">DDL</span><span class="tag dml">DML</span></div>
+  <h2>A new child table with PK, FK, CHECK and DEFAULT</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>card disputes, linked to transactions</span></div><pre><code class="language-sql">CREATE TABLE card_dispute (
+  dispute_id      INT UNSIGNED    NOT NULL AUTO_INCREMENT,
+  txn_id          BIGINT UNSIGNED NOT NULL,
+  dispute_date    DATE            NOT NULL DEFAULT (CURRENT_DATE),
+  amount_disputed DECIMAL(15,2)   NOT NULL,
+  reason          VARCHAR(200),
+  CONSTRAINT pk_card_dispute PRIMARY KEY (dispute_id),
+  CONSTRAINT fk_dispute_txn FOREIGN KEY (txn_id)
+             REFERENCES txn (txn_id),
+  CONSTRAINT chk_dispute_amount CHECK (amount_disputed &gt; 0)
+);
+
+INSERT INTO card_dispute (txn_id, amount_disputed, reason)
+VALUES (20629, 3750.00, 'ATM did not dispense cash');
+
+SELECT * FROM card_dispute;</code></pre></div><div class="okbox">Query OK, 0 rows affected</div><div class="okbox">Query OK, 1 row affected</div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th class="n">dispute_id</th><th class="n">txn_id</th><th>dispute_date</th><th class="n">amount_disputed</th><th>reason</th></tr><tr><td class="n">1</td><td class="n">20629</td><td>2026-11-30</td><td class="n">3750.00</td><td>ATM did not dispense cash</td></tr></table></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">📅</span><h4>DEFAULT (CURRENT_DATE)</h4><p>The INSERT left out <span class="mono">dispute_date</span>, so MySQL filled in today. The brackets are required for an expression default.</p></div>
+      <div class="icard pc"><span class="ic">🧬</span><h4>FK types must match</h4><p><span class="mono">txn.txn_id</span> is BIGINT UNSIGNED, so the FK column is too. A different type gives error 3780. Check with <span class="mono">DESCRIBE txn;</span></p></div>
+      <div class="icard pc"><span class="ic">🏷️</span><h4>Name your constraints</h4><p><span class="mono">fk_…</span>, <span class="mono">chk_…</span>: the name appears in every error message, so you see which rule fired.</p></div>
+      <div class="icard pc"><span class="ic">🎯</span><h4>Valid row first</h4><p>Insert one row that passes every rule, then show it, before you test the failures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 ─────────────────────────────────────────────── MAKE THEM FIRE -->
+<section data-label="Constraints">
+<div class="toprow"><span class="kicker">Make the rules fire</span><span class="tag dml">DML</span><span class="tag min">errors are evidence too</span></div>
+  <h2>Three statements MySQL refuses, and why</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>rejected by CHECK, by FOREIGN KEY, and a parent delete</span></div><pre><code class="language-sql">INSERT INTO card_dispute (txn_id, amount_disputed, reason)
+VALUES (20629, -50.00, 'negative amount');
+
+INSERT INTO card_dispute (txn_id, amount_disputed, reason)
+VALUES (999999, 100.00, 'no such transaction');
+
+DELETE FROM branch WHERE branch_code = 'PKR1';</code></pre></div><div class="errbox sm">ERROR 3819 (HY000): Check constraint &#x27;chk_dispute_amount&#x27; is violated.</div><div class="errbox sm">ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`sajilo_practice`.`card_dispute`, CONSTRAINT `fk_dispute_txn` FOREIGN KEY (`txn_id`) REFERENCES `txn` (`txn_id`))</div><div class="errbox sm">ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`sajilo_practice`.`account`, CONSTRAINT `fk_account_branch` FOREIGN KEY (`branch_id`) REFERENCES `branch` (`branch_id`) ON DELETE RESTRICT ON UPDATE CASCADE)</div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>who depends on branch, and what happens on DELETE?</span></div><pre><code class="language-sql">SELECT table_name AS child_table, constraint_name, delete_rule
+FROM   information_schema.referential_constraints
+WHERE  constraint_schema     = 'sajilo_practice'
+  AND  referenced_table_name = 'branch';</code></pre></div><div class="sqlwin res"><div class="rtab"><b>2 rows</b></div><table class="grid"><tr><th>child_table</th><th>CONSTRAINT_NAME</th><th>DELETE_RULE</th></tr><tr><td>account</td><td>fk_account_branch</td><td>RESTRICT</td></tr><tr><td>employee</td><td>fk_emp_branch</td><td>RESTRICT</td></tr></table></div>
+    </div>
+    <div>
+      <table class="ctab">
+        <tr><th>ON DELETE</th><th>When the parent row is deleted…</th></tr>
+        <tr><td>RESTRICT</td><td>refused while children exist (error 1451). Also the default, NO ACTION.</td></tr>
+        <tr><td>CASCADE</td><td>the child rows are deleted too, silently</td></tr>
+        <tr><td>SET NULL</td><td>the children stay; their FK becomes NULL</td></tr>
+      </table>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🗣️ Explain 1451 in one line</span>Pokhara Lakeside still has <b>159 accounts</b> and <b>7 employees</b> whose FK points at it, and the rule is RESTRICT, so deleting it would leave orphans.</div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">📸 Evidence</span>Screenshot the statement <b>and</b> the red error line. The constraint name in the message (<span class="mono">chk_dispute_amount</span>, <span class="mono">fk_dispute_txn</span>) shows which rule fired.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 ─────────────────────────────────────────────── EVIDENCE PATTERN -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">Part E · Changing data</span><span class="tag min">the evidence pattern</span><span class="tag th">📖 Theory</span></div>
+  <h2>Before → change → after: the pattern for every change</h2>
+  <div class="steps-h">
+    <div class="sh ddl"><span class="pill">1</span><h4>Label</h4><p>A comment with the question number at the top.</p><code>-- Task 1 (e)(ii)</code></div>
+    <div class="sh dml"><span class="pill">2</span><h4>Before</h4><p>SELECT the rows you will touch, and COUNT them.</p><code>SELECT … WHERE …</code></div>
+    <div class="sh dql"><span class="pill">3</span><h4>Change</h4><p>Inside a transaction; note "n rows affected".</p><code>START TRANSACTION</code></div>
+    <div class="sh dcl"><span class="pill">4</span><h4>After</h4><p>The same SELECT again: the values changed.</p><code>SELECT … WHERE …</code></div>
+    <div class="sh tcl"><span class="pill">5</span><h4>Decide</h4><p>COMMIT if right, ROLLBACK if not.</p><code>COMMIT;</code></div>
+  </div>
+  <div class="split mt1" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>a template you can copy</span></div><pre><code class="language-sql">-- Task 1 (e)(ii) · student 12345678
+SELECT …columns…  FROM …  WHERE …;   -- before
+START TRANSACTION;
+UPDATE … SET …   WHERE …;            -- n rows affected
+SELECT …columns…  FROM …  WHERE …;   -- after
+COMMIT;</code></pre></div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">📸</span><h4>One screenshot, three things</h4><p>The code, the result grid and the <b>Action Output</b> line ("4 row(s) affected"). Crop the rest of the screen.</p></div>
+      <div class="icard pc"><span class="ic">🔁</span><h4>Same WHERE before and after</h4><p>Copy the WHERE from the UPDATE into both SELECTs, so you show exactly the rows that changed.</p></div>
+      <div class="icard pc"><span class="ic">🏷️</span><h4>Caption every image</h4><p>"Task 1 (e)(ii): Soft Drinks prices before" under the screenshot in the report.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 ─────────────────────────────────────────────── DDL -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">Changing structure</span><span class="tag ddl">DDL</span><span class="tag min">ALTER TABLE · CREATE VIEW</span></div>
+  <h2>Add a column, then a view that compares two columns</h2>
+  <div class="split" style="grid-template-columns:0.95fr 1.05fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>ALTER TABLE with before and after</span></div><pre><code class="language-sql">SELECT GROUP_CONCAT(column_name ORDER BY ordinal_position) AS card_columns
+FROM   information_schema.columns
+WHERE  table_schema = 'sajilo_practice' AND table_name = 'card';
+
+ALTER TABLE card ADD COLUMN blocked_on DATE NULL;
+
+SELECT GROUP_CONCAT(column_name ORDER BY ordinal_position) AS card_columns
+FROM   information_schema.columns
+WHERE  table_schema = 'sajilo_practice' AND table_name = 'card';
+
+SELECT card_no, card_status, blocked_on FROM card LIMIT 2;</code></pre></div><div class="sqlwin res"><div class="rtab">before · <b>1 row</b></div><table class="grid"><tr><th>card_columns</th></tr><tr><td>card_no,customer_id,card_type,card_status,issued_on,expiry_date</td></tr></table></div><div class="sqlwin res"><div class="rtab">after · <b>1 row</b></div><table class="grid"><tr><th>card_columns</th></tr><tr><td>card_no,customer_id,card_type,card_status,issued_on,expiry_date,blocked_on</td></tr></table></div><div class="sqlwin res"><div class="rtab">old rows get NULL · <b>2 rows</b></div><table class="grid"><tr><th class="n">card_no</th><th>card_status</th><th class="n">blocked_on</th></tr><tr><td class="n">5200000000000001</td><td>ACTIVE</td><td class="n"><span class="nul">NULL</span></td></tr><tr><td class="n">5200000000000002</td><td>BLOCKED</td><td class="n"><span class="nul">NULL</span></td></tr></table></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>active accounts below their type's minimum balance</span></div><pre><code class="language-sql">CREATE OR REPLACE VIEW vw_below_minimum AS
+SELECT b.name AS branch, a.account_no, t.type_name,
+       a.balance, t.min_balance
+FROM   account a
+JOIN   account_type t ON t.type_code = a.type_code
+JOIN   branch b       ON b.branch_id = a.branch_id
+WHERE  a.status = 'ACTIVE'
+  AND  a.balance &lt; t.min_balance;
+
+SELECT * FROM vw_below_minimum ORDER BY balance, account_no LIMIT 4;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>branch</th><th class="n">account_no</th><th>type_name</th><th class="n">balance</th><th class="n">min_balance</th></tr><tr><td>Kathmandu Main</td><td class="n">010000000054</td><td>Savings</td><td class="n">0.00</td><td class="n">1000.00</td></tr><tr><td>Kathmandu Main</td><td class="n">010000000139</td><td>Savings</td><td class="n">0.00</td><td class="n">1000.00</td></tr><tr><td>Kathmandu Main</td><td class="n">010000000178</td><td>Savings</td><td class="n">0.00</td><td class="n">1000.00</td></tr><tr><td>Kathmandu Main</td><td class="n">010000000762</td><td>Savings</td><td class="n">0.00</td><td class="n">1000.00</td></tr></table></div>
+      <p class="cap">The view holds <b>60 rows</b>. A view stores the <b>query</b>, not the rows: tomorrow's deposits change its answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 25 ─────────────────────────────────────────────── TRIGGER -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">Triggers</span><span class="tag ddl">DDL</span><span class="tag min">how a change log fills itself</span><span class="tag th">📖 Theory</span></div>
+  <h2>A trigger writes the audit log for you</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>a log table and an AFTER UPDATE trigger</span></div><pre><code class="language-sql">CREATE TABLE salary_change_log (
+  log_id      INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  employee_id INT UNSIGNED  NOT NULL,
+  old_salary  DECIMAL(10,2) NOT NULL,
+  new_salary  DECIMAL(10,2) NOT NULL,
+  changed_at  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TRIGGER trg_salary_log
+AFTER UPDATE ON employee
+FOR EACH ROW
+INSERT INTO salary_change_log (employee_id, old_salary, new_salary)
+SELECT OLD.employee_id, OLD.salary, NEW.salary
+FROM   DUAL
+WHERE  OLD.salary &lt;&gt; NEW.salary;
+
+SELECT trigger_name, action_timing, event_manipulation,
+       event_object_table
+FROM   information_schema.triggers
+WHERE  trigger_schema = 'sajilo_practice';</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th>TRIGGER_NAME</th><th>ACTION_TIMING</th><th>EVENT_MANIPULATION</th><th>EVENT_OBJECT_TABLE</th></tr><tr><td>trg_salary_log</td><td>AFTER</td><td>UPDATE</td><td>employee</td></tr></table></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">⏱️</span><h4>AFTER UPDATE … FOR EACH ROW</h4><p>Runs once for <b>every row</b> an UPDATE changes, after the change. An UPDATE of 4 rows writes 4 log rows.</p></div>
+      <div class="icard pc"><span class="ic">🔄</span><h4>OLD and NEW</h4><p><span class="mono">OLD.salary</span> = the value before, <span class="mono">NEW.salary</span> = after. The WHERE skips updates that did not change the salary.</p></div>
+      <div class="icard pc"><span class="ic">🔍</span><h4>Find the triggers in any database</h4><p><span class="mono">SHOW TRIGGERS;</span> or the query on the left; <span class="mono">SHOW CREATE TRIGGER name;</span> shows the body.</p></div>
+      <div class="icard pc"><span class="ic">🧾</span><h4>Your evidence</h4><p>You never INSERT into the log yourself. After the UPDATE, <span class="mono">SELECT * FROM the_log</span> shows the rows the trigger wrote.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 ─────────────────────────────────────────────── UPDATE -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">UPDATE</span><span class="tag dml">DML</span><span class="tag min">by a percentage, filtered through another table</span></div>
+  <h2>Raise Pokhara Lakeside tellers by 5%, with proof</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>before · change · after · log</span></div><pre><code class="language-sql">SELECT e.employee_id, e.first_name, e.salary
+FROM   employee e
+JOIN   branch b ON b.branch_id = e.branch_id
+WHERE  b.name = 'Pokhara Lakeside' AND e.role = 'TELLER';   -- before
+
+START TRANSACTION;
+UPDATE employee e
+JOIN   branch b ON b.branch_id = e.branch_id
+SET    e.salary = ROUND(e.salary * 1.05, 2)
+WHERE  b.name = 'Pokhara Lakeside' AND e.role = 'TELLER';
+
+SELECT e.employee_id, e.first_name, e.salary
+FROM   employee e
+JOIN   branch b ON b.branch_id = e.branch_id
+WHERE  b.name = 'Pokhara Lakeside' AND e.role = 'TELLER';   -- after
+
+SELECT employee_id, old_salary, new_salary FROM salary_change_log;
+COMMIT;</code></pre></div>
+      <div class="callout tip mt1" style="font-size:13.5px"><span class="lbl">🔀 Same change, other spelling</span><span class="mono">UPDATE employee SET salary = ROUND(salary * 1.05, 2) WHERE role = 'TELLER' AND branch_id = (SELECT branch_id FROM branch WHERE name = 'Pokhara Lakeside');</span></div>
+    </div>
+    <div>
+      <div class="g2"><div class="sqlwin res"><div class="rtab">before · <b>4 rows</b></div><table class="grid"><tr><th class="n">employee_id</th><th>first_name</th><th class="n">salary</th></tr><tr><td class="n">26</td><td>Gopal</td><td class="n">41000.00</td></tr><tr><td class="n">27</td><td>Januka</td><td class="n">44000.00</td></tr><tr><td class="n">28</td><td>Gopal</td><td class="n">48000.00</td></tr><tr><td class="n">29</td><td>Aastha</td><td class="n">43000.00</td></tr></table></div><div class="okbox">Query OK, 4 rows affected · Rows matched: 4  Changed: 4  Warnings: 0</div><div class="sqlwin res"><div class="rtab">after · <b>4 rows</b></div><table class="grid"><tr><th class="n">employee_id</th><th>first_name</th><th class="n">salary</th></tr><tr><td class="n">26</td><td>Gopal</td><td class="n">43050.00</td></tr><tr><td class="n">27</td><td>Januka</td><td class="n">46200.00</td></tr><tr><td class="n">28</td><td>Gopal</td><td class="n">50400.00</td></tr><tr><td class="n">29</td><td>Aastha</td><td class="n">45150.00</td></tr></table></div><div class="sqlwin res"><div class="rtab">salary_change_log (trigger) · <b>4 rows</b></div><table class="grid"><tr><th class="n">employee_id</th><th class="n">old_salary</th><th class="n">new_salary</th></tr><tr><td class="n">26</td><td class="n">41000.00</td><td class="n">43050.00</td></tr><tr><td class="n">27</td><td class="n">44000.00</td><td class="n">46200.00</td></tr><tr><td class="n">28</td><td class="n">48000.00</td><td class="n">50400.00</td></tr><tr><td class="n">29</td><td class="n">43000.00</td><td class="n">45150.00</td></tr></table></div></div>
+      <p class="cap">41,000.00 × 1.05 = 43,050.00. ROUND(…, 2) keeps money at two decimals; the trigger wrote one log row per changed salary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 27 ─────────────────────────────────────────────── DELETE -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">DELETE</span><span class="tag dml">DML</span><span class="tag min">parents, children and the FK rule</span></div>
+  <h2>DELETE with child rows: RESTRICT or CASCADE?</h2>
+  <div class="split" style="gap:16px">
+    <div>
+      <p class="h3s">RESTRICT · sajilo_practice: loans and their payments</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>closed loans from before 2024</span></div><pre><code class="language-sql">SELECT COUNT(*) AS loans FROM loan
+WHERE  status = 'CLOSED' AND disbursed_on &lt; '2024-01-01';
+SELECT COUNT(*) AS payments FROM loan_payment
+WHERE  loan_id IN (SELECT loan_id FROM loan
+       WHERE status = 'CLOSED' AND disbursed_on &lt; '2024-01-01');
+START TRANSACTION;
+DELETE FROM loan WHERE status = 'CLOSED' AND disbursed_on &lt; '2024-01-01';
+DELETE FROM loan_payment WHERE loan_id IN (…same subquery…);
+DELETE FROM loan WHERE status = 'CLOSED' AND disbursed_on &lt; '2024-01-01';
+-- the two COUNTs again, then COMMIT (here: ROLLBACK)</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">loans to delete</span><span class="rs">loans = 21</span></div><div class="ln"><span class="st">their payments</span><span class="rs">payments = 522</span></div><div class="ln"><span class="st">START TRANSACTION</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">DELETE loans first</span><span class="er">ERROR 1451 (23000): Cannot delete or update a parent row (fk_pay_loan)</span></div><div class="ln"><span class="st">DELETE payments</span><span class="ok">Query OK, 522 rows affected</span></div><div class="ln"><span class="st">DELETE loans</span><span class="ok">Query OK, 21 rows affected</span></div><div class="ln"><span class="st">loans left</span><span class="rs">loans = 0</span></div><div class="ln"><span class="st">payments left</span><span class="rs">payments = 0</span></div><div class="ln"><span class="st">ROLLBACK (demo only)</span><span class="ok">Query OK, 0 rows affected</span></div></div>
+    </div>
+    <div>
+      <p class="h3s">CASCADE · kirana_demo: bills and their lines</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>bills printed before 3 Nov 2026</span></div><pre><code class="language-sql">SELECT COUNT(*) AS bills FROM bill
+WHERE  bill_at &lt; '2026-11-03';
+SELECT COUNT(*) AS bill_lines FROM bill_line l
+JOIN   bill b ON b.bill_no = l.bill_no
+WHERE  b.bill_at &lt; '2026-11-03';
+START TRANSACTION;
+DELETE FROM bill WHERE bill_at &lt; '2026-11-03';
+-- the two COUNTs again, plus all lines left</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">bills to delete</span><span class="rs">bills = 2</span></div><div class="ln"><span class="st">their lines</span><span class="rs">bill_lines = 5</span></div><div class="ln"><span class="st">START TRANSACTION</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">DELETE bills only</span><span class="ok">Query OK, 2 rows affected</span></div><div class="ln"><span class="st">bills left</span><span class="rs">bills = 0</span></div><div class="ln"><span class="st">their lines left</span><span class="rs">bill_lines = 0</span></div><div class="ln"><span class="st">all lines left</span><span class="rs">all_lines = 2</span></div><div class="ln"><span class="st">ROLLBACK (demo only)</span><span class="ok">Query OK, 0 rows affected</span></div></div>
+      <div class="callout warn mt1" style="font-size:13.5px"><span class="lbl">👀 "rows affected" counts the parent table only</span>The DELETE said 2 rows, yet 5 lines vanished with them. Only before/after counts of <b>both</b> tables show that. Check the rule first: <span class="mono">delete_rule</span> in <span class="mono">referential_constraints</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 ─────────────────────────────────────────────── TCL -->
+<section data-label="DDL · DML · TCL">
+<div class="toprow"><span class="kicker">Transactions</span><span class="tag tcl">TCL</span><span class="tag min">ROLLBACK · COMMIT · the DDL trap</span></div>
+  <h2>ROLLBACK forgets, COMMIT keeps, DDL commits for you</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>session A · ROLLBACK</span></div><pre><code class="language-sql">START TRANSACTION;
+INSERT INTO customer (first_name, last_name, date_of_birth,
+                      mobile, issue_district, citizenship_no)
+VALUES ('Test', 'Rollback', '2000-01-01',
+        '9800000001', 'Kathmandu', 'DEMO-0001');
+SELECT customer_id, first_name, last_name
+FROM   customer WHERE mobile = '9800000001';
+ROLLBACK;
+SELECT COUNT(*) AS still_there
+FROM   customer WHERE mobile = '9800000001';</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">START TRANSACTION</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">INSERT a customer</span><span class="ok">Query OK, 1 row affected</span></div><div class="ln"><span class="st">visible inside the transaction?</span><span class="rs">customer_id = 1216 · first_name = Test · last_name = Rollback</span></div><div class="ln"><span class="st">ROLLBACK</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">still there?</span><span class="rs">still_there = 0</span></div></div>
+    </div>
+    <div>
+      <p class="h3s">Session B · the same with COMMIT</p>
+      <div class="sqlwin res log"><div class="ln"><span class="st">START TRANSACTION</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">INSERT a customer</span><span class="ok">Query OK, 1 row affected</span></div><div class="ln"><span class="st">COMMIT</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">still there?</span><span class="rs">still_there = 1</span></div></div>
+      <p class="h3s mt1">Session C · a CREATE TABLE in the middle</p>
+      <div class="sqlwin res log"><div class="ln"><span class="st">START TRANSACTION</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">INSERT a customer</span><span class="ok">Query OK, 1 row affected</span></div><div class="ln"><span class="st">CREATE TABLE tcl_note (id INT)</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">ROLLBACK</span><span class="ok">Query OK, 0 rows affected</span></div><div class="ln"><span class="st">still there?</span><span class="rs">still_there = 1</span></div></div>
+    </div>
+  </div>
+  <div class="g3 mt1" style="gap:10px">
+    <div class="icard pc"><span class="ic">↩️</span><h4>ROLLBACK</h4><p>Undoes everything since START TRANSACTION. The row existed only inside the transaction.</p></div>
+    <div class="icard pc"><span class="ic">✅</span><h4>COMMIT</h4><p>Makes the change permanent and visible to every other session. ROLLBACK after it does nothing.</p></div>
+    <div class="icard pc"><span class="ic">🪤</span><h4>Implicit commit</h4><p>CREATE, ALTER, DROP and TRUNCATE commit first, so session C's ROLLBACK came too late.</p></div>
+  </div>
+</section>
+
+<!-- 29 ─────────────────────────────────────────────── FOR EACH -->
+<section data-label="Queries">
+<div class="toprow"><span class="kicker">Part F · Report queries</span><span class="tag dql">DQL</span><span class="tag min">"for each …"</span></div>
+  <h2>"For each branch…": one row per group, zeros included</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>deposits per branch in 2026</span></div><pre><code class="language-sql">SELECT b.name                      AS branch,
+       COUNT(t.txn_id)             AS deposits_2026,
+       COALESCE(SUM(t.amount), 0)  AS total_2026
+FROM   branch b
+LEFT   JOIN account a ON a.branch_id = b.branch_id
+LEFT   JOIN txn t     ON t.account_id = a.account_id
+                     AND t.txn_type = 'DEPOSIT'
+                     AND t.txn_at &gt;= '2026-01-01'
+                     AND t.txn_at &lt;  '2027-01-01'
+GROUP  BY b.branch_id, b.name
+ORDER  BY total_2026 DESC;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>12 rows</b></div><table class="grid"><tr><th>branch</th><th class="n">deposits_2026</th><th class="n">total_2026</th></tr><tr><td>Kathmandu Main</td><td class="n">536</td><td class="n">14473500.00</td></tr><tr><td>Patan</td><td class="n">238</td><td class="n">5540250.00</td></tr><tr><td>Bhaktapur Durbar</td><td class="n">143</td><td class="n">5393250.00</td></tr><tr><td>Pokhara Lakeside</td><td class="n">137</td><td class="n">4613250.00</td></tr><tr><td>Butwal Center</td><td class="n">130</td><td class="n">4191250.00</td></tr><tr><td>Bharatpur</td><td class="n">145</td><td class="n">3860000.00</td></tr><tr><td>Biratnagar Hub</td><td class="n">175</td><td class="n">3655750.00</td></tr><tr><td>Janakpur</td><td class="n">121</td><td class="n">2484000.00</td></tr><tr><td>Nepalgunj</td><td class="n">95</td><td class="n">2364750.00</td></tr><tr><td>Dhangadhi</td><td class="n">87</td><td class="n">2327750.00</td></tr><tr><td>Dharan</td><td class="n">60</td><td class="n">2009250.00</td></tr><tr><td>Hetauda</td><td class="n">0</td><td class="n">0.00</td></tr></table></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">0️⃣</span><h4>Keep the empty groups</h4><p>Start FROM the group table and LEFT JOIN, with the filters in <b>ON</b>. Hetauda shows 0. Move the filters to WHERE and you get <b>11 rows</b>: Hetauda disappears.</p></div>
+      <div class="icard pc"><span class="ic">📅</span><h4>A year = a half-open range</h4><p><span class="mono">&gt;= '2026-01-01' AND &lt; '2027-01-01'</span> catches 31 December 23:59 and can use an index. <span class="mono">YEAR(t.txn_at) = 2026</span> is also correct, just slower.</p></div>
+      <div class="icard pc"><span class="ic">🔢</span><h4>COUNT(column), not COUNT(*)</h4><p>With LEFT JOIN, <span class="mono">COUNT(*)</span> counts the empty row as 1. <span class="mono">COUNT(t.txn_id)</span> counts real matches only.</p></div>
+      <div class="icard pc"><span class="ic">🪟</span><h4>A ready-made view is a table</h4><p>If a view already computes a total per order, JOIN it like any table and SUM its column.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 ─────────────────────────────────────────────── TOP-N AND NEVER -->
+<section data-label="Queries">
+<div class="toprow"><span class="kicker">Top-N · "never"</span><span class="tag dql">DQL</span></div>
+  <h2>The top 5, and the customers who never borrowed</h2>
+  <div class="split" style="gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>top 5 borrowers by total principal</span></div><pre><code class="language-sql">SELECT c.customer_id,
+       CONCAT(c.first_name, ' ', c.last_name) AS customer,
+       SUM(l.principal) AS total_borrowed
+FROM   customer c
+JOIN   loan l ON l.customer_id = c.customer_id
+GROUP  BY c.customer_id
+ORDER  BY total_borrowed DESC, c.customer_id
+LIMIT  5;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>5 rows</b></div><table class="grid"><tr><th class="n">customer_id</th><th>customer</th><th class="n">total_borrowed</th></tr><tr><td class="n">431</td><td>Deepak Baral</td><td class="n">9900000.00</td></tr><tr><td class="n">643</td><td>Prabha Yadav</td><td class="n">9900000.00</td></tr><tr><td class="n">1</td><td>Aarav Shrestha</td><td class="n">9600000.00</td></tr><tr><td class="n">481</td><td>Fatima Bista</td><td class="n">9400000.00</td></tr><tr><td class="n">841</td><td>Rekha Rijal</td><td class="n">9200000.00</td></tr></table></div>
+      <p class="cap">SUM per group → ORDER BY the sum DESC → LIMIT. The second sort column makes ties come out the same way every time.</p>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>how many never took a loan, and the first 5</span></div><pre><code class="language-sql">SELECT COUNT(*) AS never_borrowed
+FROM   customer c
+LEFT   JOIN loan l ON l.customer_id = c.customer_id
+WHERE  l.loan_id IS NULL;
+
+SELECT c.customer_id, c.first_name, c.last_name
+FROM   customer c
+WHERE  NOT EXISTS (SELECT 1 FROM loan l
+                   WHERE l.customer_id = c.customer_id)
+ORDER  BY c.customer_id
+LIMIT  5;</code></pre></div><div class="sqlwin res"><div class="rtab">how many · <b>1 row</b></div><table class="grid"><tr><th class="n">never_borrowed</th></tr><tr><td class="n">1049</td></tr></table></div><div class="sqlwin res"><div class="rtab">the first 5 · <b>5 rows</b></div><table class="grid"><tr><th class="n">customer_id</th><th>first_name</th><th>last_name</th></tr><tr><td class="n">2</td><td>Bina</td><td>Rai</td></tr><tr><td class="n">4</td><td>Esha</td><td>Karki</td></tr><tr><td class="n">5</td><td>Ishwor</td><td>Basnet</td></tr><tr><td class="n">6</td><td>Kabita</td><td>Subedi</td></tr><tr><td class="n">7</td><td>Kamala</td><td>Pandey</td></tr></table></div>
+      <div class="callout warn mt1" style="font-size:13.5px"><span class="lbl">🪤 NOT IN and NULL</span><span class="mono">WHERE customer_id NOT IN (SELECT customer_id FROM card)</span> returns <b>0 rows</b> here, because unissued cards have a NULL customer_id. Use LEFT JOIN … IS NULL or NOT EXISTS.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 ─────────────────────────────────────────────── PER CATEGORY -->
+<section data-label="Queries">
+<div class="toprow"><span class="kicker">Per category</span><span class="tag dql">DQL</span><span class="tag min">count · average · your order</span></div>
+  <h2>Count and average per category, in the order you choose</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>loans per type, in a business order</span></div><pre><code class="language-sql">SELECT loan_type,
+       COUNT(*)                 AS loans,
+       ROUND(AVG(principal), 2) AS avg_principal
+FROM   loan
+GROUP  BY loan_type
+ORDER  BY FIELD(loan_type, 'PERSONAL', 'EDUCATION',
+                           'HOME', 'BUSINESS');</code></pre></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>loan_type</th><th class="n">loans</th><th class="n">avg_principal</th></tr><tr><td>PERSONAL</td><td class="n">33</td><td class="n">276969.70</td></tr><tr><td>EDUCATION</td><td class="n">40</td><td class="n">940000.00</td></tr><tr><td>HOME</td><td class="n">42</td><td class="n">6111904.76</td></tr><tr><td>BUSINESS</td><td class="n">36</td><td class="n">1533333.33</td></tr></table></div>
+      <div class="dlist mt1" style="gap:7px">
+        <div class="icard pc"><span class="ic">🔢</span><h4>FIELD() for a custom order</h4><p>Returns the position of the value in the list, so the rows follow your list instead of A to Z.</p></div>
+        <div class="icard pc"><span class="ic">🎯</span><h4>ROUND the average</h4><p><span class="mono">AVG</span> gives many decimals; 2 is enough for money, 1 for points or ages. AVG ignores NULLs.</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="h3s">Before you hand in any query, check these</p>
+      <table class="ctab">
+        <tr><th>Symptom</th><th>Cause and fix</th></tr>
+        <tr><td>Error 1055</td><td>A SELECT column is neither in GROUP BY nor inside an aggregate. Add it to GROUP BY.</td></tr>
+        <tr><td>Aggregate in WHERE</td><td>Error 1111. Filters on SUM/COUNT go in <b>HAVING</b>.</td></tr>
+        <tr><td>Month or year short</td><td>BETWEEN on a DATETIME stops at 00:00 of the last day. Use a half-open range.</td></tr>
+        <tr><td>Different rows each run</td><td>LIMIT without a unique ORDER BY. Add a tie-breaker column.</td></tr>
+        <tr><td>Totals too big</td><td>Two one-to-many joins multiply rows. SUM in a subquery first.</td></tr>
+        <tr><td>Group missing</td><td>INNER JOIN or WHERE dropped the empty group. LEFT JOIN, filter in ON.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 32 ─────────────────────────────────────────────── HAND-IN -->
+<section data-label="Hand-in">
+<div class="toprow"><span class="kicker">Hand-in</span><span class="tag min">evidence a marker can trust</span></div>
+  <h2>Before you submit Task 1</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div>
+      <table class="tmap">
+        <tr><th>Item</th><th>Your evidence</th></tr>
+        <tr><td>(a)</td><td>0NF, 1NF, 2NF, 3NF: all tables, keys marked, rule + dependencies removed at each step</td></tr>
+        <tr><td>(b)</td><td>One ER diagram, one notation: entities, attributes, PK, FK, cardinality at both ends</td></tr>
+        <tr><td>(c)</td><td>Import command or log · SHOW TABLES · COUNT(*) · dump and restore commands · counts side by side</td></tr>
+        <tr><td>(d)</td><td>Constraint table · CREATE TABLE · one valid INSERT · each error message · the 1451 explanation</td></tr>
+        <tr><td>(e)</td><td>Before → change → after for every item, plus the log rows and the ROLLBACK/COMMIT pair</td></tr>
+        <tr><td>(f)</td><td>Each query with its full result (or its count and first rows)</td></tr>
+      </table>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">📸</span><h4>Every screenshot</h4><p>Code and result together, readable text, cropped, captioned <b>"Task 1 (e)(ii)"</b>.</p></div>
+      <div class="icard pc"><span class="ic">🪪</span><h4>Your own database names</h4><p>The restore target uses your student number, as the brief says. A marker checks that.</p></div>
+      <div class="icard pc"><span class="ic">🔁</span><h4>Run it twice</h4><p>Reload the database, run your script top to bottom: same results? Then screenshot.</p></div>
+      <div class="icard pc"><span class="ic">🧭</span><h4>Explain, briefly</h4><p>One or two sentences under each result: what it shows and why.</p></div>
+    </div>
+  </div>
+  <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🧪 Lab now</span>Start with (c): import HimalMart, take the SHOW TABLES and COUNT(*) screenshots, make the backup and restore it. Then (d) and (e) with the before/after template. Normalisation (a) and the diagram (b) are homework you can do on paper first.</div>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">Advanced Databases · Part I · Design it, build it, prove it · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+-- ===============================================================================
+--  SAJILO PRACTICE DATABASE : 42 QUESTIONS FOR DQL AND JOINS (with answers)
+--  Nov 18 class : Advanced Databases (UFCFU3-15-3) : Er. Rabin Raj Gautam
+--
+--  First load SajiloBank_Practice_DB.sql (it creates the database sajilo_practice).
+--  Then open this file in DBeaver, SQLyog or Workbench.
+--
+--  HOW TO PRACTISE
+--    1. Read the questions in PART 1. Try to write each query YOURSELF in a new editor tab.
+--    2. Check yourself in PART 2: it has a model answer and the expected number of rows.
+--       Select ONE statement and run it (DBeaver: Ctrl+Enter, SQLyog: F9 or Run Selected).
+--    3. Your SQL may look different and still be right. Compare the ROWS and the row count.
+--  The data is fictional. Row counts refer to the data exactly as loaded by SajiloBank_Practice_DB.sql.
+--  Tables: branch, account_type, customer, account, account_holder, txn, loan, loan_payment, card, employee.
+-- ===============================================================================
+
+USE sajilo_practice;
+
+-- ===============================================================================
+-- PART 1 : THE QUESTIONS
+-- ===============================================================================
+-- A. SELECT, WHERE, ORDER BY, LIMIT
+--   Q01. Show customer_id, first_name, last_name and mobile of the first 10 customers (lowest customer_id first).
+--   Q02. List the VERIFIED customers whose citizenship was issued in Kaski. Show name and citizenship_no.
+--   Q03. How many customers have NO e-mail address? (careful: NULL needs IS NULL)
+--   Q04. Who are the 5 youngest customers? Show name and date_of_birth.
+--   Q05. List the 5 biggest accounts whose balance is between 100,000 and 500,000 (BETWEEN includes both ends).
+--   Q06. Which Savings (SAV) or Fixed Deposit (FXD) accounts are FROZEN? Use IN and AND.
+--   Q07. Find customers whose first name starts with A and whose last name ends with a (LIKE).
+--   Q08. List every different channel used in the ledger, once each (DISTINCT).
+
+-- B. FUNCTIONS, CASE AND DATES
+--   Q09. For the first 10 customers show full name, age on 2026-11-20 and the masked mobile (first 3 + XXXX + last 3 digits).
+--   Q10. Put every account in a tier with CASE (HIGH from 500,000, MID from 100,000, otherwise LOW) and count the accounts in each tier.
+--   Q11. How many transactions happened in October 2026? (use a half-open date range)
+--   Q12. Count the transactions of each month in 2026 (DATE_FORMAT + GROUP BY).
+
+-- C. AGGREGATE FUNCTIONS, GROUP BY, HAVING
+--   Q13. One row: how many accounts, the total, the average (2 decimals), the smallest and the largest balance?
+--   Q14. What is the total balance of ACTIVE accounts only? (WHERE first, then aggregate)
+--   Q15. Compare COUNT(*), COUNT(email) and COUNT(DISTINCT issue_district) on the customer table.
+--   Q16. For each account type: how many accounts, the total and the average balance?
+--   Q17. How many accounts does each branch have, and how much money? Show the branch name (JOIN ... USING, then GROUP BY). Biggest deposits first.
+--   Q18. Which customers hold MORE THAN 2 accounts? Show customer_id, name and the number of accounts (HAVING).
+--   Q19. Withdrawals only: for each channel show how many, the total and the biggest one.
+--   Q20. Monthly cash flow for 2026: money in and money out per month (SUM + CASE).
+--   Q21. Money lent by ACTIVE loans: number of loans, total principal and average rate for each loan type.
+--   Q22. Loan payments: how many payments and the average amount for ON_TIME and for LATE payments?
+
+-- D. JOINS (INNER, NATURAL, LEFT, RIGHT, FULL, SELF, CROSS)
+--   Q23. INNER JOIN: show account_no with the first name, last name and role of every account holder. First 10 rows by account_id.
+--   Q24. NATURAL JOIN: customer and account_holder share only customer_id. How many rows does the join give?
+--   Q25. LEFT JOIN: how many customers have NO account at all?
+--   Q26. LEFT JOIN: which branches have NO accounts yet?
+--   Q27. LEFT JOIN: how many accounts have NO transactions yet?
+--   Q28. LEFT JOIN: how many customers do not own any card?
+--   Q29. RIGHT JOIN: how many cards are not linked to any customer (printed, not issued)?
+--   Q30. FULL OUTER JOIN (MySQL has none: LEFT JOIN UNION RIGHT JOIN): count the rows of customers vs cards, matched and unmatched together.
+--   Q31. SELF JOIN: list every employee with the name of his or her manager. The CEO has no manager, so use a LEFT JOIN. Show the first 12 by employee_id.
+--   Q32. SELF JOIN: find pairs of customers who have the SAME citizenship number but different issue districts (the Day 2a example).
+--   Q33. JOIN + aggregate: the 10 customers with the biggest TOTAL balance across all their accounts (customer, account_holder, account).
+--   Q34. 4-table JOIN: the 5 most recent transactions of customer 1 (Aarav): date, account no, branch name, type, amount.
+--   Q35. JOIN + aggregate: for each of the first 10 loans show the borrower name and how much has been PAID so far (loan, customer, loan_payment).
+--   Q36. CROSS JOIN: every branch combined with every account type (how many rows? 12 x 4).
+
+-- E. SUBQUERIES, WINDOWS AND BANK REPORTS
+--   Q37. How many accounts have a balance ABOVE the average balance? (subquery)
+--   Q38. Which customers have a loan but NO card? Show the first 10 (NOT EXISTS).
+--   Q39. The richest account of every branch (window function ROW_NUMBER). Branch name, account number, balance.
+--   Q40. Running balance of account 1: show the first 10 ledger rows with a running total (window SUM) next to balance_after.
+--   Q41. Accounts with NO transaction in the 90 days before 2026-11-20 (or none at all): how many, per status?
+--   Q42. Reconciliation: show any account whose stored balance differs from its ledger. (Expected: nothing.)
+
+-- ===============================================================================
+-- PART 2 : ANSWERS  (try the questions first!)
+-- ===============================================================================
+-- ============================================================================
+-- A. SELECT, WHERE, ORDER BY, LIMIT
+-- ============================================================================
+
+-- Q01. Show customer_id, first_name, last_name and mobile of the first 10 customers (lowest customer_id first).
+-- Expected: 10 rows  (first row: 1 | Aarav | Shrestha | 9803117168)
+SELECT customer_id, first_name, last_name, mobile
+FROM   customer
+ORDER  BY customer_id
+LIMIT  10;
+
+-- Q02. List the VERIFIED customers whose citizenship was issued in Kaski. Show name and citizenship_no.
+-- Expected: 51 rows  (first row: Indira | Acharya | 1278)
+SELECT first_name, last_name, citizenship_no
+FROM   customer
+WHERE  kyc_status = 'VERIFIED' AND issue_district = 'Kaski'
+ORDER  BY last_name, first_name;
+
+-- Q03. How many customers have NO e-mail address? (careful: NULL needs IS NULL)
+-- Expected: 1 row  ->  no_email=182
+SELECT COUNT(*) AS no_email
+FROM   customer
+WHERE  email IS NULL;
+
+-- Q04. Who are the 5 youngest customers? Show name and date_of_birth.
+-- Expected: 5 rows  (first row: Yogesh | Sherpa | 2007-08-28)
+SELECT first_name, last_name, date_of_birth
+FROM   customer
+ORDER  BY date_of_birth DESC, customer_id
+LIMIT  5;
+
+-- Q05. List the 5 biggest accounts whose balance is between 100,000 and 500,000 (BETWEEN includes both ends).
+-- Expected: 5 rows  (first row: 010000000169 | FXD | 500000.00)
+SELECT account_no, type_code, balance
+FROM   account
+WHERE  balance BETWEEN 100000 AND 500000
+ORDER  BY balance DESC, account_id
+LIMIT  5;
+
+-- Q06. Which Savings (SAV) or Fixed Deposit (FXD) accounts are FROZEN? Use IN and AND.
+-- Expected: 38 rows  (first row: 10 | 020000000010 | SAV | 150928.47)
+SELECT account_id, account_no, type_code, balance
+FROM   account
+WHERE  type_code IN ('SAV', 'FXD') AND status = 'FROZEN'
+ORDER  BY account_id;
+
+-- Q07. Find customers whose first name starts with A and whose last name ends with a (LIKE).
+-- Expected: 35 rows  (first row: Aarav | Mishra)
+SELECT first_name, last_name
+FROM   customer
+WHERE  first_name LIKE 'A%' AND last_name LIKE '%a'
+ORDER  BY first_name, last_name;
+
+-- Q08. List every different channel used in the ledger, once each (DISTINCT).
+-- Expected: 4 rows  (first row: BRANCH)
+SELECT DISTINCT channel
+FROM   txn
+ORDER  BY channel;
+
+-- ============================================================================
+-- B. FUNCTIONS, CASE AND DATES
+-- ============================================================================
+
+-- Q09. For the first 10 customers show full name, age on 2026-11-20 and the masked mobile (first 3 + XXXX + last 3 digits).
+-- Expected: 10 rows  (first row: Aarav Shrestha | 34 | 980XXXX168)
+SELECT CONCAT_WS(' ', first_name, last_name)                AS full_name,
+       TIMESTAMPDIFF(YEAR, date_of_birth, '2026-11-20')    AS age,
+       CONCAT(LEFT(mobile,3), 'XXXX', RIGHT(mobile,3))     AS masked_mobile
+FROM   customer
+ORDER  BY customer_id
+LIMIT  10;
+
+-- Q10. Put every account in a tier with CASE (HIGH from 500,000, MID from 100,000, otherwise LOW) and count the accounts in each tier.
+-- Expected: 3 rows  (first row: MID | 675)
+SELECT CASE WHEN balance >= 500000 THEN 'HIGH'
+            WHEN balance >= 100000 THEN 'MID'
+            ELSE 'LOW' END AS tier,
+       COUNT(*) AS accounts
+FROM   account
+GROUP  BY tier
+ORDER  BY accounts DESC;
+
+-- Q11. How many transactions happened in October 2026? (use a half-open date range)
+-- Expected: 1 row  ->  txns_oct_2026=511
+SELECT COUNT(*) AS txns_oct_2026
+FROM   txn
+WHERE  txn_at >= '2026-10-01' AND txn_at < '2026-11-01';
+
+-- Q12. Count the transactions of each month in 2026 (DATE_FORMAT + GROUP BY).
+-- Expected: 11 rows  (first row: 2026-01 | 323)
+SELECT DATE_FORMAT(txn_at, '%Y-%m') AS month, COUNT(*) AS txns
+FROM   txn
+WHERE  txn_at >= '2026-01-01' AND txn_at < '2027-01-01'
+GROUP  BY DATE_FORMAT(txn_at, '%Y-%m')
+ORDER  BY month;
+
+-- ============================================================================
+-- C. AGGREGATE FUNCTIONS, GROUP BY, HAVING
+-- ============================================================================
+
+-- Q13. One row: how many accounts, the total, the average (2 decimals), the smallest and the largest balance?
+-- Expected: 1 row  ->  accounts=1390 | total=219933787.10 | average=158225.75 | smallest=0.00 | largest=1085000.00
+SELECT COUNT(*) AS accounts, SUM(balance) AS total, ROUND(AVG(balance), 2) AS average,
+       MIN(balance) AS smallest, MAX(balance) AS largest
+FROM   account;
+
+-- Q14. What is the total balance of ACTIVE accounts only? (WHERE first, then aggregate)
+-- Expected: 1 row  ->  active_total=193831132.94
+SELECT SUM(balance) AS active_total
+FROM   account
+WHERE  status = 'ACTIVE';
+
+-- Q15. Compare COUNT(*), COUNT(email) and COUNT(DISTINCT issue_district) on the customer table.
+-- Expected: 1 row  ->  all_customers=1200 | with_email=1018 | districts=25
+SELECT COUNT(*) AS all_customers, COUNT(email) AS with_email, COUNT(DISTINCT issue_district) AS districts
+FROM   customer;
+
+-- Q16. For each account type: how many accounts, the total and the average balance?
+-- Expected: 4 rows  (first row: SAV | 826 | 68704037.10 | 83176.80)
+SELECT type_code, COUNT(*) AS accounts, SUM(balance) AS total, ROUND(AVG(balance), 2) AS average
+FROM   account
+GROUP  BY type_code
+ORDER  BY total DESC;
+
+-- Q17. How many accounts does each branch have, and how much money? Show the branch name (JOIN ... USING, then GROUP BY). Biggest deposits first.
+-- Expected: 11 rows  (first row: Kathmandu Main | 356 | 53222399.62)
+SELECT name AS branch, COUNT(*) AS accounts, SUM(balance) AS deposits
+FROM   branch JOIN account USING (branch_id)
+GROUP  BY branch_id, name
+ORDER  BY deposits DESC;
+
+-- Q18. Which customers hold MORE THAN 2 accounts? Show customer_id, name and the number of accounts (HAVING).
+-- Expected: 109 rows  (first row: 363 | Sangita | Ansari | 4)
+SELECT customer_id, first_name, last_name, COUNT(*) AS accounts
+FROM   customer NATURAL JOIN account_holder
+GROUP  BY customer_id, first_name, last_name
+HAVING COUNT(*) > 2
+ORDER  BY accounts DESC, customer_id;
+
+-- Q19. Withdrawals only: for each channel show how many, the total and the biggest one.
+-- Expected: 4 rows  (first row: ATM | 2566 | 31861550.00 | 40000.00)
+SELECT channel, COUNT(*) AS times, SUM(amount) AS total, MAX(amount) AS biggest
+FROM   txn
+WHERE  txn_type = 'WITHDRAWAL'
+GROUP  BY channel
+ORDER  BY total DESC;
+
+-- Q20. Monthly cash flow for 2026: money in and money out per month (SUM + CASE).
+-- Expected: 11 rows  (first row: 2026-01 | 4881250.00 | 2003391.92)
+SELECT DATE_FORMAT(txn_at, '%Y-%m') AS month,
+       SUM(CASE WHEN txn_type IN ('DEPOSIT','TRANSFER_IN','INTEREST') THEN amount ELSE 0 END) AS money_in,
+       SUM(CASE WHEN txn_type IN ('WITHDRAWAL','TRANSFER_OUT','FEE')  THEN amount ELSE 0 END) AS money_out
+FROM   txn
+WHERE  txn_at >= '2026-01-01' AND txn_at < '2027-01-01'
+GROUP  BY DATE_FORMAT(txn_at, '%Y-%m')
+ORDER  BY month;
+
+-- Q21. Money lent by ACTIVE loans: number of loans, total principal and average rate for each loan type.
+-- Expected: 4 rows  (first row: HOME | 33 | 200600000.00 | 9.64)
+SELECT loan_type, COUNT(*) AS loans, SUM(principal) AS lent, ROUND(AVG(annual_rate), 2) AS avg_rate
+FROM   loan
+WHERE  status = 'ACTIVE'
+GROUP  BY loan_type
+ORDER  BY lent DESC;
+
+-- Q22. Loan payments: how many payments and the average amount for ON_TIME and for LATE payments?
+-- Expected: 2 rows  (first row: ON_TIME | 3010 | 28725.92)
+SELECT pay_status, COUNT(*) AS payments, ROUND(AVG(amount), 2) AS avg_amount
+FROM   loan_payment
+GROUP  BY pay_status;
+
+-- ============================================================================
+-- D. JOINS (INNER, NATURAL, LEFT, RIGHT, FULL, SELF, CROSS)
+-- ============================================================================
+
+-- Q23. INNER JOIN: show account_no with the first name, last name and role of every account holder. First 10 rows by account_id.
+-- Expected: 10 rows  (first row: 050000000001 | Aarav | Shrestha | PRIMARY)
+SELECT a.account_no, c.first_name, c.last_name, h.holder_role
+FROM   account a
+JOIN   account_holder h ON h.account_id = a.account_id
+JOIN   customer c       ON c.customer_id = h.customer_id
+ORDER  BY a.account_id, h.holder_role
+LIMIT  10;
+
+-- Q24. NATURAL JOIN: customer and account_holder share only customer_id. How many rows does the join give?
+-- Expected: 1 row  ->  rows_after_join=1450
+SELECT COUNT(*) AS rows_after_join
+FROM   customer NATURAL JOIN account_holder;
+
+-- Q25. LEFT JOIN: how many customers have NO account at all?
+-- Expected: 1 row  ->  customers_without_account=260
+SELECT COUNT(*) AS customers_without_account
+FROM   customer NATURAL LEFT JOIN account_holder
+WHERE  account_id IS NULL;
+
+-- Q26. LEFT JOIN: which branches have NO accounts yet?
+-- Expected: 1 row  ->  branch_code=HTD1 | name=Hetauda | opened_on=2026-10-01
+SELECT b.branch_code, b.name, b.opened_on
+FROM   branch b LEFT JOIN account a ON a.branch_id = b.branch_id
+WHERE  a.account_id IS NULL;
+
+-- Q27. LEFT JOIN: how many accounts have NO transactions yet?
+-- Expected: 1 row  ->  accounts_without_txn=25
+SELECT COUNT(*) AS accounts_without_txn
+FROM   account a LEFT JOIN txn t ON t.account_id = a.account_id
+WHERE  t.txn_id IS NULL;
+
+-- Q28. LEFT JOIN: how many customers do not own any card?
+-- Expected: 1 row  ->  customers_without_card=550
+SELECT COUNT(*) AS customers_without_card
+FROM   customer c LEFT JOIN card k ON k.customer_id = c.customer_id
+WHERE  k.card_no IS NULL;
+
+-- Q29. RIGHT JOIN: how many cards are not linked to any customer (printed, not issued)?
+-- Expected: 1 row  ->  unissued_cards=60
+SELECT COUNT(*) AS unissued_cards
+FROM   customer c RIGHT JOIN card k ON k.customer_id = c.customer_id
+WHERE  c.customer_id IS NULL;
+
+-- Q30. FULL OUTER JOIN (MySQL has none: LEFT JOIN UNION RIGHT JOIN): count the rows of customers vs cards, matched and unmatched together.
+-- Expected: 1 row  ->  full_join_rows=1466
+SELECT COUNT(*) AS full_join_rows FROM (
+  SELECT c.customer_id AS c_id, k.card_no FROM customer c LEFT JOIN card k ON k.customer_id = c.customer_id
+  UNION
+  SELECT c.customer_id, k.card_no FROM customer c RIGHT JOIN card k ON k.customer_id = c.customer_id
+) AS f;
+
+-- Q31. SELF JOIN: list every employee with the name of his or her manager. The CEO has no manager, so use a LEFT JOIN. Show the first 12 by employee_id.
+-- Expected: 12 rows  (first row: 1 | Ramesh Poudel | CEO | NULL)
+SELECT e.employee_id, CONCAT(e.first_name, ' ', e.last_name) AS employee, e.role,
+       CONCAT(m.first_name, ' ', m.last_name) AS manager
+FROM   employee e LEFT JOIN employee m ON m.employee_id = e.manager_id
+ORDER  BY e.employee_id
+LIMIT  12;
+
+-- Q32. SELF JOIN: find pairs of customers who have the SAME citizenship number but different issue districts (the Day 2a example).
+-- Expected: 72 rows  (first row: Januka | Makwanpur | Ganesh | Parsa | 0239)
+SELECT c1.first_name AS customer_1, c1.issue_district AS district_1,
+       c2.first_name AS customer_2, c2.issue_district AS district_2, c1.citizenship_no
+FROM   customer c1 JOIN customer c2
+       ON  c1.citizenship_no = c2.citizenship_no
+       AND c1.issue_district <> c2.issue_district
+       AND c1.customer_id < c2.customer_id
+ORDER  BY c1.citizenship_no, c1.customer_id;
+
+-- Q33. JOIN + aggregate: the 10 customers with the biggest TOTAL balance across all their accounts (customer, account_holder, account).
+-- Expected: 10 rows  (first row: 749 | Sabina | Magar | 1736000.00)
+SELECT customer_id, first_name, last_name, SUM(balance) AS total_balance
+FROM   customer NATURAL JOIN account_holder JOIN account USING (account_id)
+GROUP  BY customer_id, first_name, last_name
+ORDER  BY total_balance DESC, customer_id
+LIMIT  10;
+
+-- Q34. 4-table JOIN: the 5 most recent transactions of customer 1 (Aarav): date, account no, branch name, type, amount.
+-- Expected: 5 rows  (first row: 2026-09-30 23:30:00 | 050000000001 | Biratnagar Hub | INTEREST | 154.54)
+SELECT t.txn_at, a.account_no, b.name AS branch, t.txn_type, t.amount
+FROM   customer c
+JOIN   account_holder h ON h.customer_id = c.customer_id
+JOIN   account a        ON a.account_id  = h.account_id
+JOIN   branch b         ON b.branch_id   = a.branch_id
+JOIN   txn t            ON t.account_id  = a.account_id
+WHERE  c.customer_id = 1
+ORDER  BY t.txn_at DESC, t.txn_id DESC
+LIMIT  5;
+
+-- Q35. JOIN + aggregate: for each of the first 10 loans show the borrower name and how much has been PAID so far (loan, customer, loan_payment).
+-- Expected: 10 rows  (first row: 1 | Mahesh | Giri | PERSONAL | 290000.00 | 311750.04)
+SELECT l.loan_id, c.first_name, c.last_name, l.loan_type, l.principal, SUM(p.amount) AS paid_so_far
+FROM   loan l
+JOIN   customer c      ON c.customer_id = l.customer_id
+JOIN   loan_payment p  ON p.loan_id = l.loan_id
+GROUP  BY l.loan_id, c.first_name, c.last_name, l.loan_type, l.principal
+ORDER  BY l.loan_id
+LIMIT  10;
+
+-- Q36. CROSS JOIN: every branch combined with every account type (how many rows? 12 x 4).
+-- Expected: 1 row  ->  combinations=48
+SELECT COUNT(*) AS combinations
+FROM   branch CROSS JOIN account_type;
+
+-- ============================================================================
+-- E. SUBQUERIES, WINDOWS AND BANK REPORTS
+-- ============================================================================
+
+-- Q37. How many accounts have a balance ABOVE the average balance? (subquery)
+-- Expected: 1 row  ->  above_average=459
+SELECT COUNT(*) AS above_average
+FROM   account
+WHERE  balance > (SELECT AVG(balance) FROM account);
+
+-- Q38. Which customers have a loan but NO card? Show the first 10 (NOT EXISTS).
+-- Expected: 10 rows  (first row: 62 | Narayan | Upadhyay)
+SELECT DISTINCT c.customer_id, c.first_name, c.last_name
+FROM   customer c JOIN loan l ON l.customer_id = c.customer_id
+WHERE  NOT EXISTS (SELECT 1 FROM card k WHERE k.customer_id = c.customer_id)
+ORDER  BY c.customer_id
+LIMIT  10;
+
+-- Q39. The richest account of every branch (window function ROW_NUMBER). Branch name, account number, balance.
+-- Expected: 11 rows  (first row: Patan | 020000000017 | 1085000.00)
+SELECT branch, account_no, balance FROM (
+  SELECT b.name AS branch, a.account_no, a.balance,
+         ROW_NUMBER() OVER (PARTITION BY a.branch_id ORDER BY a.balance DESC, a.account_id) AS rn
+  FROM   account a JOIN branch b USING (branch_id)
+) ranked
+WHERE  rn = 1
+ORDER  BY balance DESC;
+
+-- Q40. Running balance of account 1: show the first 10 ledger rows with a running total (window SUM) next to balance_after.
+-- Expected: 10 rows  (first row: 793 | 2020-11-13 13:27:00 | DEPOSIT | 56000.00 | 56000.00 | 56000.00)
+SELECT txn_id, txn_at, txn_type, amount, balance_after,
+       SUM(CASE WHEN txn_type IN ('DEPOSIT','TRANSFER_IN','INTEREST') THEN amount ELSE -amount END)
+         OVER (ORDER BY txn_at, txn_id) AS running
+FROM   txn
+WHERE  account_id = 1
+ORDER  BY txn_at, txn_id
+LIMIT  10;
+
+-- Q41. Accounts with NO transaction in the 90 days before 2026-11-20 (or none at all): how many, per status?
+-- Expected: 4 rows  (first row: ACTIVE | 219)
+SELECT status, COUNT(*) AS quiet_accounts FROM (
+  SELECT a.account_id, a.status, MAX(t.txn_at) AS last_txn
+  FROM   account a LEFT JOIN txn t ON t.account_id = a.account_id
+  GROUP  BY a.account_id, a.status
+  HAVING last_txn IS NULL OR last_txn < DATE_SUB('2026-11-20', INTERVAL 90 DAY)
+) q
+GROUP  BY status
+ORDER  BY quiet_accounts DESC;
+
+-- Q42. Reconciliation: show any account whose stored balance differs from its ledger. (Expected: nothing.)
+-- Expected: 0 rows (an empty result is the correct answer)
+SELECT a.account_id, a.balance,
+       COALESCE(SUM(CASE WHEN t.txn_type IN ('DEPOSIT','TRANSFER_IN','INTEREST') THEN t.amount ELSE -t.amount END), 0) AS ledger_total
+FROM   account a LEFT JOIN txn t ON t.account_id = a.account_id
+GROUP  BY a.account_id, a.balance
+HAVING a.balance <> ledger_total;
