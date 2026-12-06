@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — PostgreSQL · Same SQL, new server</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+<link rel="stylesheet" href="assets/er.css">
+<link rel="stylesheet" href="assets/day3.css">
+<link rel="stylesheet" href="assets/nov18.css">
+<link rel="stylesheet" href="assets/extra.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 · TITLE -->
+<section data-label="Welcome" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(96,165,250,.16), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases · PostgreSQL</p>
+      <h1>Same SQL.<br><span class="grad">New server.</span></h1>
+      <p class="sub">Install PostgreSQL, connect from the terminal and from DBeaver, see exactly where it differs from the MySQL you already know, then practise on a small bookshop database.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>🐘 <b>PostgreSQL</b> 15 or newer</span><span>🛠 <b>psql</b> · <b>DBeaver</b></span><span>▶ every query here was run</span></div>
+    </div>
+    <div class="hero-art">
+      <svg class="ersvg" viewBox="0 0 500 520" role="img" aria-label="The same SQL runs on MySQL and on PostgreSQL">
+        <defs><radialGradient id="pgg"><stop offset="0" stop-color="#60a5fa" stop-opacity=".2"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+          <linearGradient id="cy1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#164e63"/></linearGradient>
+          <linearGradient id="cy2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#312e81"/></linearGradient></defs>
+        <circle cx="250" cy="260" r="235" fill="url(#pgg)"/>
+        <rect x="150" y="34" width="200" height="74" rx="16" fill="#101a4a" stroke="#fbbf24" stroke-width="2"/>
+        <text class="te" x="250" y="62" text-anchor="middle" dominant-baseline="central" style="fill:#fbbf24;font-size:18px">your SQL</text>
+        <text class="mono" x="250" y="86" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">SELECT · JOIN · GROUP BY</text>
+        <path d="M220,110 L130,205" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 7" class="flow-dash" fill="none"/>
+        <path d="M280,110 L370,205" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 7" class="flow-dash" fill="none"/>
+        <path d="M60,230 v150 a70,20 0 0 0 140,0 v-150" fill="url(#cy1)" stroke="#67e8f9" stroke-width="1.5"/>
+        <ellipse cx="130" cy="230" rx="70" ry="20" fill="#22d3ee" fill-opacity=".55" stroke="#a5f3fc" stroke-width="1.5"/>
+        <text class="te" x="130" y="300" text-anchor="middle" dominant-baseline="central" style="font-size:19px">MySQL</text>
+        <text class="mono" x="130" y="326" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">port 3306 · root</text>
+        <path d="M300,230 v150 a70,20 0 0 0 140,0 v-150" fill="url(#cy2)" stroke="#93c5fd" stroke-width="1.5"/>
+        <ellipse cx="370" cy="230" rx="70" ry="20" fill="#60a5fa" fill-opacity=".55" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text class="te" x="370" y="300" text-anchor="middle" dominant-baseline="central" style="font-size:19px">PostgreSQL</text>
+        <text class="mono" x="370" y="326" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px">port 5432 · postgres</text>
+        <rect x="120" y="440" width="260" height="46" rx="12" fill="#101a4a" stroke="#a78bfa" stroke-width="2"/>
+        <text class="mono" x="250" y="463" text-anchor="middle" dominant-baseline="central" style="font-size:13px;fill:#ddd6fe">most SQL runs on both</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · BIG PICTURE -->
+<section data-label="The big picture">
+<div class="toprow"><span class="kicker">The big picture</span><span class="tag th">📖 Theory</span></div>
+  <h2>What stays the same, and what changes</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="gb" style="grid-template-columns:1fr">
+      <div class="good"><h4>✅ Stays the same</h4><p style="font-size:15px;line-height:1.55">SELECT, WHERE, ORDER BY, LIMIT · every JOIN you learned · GROUP BY, HAVING, aggregates · subqueries, CTEs, window functions · views · PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT, NOT NULL · START TRANSACTION / BEGIN, COMMIT, ROLLBACK</p></div>
+      <div class="bad"><h4>🔄 Changes</h4><p style="font-size:15px;line-height:1.55">How you install and connect · auto-numbering, ENUM and BOOLEAN types · quotes around names · some functions (IFNULL, GROUP_CONCAT, DATE_FORMAT) · PostgreSQL is <b>stricter</b>: text comparison, integer division, mistakes inside a transaction</p></div>
+    </div>
+    <div>
+      <table class="ctab">
+        <tr><th></th><th>MySQL</th><th>PostgreSQL</th></tr>
+        <tr><td>Port</td><td class="mono">3306</td><td class="mono">5432</td></tr>
+        <tr><td>Admin user</td><td class="mono">root</td><td class="mono">postgres</td></tr>
+        <tr><td>Terminal client</td><td class="mono">mysql</td><td class="mono">psql</td></tr>
+        <tr><td>GUI clients</td><td>Workbench · SQLyog · DBeaver</td><td>pgAdmin · DBeaver</td></tr>
+        <tr><td>Inside a database</td><td>tables</td><td>schemas (default <span class="mono">public</span>) → tables</td></tr>
+      </table>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">⚠️ SQLyog cannot connect to PostgreSQL</span>SQLyog only works with MySQL and MariaDB. For PostgreSQL use <b>DBeaver</b> (free, and it connects to both) or <b>pgAdmin</b>, which the Windows installer adds for you.</div>
+      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">🤝 Both at once</span>MySQL listens on 3306 and PostgreSQL on 5432, so both servers can run on your laptop at the same time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · INSTALL -->
+<section data-label="Set up">
+<div class="toprow"><span class="kicker">Set up · 1</span><span class="tag min">install the server</span></div>
+  <h2>Install PostgreSQL</h2>
+  <div class="g3" style="gap:12px">
+    <div class="icard"><h4>🪟 Windows</h4><p style="font-size:14px;line-height:1.5">1. Download the installer from <span class="mono">postgresql.org/download/windows</span>.<br>2. Keep port <b>5432</b>. Set a password for the <span class="mono">postgres</span> user and <b>write it down</b>.<br>3. Keep <b>pgAdmin 4</b> and <b>Command Line Tools</b> ticked; skip Stack Builder.<br>4. Start menu → <b>SQL Shell (psql)</b>, or add <span class="mono">C:\Program Files\PostgreSQL\17\bin</span> to PATH.</p></div>
+    <div class="icard"><h4>🍎 macOS</h4><p style="font-size:14px;line-height:1.5"><b>Postgres.app</b>: drag it to Applications, open it, click <b>Initialize</b>. Or with Homebrew:</p>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><code class="nohighlight plain">brew install postgresql@17
+brew services start postgresql@17</code></pre></div>
+      <p style="font-size:13px;line-height:1.45;margin-top:6px;color:var(--ink-dim)">On a Mac the first user is your Mac login name, with no password on your own machine.</p></div>
+    <div class="icard"><h4>🐧 Linux (Ubuntu)</h4>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><code class="nohighlight plain">sudo apt install postgresql
+sudo -u postgres psql</code></pre></div>
+      <p style="font-size:13px;line-height:1.45;margin-top:6px;color:var(--ink-dim)">The service starts by itself. <span class="mono">sudo -u postgres</span> logs in as the admin user.</p></div>
+  </div>
+  <div class="split mt1" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>check it worked (the output on our machine)</span></div><pre><code class="nohighlight plain">psql --version
+psql (PostgreSQL) 15.19 (Homebrew)</code></pre></div>
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🔢 Which version?</span>Any version from <b>15</b> up works for this lecture (17 is current). Everything on these slides was run on PostgreSQL 15.</div>
+  </div>
+</section>
+
+<!-- 4 · PSQL -->
+<section data-label="Set up">
+<div class="toprow"><span class="kicker">Set up · 2</span><span class="tag min">the terminal: psql</span></div>
+  <h2>Connect, create, load and look around with psql</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal · connect as the admin user</span></div><pre><code class="nohighlight plain">psql -U postgres -h localhost          (asks for the postgres password)
+
+postgres=# CREATE DATABASE sajilo_books;
+postgres=# \c sajilo_books
+sajilo_books=# \i C:/Users/you/Downloads/sajilo_books_pg.sql</code></pre></div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>or load the file in one line</span></div><pre><code class="nohighlight plain">psql -U postgres -h localhost -d sajilo_books -f sajilo_books_pg.sql</code></pre></div>
+      <table class="ctab mt1">
+        <tr><th>You want</th><th>MySQL</th><th>psql</th></tr>
+        <tr><td>List databases</td><td class="mono">SHOW DATABASES;</td><td class="mono">\l</td></tr>
+        <tr><td>Switch database</td><td class="mono">USE sajilo_books;</td><td class="mono">\c sajilo_books</td></tr>
+        <tr><td>List tables</td><td class="mono">SHOW TABLES;</td><td class="mono">\dt</td></tr>
+        <tr><td>Describe a table</td><td class="mono">DESCRIBE genre;</td><td class="mono">\d genre</td></tr>
+        <tr><td>List your types</td><td>(no such thing)</td><td class="mono">\dT</td></tr>
+        <tr><td>Run a file</td><td class="mono">SOURCE file.sql;</td><td class="mono">\i file.sql</td></tr>
+        <tr><td>Quit</td><td class="mono">exit</td><td class="mono">\q</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>real psql output</span></div><pre><code class="nohighlight plain">sajilo_books=# \dt
+           List of relations
+ Schema |    Name    | Type  |  Owner
+--------+------------+-------+----------
+ public | book       | table | postgres
+ public | book_order | table | postgres
+ public | branch     | table | postgres
+ public | genre      | table | postgres
+ public | member     | table | postgres
+ public | order_line | table | postgres
+ public | payment    | table | postgres
+ public | staff      | table | postgres
+ public | stock      | table | postgres
+(9 rows)
+sajilo_books=# \dT
+         List of data types
+ Schema |     Name     | Description
+--------+--------------+-------------
+ public | member_tier  |
+ public | order_status |
+ public | pay_method   |
+(3 rows)</code></pre></div>
+      <div class="callout warn mt1" style="font-size:13.5px"><span class="lbl">⚠️ Backslash commands</span>belong to <b>psql</b> only: no semicolon, and they do not work in DBeaver or pgAdmin. Use forward slashes in Windows paths.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · DBEAVER -->
+<section data-label="Set up">
+<div class="toprow"><span class="kicker">Set up · 3</span><span class="tag min">DBeaver</span></div>
+  <h2>Connect with DBeaver and run the file</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">1️⃣</span><h4>New connection</h4><p>Database → <b>New Database Connection</b> → <b>PostgreSQL</b> → Next.</p></div>
+      <div class="icard pc"><span class="ic">2️⃣</span><h4>Fill in the server</h4><p>Host <span class="mono">localhost</span> · Port <span class="mono">5432</span> · Database <span class="mono">postgres</span> · Username <span class="mono">postgres</span> · your password. On the PostgreSQL tab tick <b>Show all databases</b>.</p></div>
+      <div class="icard pc"><span class="ic">3️⃣</span><h4>Driver and test</h4><p>Let DBeaver <b>download the driver</b> when it asks, click <b>Test Connection</b>, then Finish.</p></div>
+      <div class="icard pc"><span class="ic">4️⃣</span><h4>Create the database</h4><p>Right-click <b>Databases</b> → Create New Database → <span class="mono">sajilo_books</span>. Select it, then SQL Editor → <b>New SQL script</b> (Ctrl+]).</p></div>
+      <div class="icard pc"><span class="ic">5️⃣</span><h4>Run the file</h4><p>File → Open File → <span class="mono">sajilo_books_pg.sql</span>. Check the editor's active database says <b>sajilo_books</b>, then <b>Execute SQL Script</b> (Alt+X).</p></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">⚡</span><h4>Run one statement</h4><p><kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the statement under the cursor; <kbd>Alt</kbd>+<kbd>X</kbd> runs the whole script.</p></div>
+      <div class="icard pc"><span class="ic">🔁</span><h4>Auto-commit</h4><p>On by default, like Workbench. Switch to <b>manual commit</b> in the toolbar when you practise BEGIN, COMMIT and ROLLBACK.</p></div>
+      <div class="icard pc"><span class="ic">✅</span><h4>true / false</h4><p>DBeaver shows BOOLEAN columns as <b>true</b> / <b>false</b>; psql prints <b>t</b> / <b>f</b>. Same value.</p></div>
+      <div class="icard pc"><span class="ic">🧭</span><h4>Where are my tables?</h4><p>sajilo_books → Schemas → <b>public</b> → Tables. PostgreSQL puts tables inside a schema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · TYPES AND DDL -->
+<section data-label="MySQL vs PostgreSQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 1</span><span class="tag ddl">DDL</span><span class="tag th">📖 Theory</span></div>
+  <h2>Creating tables: the words that change</h2>
+  <table class="ctab">
+    <tr><th>You need</th><th>MySQL</th><th>PostgreSQL</th></tr>
+    <tr><td>Auto number</td><td class="mono">INT AUTO_INCREMENT</td><td class="mono">INT GENERATED ALWAYS AS IDENTITY <span style="color:var(--ink-faint)">(or SERIAL)</span></td></tr>
+    <tr><td>Fixed list</td><td class="mono">tier ENUM('SILVER','GOLD')</td><td class="mono">CREATE TYPE tier AS ENUM (…); <span style="color:var(--ink-faint)">once, then use it</span></td></tr>
+    <tr><td>Yes / no</td><td class="mono">TINYINT(1) <span style="color:var(--ink-faint)">(BOOL is an alias)</span></td><td class="mono">BOOLEAN <span style="color:var(--ink-faint)">true / false</span></td></tr>
+    <tr><td>Date and time</td><td class="mono">DATETIME</td><td class="mono">TIMESTAMP <span style="color:var(--ink-faint)">(TIMESTAMPTZ with time zone)</span></td></tr>
+    <tr><td>Money</td><td class="mono">DECIMAL(10,2)</td><td class="mono">NUMERIC(10,2) <span style="color:var(--ink-faint)">(DECIMAL also works)</span></td></tr>
+    <tr><td>Quote a name</td><td class="mono">`order`</td><td class="mono">"order" <span style="color:var(--ink-faint)">(better: avoid reserved words)</span></td></tr>
+    <tr><td>Storage engine</td><td class="mono">ENGINE=InnoDB</td><td>nothing to write: one engine</td></tr>
+    <tr><td>Insert or update</td><td class="mono">ON DUPLICATE KEY UPDATE …</td><td class="mono">ON CONFLICT (col) DO UPDATE …</td></tr>
+    <tr><td>Comments</td><td class="mono">-- or #</td><td class="mono">-- only</td></tr>
+  </table>
+  <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🧠 Strings are the same</span>Text values use <b>single quotes</b> in both: <span class="mono">'Kathmandu'</span>. In PostgreSQL, double quotes mean a <b>name</b> (a table or column), never text.</div>
+</section>
+
+<!-- 7 · SAME TABLE, TWO DIALECTS -->
+<section data-label="MySQL vs PostgreSQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 2</span><span class="tag ddl">DDL</span><span class="tag dml">DML</span></div>
+  <h2>One table, written for each server</h2>
+  <div class="g2" style="gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL</span></div><pre><code class="language-sql">CREATE TABLE member_demo (
+  member_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(60) NOT NULL,
+  tier      ENUM('SILVER','GOLD','PLATINUM') NOT NULL DEFAULT 'SILVER',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  joined_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT INTO member_demo (full_name, tier)
+VALUES ('Aarav', 'GOLD'), ('Bina', DEFAULT);
+
+SELECT member_id, full_name, tier, is_active
+FROM   member_demo;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>2 rows</b></div><table class="grid"><tr><th class="n">member_id</th><th>full_name</th><th>tier</th><th class="n">is_active</th></tr><tr><td class="n">1</td><td>Aarav</td><td>GOLD</td><td class="n">1</td></tr><tr><td class="n">2</td><td>Bina</td><td>SILVER</td><td class="n">1</td></tr></table></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">CREATE TYPE demo_tier AS ENUM ('SILVER','GOLD','PLATINUM');
+
+CREATE TABLE member_demo (
+  member_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  full_name VARCHAR(60) NOT NULL,
+  tier      demo_tier NOT NULL DEFAULT 'SILVER',
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  joined_at TIMESTAMP NOT NULL DEFAULT now()
+);
+
+INSERT INTO member_demo (full_name, tier)
+VALUES ('Aarav', 'GOLD'), ('Bina', DEFAULT);
+
+SELECT member_id, full_name, tier, is_active
+FROM   member_demo;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>2 rows</b></div><table class="grid"><tr><th class="n">member_id</th><th>full_name</th><th>tier</th><th>is_active</th></tr><tr><td class="n">1</td><td>Aarav</td><td>GOLD</td><td>t</td></tr><tr><td class="n">2</td><td>Bina</td><td>SILVER</td><td>t</td></tr></table></div>
+    </div>
+  </div>
+  <p class="cap">Same rows, same meaning. The only visible difference: <b>is_active</b> is the number 1 in MySQL and the boolean <b>t</b> (true) in PostgreSQL.</p>
+</section>
+
+<!-- 8 · SAME QUERY, DIFFERENT ANSWERS -->
+<section data-label="MySQL vs PostgreSQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 3</span><span class="tag dql">DQL</span><span class="tag min">both columns are real output</span></div>
+  <h2>Same query, different answer</h2>
+  <table class="ctab cmp">
+    <tr><th>You type</th><th>MySQL says</th><th>PostgreSQL says</th><th>Works in both / PostgreSQL way</th></tr>
+    <tr><td>SELECT 7 / 2;</td><td class="v">3.5000</td><td class="v">3</td><td>whole numbers divide to a whole number: write <span class="mono">7.0 / 2</span> → 3.5</td></tr>
+    <tr><td>SELECT 'Ram' = 'ram';</td><td class="v">1</td><td class="v">f</td><td>text is case-sensitive: <span class="mono">LOWER(name) = 'ram'</span></td></tr>
+    <tr><td>SELECT 'Ram' LIKE 'r%';</td><td class="v">1</td><td class="v">f</td><td><span class="mono">'Ram' ILIKE 'r%'</span> → t (case-insensitive LIKE)</td></tr>
+    <tr><td>SELECT CONCAT('Ram', NULL);</td><td class="v">NULL</td><td class="v">Ram</td><td>PostgreSQL's CONCAT skips NULL; <span class="mono">'Ram' || NULL</span> → NULL</td></tr>
+    <tr><td>SELECT 'Ram' || ' KC';</td><td class="v">0</td><td class="v">Ram KC</td><td>in MySQL <span class="mono">||</span> means OR; use <span class="mono">CONCAT()</span> there</td></tr>
+    <tr><td>SELECT IFNULL(NULL, 'none');</td><td class="v">none</td><td class="v er">ERROR: function ifnull(unknown, unknown) does not exist</td><td><span class="mono">COALESCE(NULL, 'none')</span> → none in both</td></tr>
+    <tr><td>list → one cell</td><td class="v">a;b<br><span class="tiny">GROUP_CONCAT(n SEPARATOR ';')</span></td><td class="v">a;b<br><span class="tiny">STRING_AGG(n, ';')</span></td><td>different function names, same result</td></tr>
+    <tr><td>format a date</td><td class="v">30 Nov 2026<br><span class="tiny">DATE_FORMAT(d, '%d %b %Y')</span></td><td class="v">30 Nov 2026<br><span class="tiny">TO_CHAR(d, 'DD Mon YYYY')</span></td><td><span class="mono">EXTRACT(YEAR FROM d)</span> works in both (MySQL also has <span class="mono">YEAR(d)</span>)</td></tr>
+  </table>
+  <p class="cap">psql prints true / false as <b>t</b> / <b>f</b>; MySQL prints <b>1</b> / <b>0</b>.</p>
+</section>
+
+<!-- 9 · ERRORS -->
+<section data-label="Common errors">
+<div class="toprow"><span class="kicker">Common errors</span><span class="tag min">what MySQL habits do in PostgreSQL</span></div>
+  <h2>Five errors you will meet in your first hour</h2>
+  <div class="split" style="grid-template-columns:1.2fr 0.8fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>sajilo_books · real PostgreSQL errors</span></div><pre><code class="language-sql">SELECT title FROM book WHERE title = "Matilda";
+SELECT `title` FROM book;
+SHOW TABLES;
+INSERT INTO genre (genre_id, name) VALUES (99, 'Poetry');
+BEGIN;
+SELECT 1 / 0;
+SELECT COUNT(*) FROM book;
+ROLLBACK;</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">1 · double quotes around text</span><span class="er">ERROR: column &quot;Matilda&quot; does not exist</span></div><div class="ln"><span class="st">2 · MySQL backticks</span><span class="er">ERROR: syntax error at or near &quot;FROM&quot;</span></div><div class="ln"><span class="st">3 · SHOW TABLES</span><span class="er">ERROR: unrecognized configuration parameter &quot;tables&quot;</span></div><div class="ln"><span class="st">4 · typing an identity value</span><span class="er">ERROR: cannot insert a non-DEFAULT value into column &quot;genre_id&quot; DETAIL: Column &quot;genre_id&quot; is an identity column defined as GENERATED ALWAYS. HINT: Use OVERRIDING SYSTEM VALUE to override.</span></div><div class="ln"><span class="st">BEGIN</span><span class="ok">BEGIN</span></div><div class="ln"><span class="st">5 · one error inside a transaction…</span><span class="er">ERROR: division by zero</span></div><div class="ln"><span class="st">… and every statement after it</span><span class="er">ERROR: current transaction is aborted, commands ignored until end of transaction block</span></div><div class="ln"><span class="st">ROLLBACK</span><span class="ok">ROLLBACK</span></div></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">1️⃣</span><h4>Text in single quotes</h4><p><span class="mono">title = 'Matilda'</span>. Double quotes are for names.</p></div>
+      <div class="icard pc"><span class="ic">2️⃣</span><h4>No backticks</h4><p>Write the name plainly, or in double quotes.</p></div>
+      <div class="icard pc"><span class="ic">3️⃣</span><h4>No SHOW TABLES</h4><p><span class="mono">\dt</span> in psql, or the tree in DBeaver.</p></div>
+      <div class="icard pc"><span class="ic">4️⃣</span><h4>Let IDENTITY number rows</h4><p>Leave the id out of the INSERT, like with AUTO_INCREMENT.</p></div>
+      <div class="icard pc"><span class="ic">5️⃣</span><h4>An error ends the transaction</h4><p>After any error, PostgreSQL ignores everything until <b>ROLLBACK</b>. MySQL just carries on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · WHAT POSTGRESQL ADDS -->
+<section data-label="PostgreSQL extras">
+<div class="toprow"><span class="kicker">What PostgreSQL adds</span><span class="tag th">📖 Theory</span></div>
+  <h2>Three things PostgreSQL can do that MySQL cannot</h2>
+  <table class="ctab">
+    <tr><th>Feature</th><th>MySQL</th><th>PostgreSQL</th></tr>
+    <tr><td>FULL OUTER JOIN</td><td>✗ not supported (syntax error)</td><td>✓ keeps the unmatched rows from <b>both</b> tables</td></tr>
+    <tr><td>RETURNING</td><td>✗ run a second SELECT to see the change</td><td>✓ the UPDATE shows the changed rows itself</td></tr>
+    <tr><td>ROLLBACK a CREATE TABLE</td><td>✗ the table is saved at once</td><td>✓ ROLLBACK removes the new table too</td></tr>
+  </table>
+  <div class="g2 mt1" style="gap:16px">
+    <div>
+      <p class="h3s">Example 1 · RETURNING</p>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">UPDATE book SET price = price + 50
+WHERE  title = 'Matilda'
+RETURNING title, price;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th>title</th><th class="n">price</th></tr><tr><td>Matilda</td><td class="n">750.00</td></tr></table></div>
+      <p class="cap">One statement changes the price <b>and</b> shows the new value (700 + 50).</p>
+    </div>
+    <div>
+      <p class="h3s">Example 2 · ROLLBACK undoes CREATE TABLE</p>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">BEGIN;
+CREATE TABLE shelf (shelf_id INT PRIMARY KEY);
+ROLLBACK;
+SELECT to_regclass('shelf') AS shelf_table;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th class="n">shelf_table</th></tr><tr><td class="n"><span class="nul">NULL</span></td></tr></table></div>
+      <p class="cap"><b>NULL</b> means the table is gone. In MySQL the same steps leave the table in place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · PRACTICE DATABASE -->
+<section data-label="Practice">
+<div class="toprow"><span class="kicker">Practice</span><span class="tag min">sajilo_books_pg.sql</span><span class="tag labtag">🧪 Lab</span></div>
+  <h2>The practice database: Sajilo Books</h2>
+  <div class="split" style="grid-template-columns:0.9fr 1.1fr;gap:18px">
+    <div>
+      <div class="sqlwin res"><div class="rtab"><b>9 rows</b></div><table class="grid"><tr><th>table_name</th><th class="n">row_count</th></tr><tr><td>branch</td><td class="n">4</td></tr><tr><td>staff</td><td class="n">11</td></tr><tr><td>genre</td><td class="n">6</td></tr><tr><td>book</td><td class="n">12</td></tr><tr><td>stock</td><td class="n">29</td></tr><tr><td>member</td><td class="n">10</td></tr><tr><td>book_order</td><td class="n">21</td></tr><tr><td>order_line</td><td class="n">32</td></tr><tr><td>payment</td><td class="n">18</td></tr></table></div>
+      <p class="cap">The file prints these counts at the end. If yours match, you are ready.</p>
+    </div>
+    <div>
+      <div class="dlist" style="gap:7px">
+        <div class="icard pc"><span class="ic">🏬</span><h4>A small bookshop chain</h4><p>4 branches, 11 staff, 6 genres, 12 books, stock per branch, 10 members, 21 orders from 2025 and 2026, their lines and payments.</p></div>
+        <div class="icard pc"><span class="ic">🐘</span><h4>Written the PostgreSQL way</h4><p>IDENTITY keys · ENUM types (<span class="mono">member_tier</span>, <span class="mono">order_status</span>, <span class="mono">pay_method</span>) · BOOLEAN · TIMESTAMP · CHECK · a composite key (<span class="mono">stock</span>) · a self-referencing key (<span class="mono">staff.manager_id</span>) · ON DELETE CASCADE</p></div>
+        <div class="icard pc"><span class="ic">📥</span><h4>Load it</h4><p>Create the database <span class="mono">sajilo_books</span>, then run the file: <span class="mono">\i</span> in psql, or Alt+X in DBeaver (slides 4 and 5). Run it again any time to reset the data.</p></div>
+        <div class="icard pc"><span class="ic">🚫</span><h4>PostgreSQL only</h4><p>Try it in MySQL and it stops at the first CREATE TYPE. That is the point: this file is PostgreSQL SQL.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · QUESTIONS -->
+<section data-label="Practice">
+<div class="toprow"><span class="kicker">Practice</span><span class="tag labtag">🧪 Lab · you type</span><span class="tag min">answers: practice_answers.sql</span></div>
+  <h2>Twelve questions on Sajilo Books</h2>
+  <div class="g2" style="gap:10px 18px">
+    <ol class="pq">
+      <li>Number of books in each <b>genre</b>, with the genre name, including genres with no books.</li>
+      <li>For <b>2026</b>, the total paid with each <b>payment method</b>, largest first.</li>
+      <li>The <b>3 members</b> who spent the most on <b>COMPLETED</b> orders, with name and total.</li>
+      <li>Every staff member who <b>manages</b> someone: name, branch and team size.</li>
+      <li>Members who have <b>never ordered</b>: how many, then the list.</li>
+      <li>For each <b>tier</b>: members and average points, in the order SILVER, GOLD, PLATINUM.</li>
+    </ol>
+    <ol class="pq" start="7">
+      <li>The <b>5 best-selling books</b> (copies on COMPLETED orders).</li>
+      <li>For each <b>branch</b>: COMPLETED orders and their value in 2026, including a branch with none.</li>
+      <li>Raise every <b>Children</b> book's price by 10% and see the new prices with <b>RETURNING</b>.</li>
+      <li>Move 3 copies of <i>Palpasa Cafe</i> from New Road to Lakeside in <b>one transaction</b>: COMMIT, then again with ROLLBACK.</li>
+      <li>Create a view <b>v_member_spend</b> (name, orders, total spent) and query it.</li>
+      <li><b>CREATE TABLE</b> inside a transaction, then ROLLBACK: does the table exist? Compare with MySQL.</li>
+    </ol>
+  </div>
+  <div class="callout tip mt1" style="font-size:15px"><span class="lbl">✅ Check yourself</span>Try every question first. <span class="mono">practice_answers.sql</span> has a model answer and the real output for each. Different SQL can also be right: compare the <b>rows</b>. Questions 9 and 10 change data: run <span class="mono">sajilo_books_pg.sql</span> again to reset.</div>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">Advanced Databases · PostgreSQL · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+</body>
+</html>
