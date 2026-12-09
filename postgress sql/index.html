@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Advanced Databases — PostgreSQL · Same SQL, new server</title>
+<title>Advanced Databases — PostgreSQL for beginners</title>
 <link rel="stylesheet" href="lib/reveal/reveal.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/day1.css">
@@ -11,20 +11,68 @@
 <link rel="stylesheet" href="assets/day3.css">
 <link rel="stylesheet" href="assets/nov18.css">
 <link rel="stylesheet" href="assets/extra.css">
+<style>
+/* ---- PostgreSQL for beginners: small additions ---- */
+.reveal .sqlwin.log .nt { color: #fcd34d; }
+.reveal table.ctab td.yes { color: #6ee7b7; }
+.reveal table.ctab td.nope { color: #fda4af; }
+.reveal table.ctab.tight td { padding: 4px 8px; font-size: 13.5px; line-height: 1.32; }
+.reveal table.ctab.tight td:first-child { font-size: 13px; }
+.reveal table.ctab td.ex { color: var(--ink-faint); font-size: 12.5px; }
+.reveal table.ctab th.c, .reveal table.ctab td.c { text-align: center; }
+.reveal .ans .why2 { font: 500 11.5px/1.4 var(--sans); color: var(--ink-dim); margin: 5px 0 0; }
+.reveal .ans .why2 b { color: #86efac; }
+.reveal .ans table.grid td.more { font-size: 10.5px; }
+.reveal .ansgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .ansgrid.big { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.reveal .ansgrid.big .ans { padding: 10px 14px; }
+.reveal .ansgrid.big .ans h5 { font-size: 16px; margin-bottom: 6px; }
+.reveal .ansgrid.big .ans code.q { font-size: 12px; line-height: 1.33; }
+.reveal .ansgrid.big .ans table.grid { font-size: 11.5px; }
+.reveal .ansgrid.big .ans table.grid td, .reveal .ansgrid.big .ans table.grid th { padding: 2px 8px; }
+.reveal .ansgrid.big .ans .why2 { font-size: 12.5px; line-height: 1.42; }
+.reveal .ansgrid.big .sqlwin.log .ln { font-size: 12px; }
+.reveal .lvlgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.reveal .lvl { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 9px 14px 2px; }
+.reveal .lvl h4 { font: 800 15.5px var(--display); color: #86efac; margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+.reveal .lvl h4 small { font: 500 12.5px var(--sans); color: var(--ink-faint); margin-left: 6px; }
+.reveal .lvl ol.pq li { font-size: 14.5px; line-height: 1.4; margin-bottom: 6px; }
+.reveal .hier { display: flex; align-items: stretch; gap: 7px; flex-wrap: wrap; margin: 0 0 12px; }
+.reveal .hier span { font: 700 14px var(--mono); padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); color: var(--ink); }
+.reveal .hier span small { display: block; font: 500 11px var(--sans); color: var(--ink-faint); margin-top: 2px; }
+.reveal .hier i { color: var(--pc); font-style: normal; font-weight: 800; align-self: center; }
+.reveal .callout.dbv { border-color: rgba(167,139,250,.5); background: rgba(167,139,250,.08); }
+.reveal .callout.dbv .lbl { color: #c4b5fd; }
+.reveal .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .faq > div { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 9px 13px; }
+.reveal .faq h4 { font: 700 15.5px var(--display); color: var(--ink); margin: 0 0 4px; text-transform: none; letter-spacing: 0; }
+.reveal .faq p { font-size: 13.8px; line-height: 1.45; color: var(--ink-dim); margin: 0; }
+.reveal .faq p b { color: #86efac; }
+.reveal .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 14px; color: var(--ink-dim); }
+.reveal .legend b { color: var(--ink); }
+.reveal ul.plain { list-style: none; margin: 0; padding: 0; }
+.reveal ul.plain li { font-size: 15px; line-height: 1.45; color: var(--ink-dim); margin: 0 0 7px; padding-left: 24px; position: relative; }
+.reveal ul.plain li::before { content: "▸"; position: absolute; left: 4px; color: var(--pc); }
+.reveal ul.plain li b { color: var(--ink); }
+.reveal .say { font: 600 13px/1.5 var(--mono); color: #c7d2fe; background: rgba(9,14,36,.55); border: 1px dashed rgba(148,163,255,.3); border-radius: 10px; padding: 7px 11px; margin: 8px 0 0; }
+.reveal .say b { color: #fcd34d; }
+.reveal .quiz .qt { font-size: 25px; }
+.reveal .quiz .opts button { font-size: 16px; }
+</style>
 </head>
 <body>
 <div class="reveal">
 <div class="slides">
 
-<!-- 1 · TITLE -->
+<!-- ============================================================ 1 · TITLE -->
 <section data-label="Welcome" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(96,165,250,.16), transparent 70%)">
   <div class="hero">
     <div>
       <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases · PostgreSQL</p>
-      <h1>Same SQL.<br><span class="grad">New server.</span></h1>
-      <p class="sub">Install PostgreSQL, connect from the terminal and from DBeaver, see exactly where it differs from the MySQL you already know, then practise on a small bookshop database.</p>
+      <h1>PostgreSQL<br><span class="grad">from zero.</span></h1>
+      <p class="sub">Install it, connect with DBeaver, see where it differs from the MySQL you know, then make the database work for you with <b>views, materialized views, functions, stored procedures and triggers</b>. Every topic uses a small bookshop database, and the answers are on the slides.</p>
       <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
-      <div class="meta"><span>🐘 <b>PostgreSQL</b> 15 or newer</span><span>🛠 <b>psql</b> · <b>DBeaver</b></span><span>▶ every query here was run</span></div>
+      <div class="meta"><span>🐘 <b>PostgreSQL</b> 15 or newer</span><span>🦫 <b>DBeaver</b> (psql too)</span><span>▶ every query here was run</span></div>
     </div>
     <div class="hero-art">
       <svg class="ersvg" viewBox="0 0 500 520" role="img" aria-label="The same SQL runs on MySQL and on PostgreSQL">
@@ -52,32 +100,157 @@
   </div>
 </section>
 
-<!-- 2 · BIG PICTURE -->
-<section data-label="The big picture">
-<div class="toprow"><span class="kicker">The big picture</span><span class="tag th">📖 Theory</span></div>
-  <h2>What stays the same, and what changes</h2>
-  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
-    <div class="gb" style="grid-template-columns:1fr">
-      <div class="good"><h4>✅ Stays the same</h4><p style="font-size:15px;line-height:1.55">SELECT, WHERE, ORDER BY, LIMIT · every JOIN you learned · GROUP BY, HAVING, aggregates · subqueries, CTEs, window functions · views · PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT, NOT NULL · START TRANSACTION / BEGIN, COMMIT, ROLLBACK</p></div>
-      <div class="bad"><h4>🔄 Changes</h4><p style="font-size:15px;line-height:1.55">How you install and connect · auto-numbering, ENUM and BOOLEAN types · quotes around names · some functions (IFNULL, GROUP_CONCAT, DATE_FORMAT) · PostgreSQL is <b>stricter</b>: text comparison, integer division, mistakes inside a transaction</p></div>
-    </div>
+<!-- ============================================================ 2 · ROADMAP -->
+<section data-label="Roadmap">
+<div class="toprow"><span class="kicker">Today's roadmap</span><span class="tag min">5 parts</span></div>
+  <h2>Where we are going today</h2>
+  <div class="split" style="grid-template-columns:1.15fr 0.85fr;gap:18px">
+    <ol class="flow">
+      <li><b>Meet PostgreSQL.</b> What it is, the words you will hear, and why many companies choose it over MySQL.</li>
+      <li><b>Set up.</b> Install the server, connect with <b>DBeaver</b> (or psql), and learn how DBeaver runs longer code blocks.</li>
+      <li><b>Coming from MySQL.</b> The same SQL with a few new words, different answers and five first-hour errors.</li>
+      <li><b>Make the database work for you.</b> On the Sajilo Books database: <b>views</b>, <b>materialized views</b>, <b>functions</b>, <b>stored procedures</b> and <b>triggers</b>, each with a real bookshop job.</li>
+      <li><b>Practice, with answers.</b> 16 questions in four levels on <b>Pustak Bhandar</b>, a big practice database with 13,700 orders. Then 4 "your turn" tasks, a 10-question quiz and beginner FAQs. Every answer is on a slide.</li>
+    </ol>
     <div>
-      <table class="ctab">
-        <tr><th></th><th>MySQL</th><th>PostgreSQL</th></tr>
-        <tr><td>Port</td><td class="mono">3306</td><td class="mono">5432</td></tr>
-        <tr><td>Admin user</td><td class="mono">root</td><td class="mono">postgres</td></tr>
-        <tr><td>Terminal client</td><td class="mono">mysql</td><td class="mono">psql</td></tr>
-        <tr><td>GUI clients</td><td>Workbench · SQLyog · DBeaver</td><td>pgAdmin · DBeaver</td></tr>
-        <tr><td>Inside a database</td><td>tables</td><td>schemas (default <span class="mono">public</span>) → tables</td></tr>
-      </table>
-      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">⚠️ SQLyog cannot connect to PostgreSQL</span>SQLyog only works with MySQL and MariaDB. For PostgreSQL use <b>DBeaver</b> (free, and it connects to both) or <b>pgAdmin</b>, which the Windows installer adds for you.</div>
-      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">🤝 Both at once</span>MySQL listens on 3306 and PostgreSQL on 5432, so both servers can run on your laptop at the same time.</div>
+      <div class="icard pc"><h4>How to read these slides</h4>
+        <div class="legend mt1">
+          <span>🪟 <b>Code window</b>: what you type</span>
+          <span>📋 <b>Result grid</b>: real output</span>
+          <span>🟢 <b>Green</b>: it worked</span>
+          <span>🔴 <b>Red</b>: a real error</span>
+          <span>🦫 <b>Purple box</b>: a DBeaver step</span>
+          <span>✅ <b>Answer</b>: compare, then copy</span>
+        </div>
+      </div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">📂 Files in this folder</span><span class="mono">sajilo_books_pg.sql</span> small database for the demos · <span class="mono">objects_demo_pg.sql</span> every view, function, procedure and trigger shown here · <span class="mono">pustak_bhandar_pg.sql</span> big database for practice · <span class="mono">pustak_bhandar_answers.sql</span> the 16 model answers.</div>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">🧭 You only need</span>Basic SQL: SELECT, WHERE, JOIN and GROUP BY. Everything else is explained from zero.</div>
     </div>
   </div>
 </section>
 
-<!-- 3 · INSTALL -->
-<section data-label="Set up">
+<!-- ============================================================ PART 1 · MEET POSTGRESQL -->
+<section class="pdiv" data-part="1" data-label="Part 1 · Meet PostgreSQL" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(34,211,238,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">01</div>
+    <div>
+      <p class="kicker">Part 1</p>
+      <p class="big">Meet <span class="pg">PostgreSQL</span> 🐘</p>
+      <p class="dsub">What it is, the words you will hear, and why so many teams pick it over MySQL</p>
+      <div class="pchips"><span>🐘 What is it?</span><span>📖 Key words</span><span>⚖️ PostgreSQL vs MySQL</span><span>🌍 Who uses it</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS POSTGRESQL -->
+<section data-part="1" data-label="Part 1 · Meet PostgreSQL">
+<div class="toprow"><span class="kicker">Meet PostgreSQL · 1</span><span class="tag th">📖 Theory</span></div>
+  <h2>What is PostgreSQL?</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <ul class="plain">
+        <li><b>A DBMS (database management system):</b> software that stores data in tables and answers questions written in SQL. MySQL, Oracle and SQL Server are DBMSs too.</li>
+        <li><b>Relational:</b> data lives in tables linked by keys. Same idea as MySQL, so your ER diagrams and JOINs still work.</li>
+        <li><b>Free and open source:</b> under the PostgreSQL Licence it is free for students, start-ups and banks alike. <b>No company owns it</b>; a worldwide community releases a new version every year.</li>
+        <li><b>Old and trusted:</b> it started in 1986 at UC Berkeley as <i>POSTGRES</i>, learned SQL in the mid-1990s and was renamed PostgreSQL in 1996. Most people just say <b>"Postgres"</b>.</li>
+        <li><b>The elephant logo</b> is called Slonik. "An elephant never forgets" is a good motto for a database.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="h3s">🍽️ Think of a restaurant</p>
+      <ol class="flow">
+        <li><b>You</b> write an order in SQL, in <b>DBeaver</b> or psql. <span class="tiny">(the customer)</span></li>
+        <li>It travels over a <b>connection</b> to <span class="mono">localhost:5432</span>. <span class="tiny">(the waiter)</span></li>
+        <li>The <b>PostgreSQL server</b> checks, plans and runs it. <span class="tiny">(the kitchen)</span></li>
+        <li>Rows come back as a <b>result grid</b>. <span class="tiny">(your dish)</span></li>
+      </ol>
+      <div class="callout warn" style="font-size:14.5px"><span class="lbl">⚠️ Beginners mix this up</span><b>DBeaver is not the database.</b> It is a client, like a web browser. The data lives in the PostgreSQL server, so closing DBeaver loses nothing you have committed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY WORDS -->
+<section data-part="1" data-label="Part 1 · Meet PostgreSQL">
+<div class="toprow"><span class="kicker">Meet PostgreSQL · 2</span><span class="tag th">📖 Theory</span><span class="tag min">words you will hear today</span></div>
+  <h2>Words you will hear, in plain English</h2>
+  <div class="hier">
+    <span>Server<small>PostgreSQL on port 5432</small></span><i>→</i>
+    <span>Database<small>sajilo_books</small></span><i>→</i>
+    <span>Schema<small>public (a folder)</small></span><i>→</i>
+    <span>Table<small>book, member …</small></span><i>→</i>
+    <span>Row &amp; column<small>one book · its price</small></span>
+  </div>
+  <table class="ctab tight">
+    <tr><th>Word</th><th>Plain meaning</th><th>Sajilo Books example</th></tr>
+    <tr><td>Query</td><td>A question written in SQL</td><td class="mono">SELECT title FROM book;</td></tr>
+    <tr><td>Schema</td><td>A folder inside a database that groups tables. The default one is <b>public</b>.</td><td class="mono">public.book</td></tr>
+    <tr><td>Transaction</td><td>Several changes that <b>all succeed or all fail</b> together</td><td>move 3 copies from New Road to Lakeside</td></tr>
+    <tr><td>View</td><td>A <b>saved SELECT</b> with a name; you query it like a table</td><td class="mono">v_branch_stock</td></tr>
+    <tr><td>Materialized view</td><td>A saved SELECT <b>plus a saved copy of its rows</b>, refreshed when you ask</td><td class="mono">mv_monthly_sales</td></tr>
+    <tr><td>Function</td><td>Takes values in, <b>returns one value</b>; used inside a SELECT</td><td class="mono">member_price(650, 'GOLD')</td></tr>
+    <tr><td>Stored procedure</td><td>A named <b>job of several steps</b>, run with CALL</td><td class="mono">CALL transfer_stock(1, 1, 3, 3);</td></tr>
+    <tr><td>Trigger</td><td>Code that <b>runs by itself</b> when rows are inserted, updated or deleted</td><td>write every price change to a log</td></tr>
+    <tr><td>PL/pgSQL</td><td>PostgreSQL's programming language for functions, procedures and triggers (IF, variables, loops)</td><td class="mono">BEGIN … END;</td></tr>
+  </table>
+</section>
+
+<!-- WHY POSTGRESQL 1 -->
+<section data-part="1" data-label="Part 1 · Why PostgreSQL">
+<div class="toprow"><span class="kicker">Why PostgreSQL over MySQL · 1</span><span class="tag th">📖 Theory</span><span class="tag min">MySQL 8 vs PostgreSQL 15+</span></div>
+  <h2>What PostgreSQL gives you that MySQL does not</h2>
+  <table class="ctab tight">
+    <tr><th>Feature</th><th>MySQL</th><th>PostgreSQL</th><th>Real-world example</th></tr>
+    <tr><td>Materialized views</td><td class="nope">✗ build and refresh summary tables yourself</td><td class="yes">✓ CREATE MATERIALIZED VIEW + REFRESH</td><td class="ex">the owner's monthly sales dashboard</td></tr>
+    <tr><td>Undo a CREATE / ALTER</td><td class="nope">✗ DDL commits at once</td><td class="yes">✓ DDL inside a transaction can be rolled back</td><td class="ex">a half-finished database upgrade undoes itself</td></tr>
+    <tr><td>Triggers</td><td class="nope">row-level only · none on views · no WHEN</td><td class="yes">✓ row and statement level · INSTEAD OF on views · WHEN condition</td><td class="ex">log a price only when it really changed</td></tr>
+    <tr><td>RETURNING</td><td class="nope">✗ run a second SELECT</td><td class="yes">✓ INSERT / UPDATE / DELETE … RETURNING</td><td class="ex">get the new order number in the same statement</td></tr>
+    <tr><td>FULL OUTER JOIN</td><td class="nope">✗ not supported</td><td class="yes">✓ supported</td><td class="ex">compare two branches' stock lists</td></tr>
+    <tr><td>Data types</td><td>JSON, spatial</td><td class="yes">✓ JSONB with indexes, arrays, ranges, UUID, network types</td><td class="ex">stop two bookings overlapping the same room</td></tr>
+    <tr><td>Index types</td><td>B-tree, full-text, spatial</td><td class="yes">✓ also partial, GIN, GiST, BRIN indexes</td><td class="ex">index only the PENDING orders</td></tr>
+    <tr><td>Extensions</td><td class="nope">✗ no CREATE EXTENSION</td><td class="yes">✓ PostGIS (maps) · pgvector (AI search) · pg_cron (scheduled jobs)</td><td class="ex">"riders within 2 km of me"</td></tr>
+    <tr><td>Stored code</td><td>SQL only (Community edition)</td><td class="yes">✓ PL/pgSQL built in; Python, Perl, Tcl as add-ons</td><td class="ex">a discount rule written once</td></tr>
+    <tr><td>Licence and owner</td><td>GPL v2 · owned by Oracle</td><td class="yes">✓ PostgreSQL Licence · owned by no company</td><td class="ex">free to use, even inside paid products</td></tr>
+  </table>
+  <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">🧠 Remember</span>Both are good, mature databases. PostgreSQL wins when the data is <b>important</b> (money, stock, records) and the questions are <b>complex</b> (reports, maps, AI search).</div>
+</section>
+
+<!-- WHY POSTGRESQL 2 -->
+<section data-part="1" data-label="Part 1 · Why PostgreSQL">
+<div class="toprow"><span class="kicker">Why PostgreSQL over MySQL · 2</span><span class="tag th">📖 Theory</span><span class="tag min">real-world use</span></div>
+  <h2>Where PostgreSQL shines, and when MySQL is fine</h2>
+  <div class="split" style="grid-template-columns:1.25fr 0.75fr;gap:18px">
+    <div class="g2" style="gap:9px">
+      <div class="icard pc"><span class="ic">🏦</span><h4>Banks, wallets, accounting</h4><p>Strict types, CHECK rules, rollback-safe changes and audit triggers keep money correct.</p></div>
+      <div class="icard pc"><span class="ic">🛵</span><h4>Delivery and ride apps</h4><p>The <b>PostGIS</b> extension answers "which riders are within 2 km?" with one query.</p></div>
+      <div class="icard pc"><span class="ic">📊</span><h4>Reports and dashboards</h4><p><b>Materialized views</b> pre-compute heavy totals each night, so the dashboard opens instantly.</p></div>
+      <div class="icard pc"><span class="ic">🤖</span><h4>AI chatbots and search</h4><p><b>pgvector</b> stores embeddings next to your normal tables, like the vector map from Day 1.</p></div>
+      <div class="icard pc"><span class="ic">🛒</span><h4>Online shops</h4><p><b>JSONB</b> holds product details that differ per item (size, colour, pages) beside normal order tables.</p></div>
+      <div class="icard pc"><span class="ic">🏥</span><h4>Hospitals and government</h4><p>Long-lived records, triggers for history tables and no licence fee to any vendor.</p></div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>🌍 Who runs PostgreSQL</h4><p>Instagram · Reddit · Twitch · Apple, plus every big cloud: AWS RDS and Aurora, Azure, Google Cloud SQL, Supabase, Neon.</p></div>
+      <div class="icard pc mt1"><h4>📈 Developers' No. 1</h4><p>The most-used database in the Stack Overflow Developer Survey in <b>2023, 2024 and 2025</b>, used by <b>55.6%</b> of developers in 2025.</p></div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">⚖️ MySQL is still fine when…</span>you run a simple website or blog (WordPress) · your cheap hosting offers only MySQL · your team and app already run happily on MySQL.</div>
+      <p class="src">Survey: survey.stackoverflow.co/2025/technology</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PART 2 · SET UP -->
+<section class="pdiv" data-part="2" data-label="Part 2 · Set up" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">02</div>
+    <div>
+      <p class="kicker">Part 2</p>
+      <p class="big">Set up: <span class="pg">install, connect, load</span></p>
+      <p class="dsub">Most of you use DBeaver, so DBeaver comes first; psql is the backup</p>
+      <div class="pchips"><span>⬇️ Install</span><span>🦫 DBeaver</span><span>🧩 Running code blocks</span><span>⌨️ psql</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section data-part="2" data-label="Part 2 · Set up">
 <div class="toprow"><span class="kicker">Set up · 1</span><span class="tag min">install the server</span></div>
   <h2>Install PostgreSQL</h2>
   <div class="g3" style="gap:12px">
@@ -92,31 +265,89 @@ sudo -u postgres psql</code></pre></div>
       <p style="font-size:13px;line-height:1.45;margin-top:6px;color:var(--ink-dim)">The service starts by itself. <span class="mono">sudo -u postgres</span> logs in as the admin user.</p></div>
   </div>
   <div class="split mt1" style="grid-template-columns:1fr 1fr;gap:16px">
-    <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>check it worked (the output on our machine)</span></div><pre><code class="nohighlight plain">psql --version
-psql (PostgreSQL) 15.19 (Homebrew)</code></pre></div>
-    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🔢 Which version?</span>Any version from <b>15</b> up works for this lecture (17 is current). Everything on these slides was run on PostgreSQL 15.</div>
+    <div class="callout dbv mt0" style="font-size:14.5px"><span class="lbl">🦫 Then install DBeaver</span>Free <b>DBeaver Community</b> from <span class="mono">dbeaver.io/download</span>. One app connects to both MySQL and PostgreSQL. If you already have it for MySQL, you are done.</div>
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🔢 Which version?</span>Any PostgreSQL from <b>15</b> up works for this lecture (17 is current). Everything on these slides was run on PostgreSQL 15.</div>
   </div>
 </section>
 
-<!-- 4 · PSQL -->
-<section data-label="Set up">
-<div class="toprow"><span class="kicker">Set up · 2</span><span class="tag min">the terminal: psql</span></div>
-  <h2>Connect, create, load and look around with psql</h2>
+<!-- DBEAVER CONNECT -->
+<section data-part="2" data-label="Part 2 · Set up">
+<div class="toprow"><span class="kicker">Set up · 2</span><span class="tag min">🦫 DBeaver · most of you use this</span></div>
+  <h2>Connect with DBeaver and run the files</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">1️⃣</span><h4>New connection</h4><p>Database → <b>New Database Connection</b> → <b>PostgreSQL</b> → Next.</p></div>
+      <div class="icard pc"><span class="ic">2️⃣</span><h4>Fill in the server</h4><p>Host <span class="mono">localhost</span> · Port <span class="mono">5432</span> · Database <span class="mono">postgres</span> · Username <span class="mono">postgres</span> · your password. On the PostgreSQL tab tick <b>Show all databases</b>.</p></div>
+      <div class="icard pc"><span class="ic">3️⃣</span><h4>Driver and test</h4><p>Let DBeaver <b>download the driver</b> when it asks, click <b>Test Connection</b>, then Finish.</p></div>
+      <div class="icard pc"><span class="ic">4️⃣</span><h4>Create two databases</h4><p>Right-click <b>Databases</b> → Create New Database → <span class="mono">sajilo_books</span> (small, for the demos). Do it again for <span class="mono">pustak_bhandar</span> (big, for practice).</p></div>
+      <div class="icard pc"><span class="ic">5️⃣</span><h4>Run each file in its own database</h4><p>File → Open File → <span class="mono">sajilo_books_pg.sql</span>, check the editor's active database says <b>sajilo_books</b>, then <b>Execute SQL Script</b> (Alt+X). Same for <span class="mono">pustak_bhandar_pg.sql</span> on <b>pustak_bhandar</b>.</p></div>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">⚡</span><h4>Run one statement</h4><p><kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the statement under the cursor; <kbd>Alt</kbd>+<kbd>X</kbd> runs the whole script.</p></div>
+      <div class="icard pc"><span class="ic">🔁</span><h4>Auto-commit</h4><p>On by default, like Workbench. Switch to <b>manual commit</b> in the toolbar when you practise BEGIN, COMMIT and ROLLBACK.</p></div>
+      <div class="icard pc"><span class="ic">✅</span><h4>true / false</h4><p>DBeaver shows BOOLEAN columns as <b>true</b> / <b>false</b>; psql prints <b>t</b> / <b>f</b>. Same value.</p></div>
+      <div class="icard pc"><span class="ic">🧭</span><h4>Where are my tables?</h4><p>sajilo_books → Schemas → <b>public</b> → Tables. PostgreSQL puts tables inside a schema.</p></div>
+      <div class="icard pc"><span class="ic">🗺️</span><h4>See the ER diagram</h4><p>Right-click <b>public</b> → <b>View Diagram</b>: DBeaver draws Sajilo Books from its keys.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DBEAVER CODE BLOCKS -->
+<section data-part="2" data-label="Part 2 · Set up">
+<div class="toprow"><span class="kicker">Set up · 3</span><span class="tag min">🦫 DBeaver for functions, procedures and triggers</span></div>
+  <h2>Running longer code blocks in DBeaver</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div>
+      <ol class="flow">
+        <li><b>Select the whole block, then Ctrl+Enter.</b> A function, procedure or trigger function is one long statement between <span class="mono">$$ … $$</span>. Highlight from <span class="mono">CREATE</span> to the final <span class="mono">$$;</span> first, so DBeaver sends all of it.</li>
+        <li><b>Or press Alt+X</b> to run the whole script. Each SELECT opens its own result tab at the bottom.</li>
+        <li><b>RAISE NOTICE messages</b> appear in the <b>Output</b> panel: press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (Show server output) to open it.</li>
+        <li><b>Errors</b> look like <span class="mono">SQL Error [P0001]: ERROR: Not enough stock …</span>. P0001 is the code for an error your own code raised; the text after ERROR is what matters.</li>
+        <li><b>New object not in the tree?</b> Click the schema and press <kbd>F5</kbd> to refresh.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Database Navigator · where things live</span></div><pre><code class="nohighlight plain">sajilo_books
+└─ Schemas
+   └─ public
+      ├─ Tables
+      │  └─ book
+      │     ├─ Columns · Constraints · Indexes
+      │     └─ Triggers        ← trg_book_price_audit
+      ├─ Views                 ← v_branch_stock
+      ├─ Materialized Views    ← mv_monthly_sales
+      ├─ Functions             ← member_price, log_price_change
+      │   (procedures appear here, or in their own
+      │    Procedures folder in some versions)
+      └─ Data types            ← member_tier, order_status</code></pre></div>
+      <div class="callout dbv mt1" style="font-size:14px"><span class="lbl">🦫 See the code of any object</span>Double-click a view, function or trigger and open its <b>Source</b> tab, or right-click → <b>Generate SQL → DDL</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PSQL -->
+<section data-part="2" data-label="Part 2 · Set up">
+<div class="toprow"><span class="kicker">Set up · 4</span><span class="tag min">the terminal: psql (backup)</span></div>
+  <h2>No DBeaver? Connect, create and load with psql</h2>
   <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
     <div>
       <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>Terminal · connect as the admin user</span></div><pre><code class="nohighlight plain">psql -U postgres -h localhost          (asks for the postgres password)
 
 postgres=# CREATE DATABASE sajilo_books;
+postgres=# CREATE DATABASE pustak_bhandar;
 postgres=# \c sajilo_books
-sajilo_books=# \i C:/Users/you/Downloads/sajilo_books_pg.sql</code></pre></div>
-      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>or load the file in one line</span></div><pre><code class="nohighlight plain">psql -U postgres -h localhost -d sajilo_books -f sajilo_books_pg.sql</code></pre></div>
+sajilo_books=# \i C:/Users/you/Downloads/sajilo_books_pg.sql
+sajilo_books=# \c pustak_bhandar
+pustak_bhandar=# \i C:/Users/you/Downloads/pustak_bhandar_pg.sql</code></pre></div>
+      <div class="sqlwin xs term"><div class="bar"><i></i><i></i><i></i><span>or load each file in one line</span></div><pre><code class="nohighlight plain">psql -U postgres -h localhost -d sajilo_books   -f sajilo_books_pg.sql
+psql -U postgres -h localhost -d pustak_bhandar -f pustak_bhandar_pg.sql</code></pre></div>
       <table class="ctab mt1">
         <tr><th>You want</th><th>MySQL</th><th>psql</th></tr>
         <tr><td>List databases</td><td class="mono">SHOW DATABASES;</td><td class="mono">\l</td></tr>
         <tr><td>Switch database</td><td class="mono">USE sajilo_books;</td><td class="mono">\c sajilo_books</td></tr>
         <tr><td>List tables</td><td class="mono">SHOW TABLES;</td><td class="mono">\dt</td></tr>
         <tr><td>Describe a table</td><td class="mono">DESCRIBE genre;</td><td class="mono">\d genre</td></tr>
-        <tr><td>List your types</td><td>(no such thing)</td><td class="mono">\dT</td></tr>
+        <tr><td>List views / functions</td><td class="mono">SHOW FULL TABLES; · SHOW FUNCTION STATUS;</td><td class="mono">\dv · \dm · \df</td></tr>
         <tr><td>Run a file</td><td class="mono">SOURCE file.sql;</td><td class="mono">\i file.sql</td></tr>
         <tr><td>Quit</td><td class="mono">exit</td><td class="mono">\q</td></tr>
       </table>
@@ -144,35 +375,51 @@ sajilo_books=# \dT
  public | order_status |
  public | pay_method   |
 (3 rows)</code></pre></div>
-      <div class="callout warn mt1" style="font-size:13.5px"><span class="lbl">⚠️ Backslash commands</span>belong to <b>psql</b> only: no semicolon, and they do not work in DBeaver or pgAdmin. Use forward slashes in Windows paths.</div>
+      <div class="callout warn mt1" style="font-size:13.5px"><span class="lbl">⚠️ Backslash commands</span>belong to <b>psql</b> only: no semicolon, and they do not work in DBeaver or pgAdmin. Use forward slashes in Windows paths. <span class="mono">\dv</span> = views, <span class="mono">\dm</span> = materialized views, <span class="mono">\df</span> = functions.</div>
     </div>
   </div>
 </section>
 
-<!-- 5 · DBEAVER -->
-<section data-label="Set up">
-<div class="toprow"><span class="kicker">Set up · 3</span><span class="tag min">DBeaver</span></div>
-  <h2>Connect with DBeaver and run the file</h2>
-  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
-    <div class="dlist" style="gap:7px">
-      <div class="icard pc"><span class="ic">1️⃣</span><h4>New connection</h4><p>Database → <b>New Database Connection</b> → <b>PostgreSQL</b> → Next.</p></div>
-      <div class="icard pc"><span class="ic">2️⃣</span><h4>Fill in the server</h4><p>Host <span class="mono">localhost</span> · Port <span class="mono">5432</span> · Database <span class="mono">postgres</span> · Username <span class="mono">postgres</span> · your password. On the PostgreSQL tab tick <b>Show all databases</b>.</p></div>
-      <div class="icard pc"><span class="ic">3️⃣</span><h4>Driver and test</h4><p>Let DBeaver <b>download the driver</b> when it asks, click <b>Test Connection</b>, then Finish.</p></div>
-      <div class="icard pc"><span class="ic">4️⃣</span><h4>Create the database</h4><p>Right-click <b>Databases</b> → Create New Database → <span class="mono">sajilo_books</span>. Select it, then SQL Editor → <b>New SQL script</b> (Ctrl+]).</p></div>
-      <div class="icard pc"><span class="ic">5️⃣</span><h4>Run the file</h4><p>File → Open File → <span class="mono">sajilo_books_pg.sql</span>. Check the editor's active database says <b>sajilo_books</b>, then <b>Execute SQL Script</b> (Alt+X).</p></div>
-    </div>
-    <div class="dlist" style="gap:7px">
-      <div class="icard pc"><span class="ic">⚡</span><h4>Run one statement</h4><p><kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the statement under the cursor; <kbd>Alt</kbd>+<kbd>X</kbd> runs the whole script.</p></div>
-      <div class="icard pc"><span class="ic">🔁</span><h4>Auto-commit</h4><p>On by default, like Workbench. Switch to <b>manual commit</b> in the toolbar when you practise BEGIN, COMMIT and ROLLBACK.</p></div>
-      <div class="icard pc"><span class="ic">✅</span><h4>true / false</h4><p>DBeaver shows BOOLEAN columns as <b>true</b> / <b>false</b>; psql prints <b>t</b> / <b>f</b>. Same value.</p></div>
-      <div class="icard pc"><span class="ic">🧭</span><h4>Where are my tables?</h4><p>sajilo_books → Schemas → <b>public</b> → Tables. PostgreSQL puts tables inside a schema.</p></div>
+<!-- ============================================================ PART 3 · COMING FROM MYSQL -->
+<section class="pdiv" data-part="3" data-label="Part 3 · Coming from MySQL" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,191,36,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">03</div>
+    <div>
+      <p class="kicker">Part 3</p>
+      <p class="big">Coming from <span class="pg">MySQL</span></p>
+      <p class="dsub">Same SQL, a few new words, some different answers and five errors to expect</p>
+      <div class="pchips"><span>✅ What stays</span><span>🔄 What changes</span><span>🤔 Same query, different answer</span><span>🚨 First-hour errors</span></div>
     </div>
   </div>
 </section>
 
-<!-- 6 · TYPES AND DDL -->
-<section data-label="MySQL vs PostgreSQL">
-<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 1</span><span class="tag ddl">DDL</span><span class="tag th">📖 Theory</span></div>
+<!-- BIG PICTURE -->
+<section data-part="3" data-label="Part 3 · Coming from MySQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 1</span><span class="tag th">📖 Theory</span></div>
+  <h2>What stays the same, and what changes</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="gb" style="grid-template-columns:1fr">
+      <div class="good"><h4>✅ Stays the same</h4><p style="font-size:15px;line-height:1.55">SELECT, WHERE, ORDER BY, LIMIT · every JOIN you learned · GROUP BY, HAVING, aggregates · subqueries, CTEs, window functions · views · PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT, NOT NULL · START TRANSACTION / BEGIN, COMMIT, ROLLBACK</p></div>
+      <div class="bad"><h4>🔄 Changes</h4><p style="font-size:15px;line-height:1.55">How you install and connect · auto-numbering, ENUM and BOOLEAN types · quotes around names · some functions (IFNULL, GROUP_CONCAT, DATE_FORMAT) · PostgreSQL is <b>stricter</b>: text comparison, integer division, mistakes inside a transaction</p></div>
+    </div>
+    <div>
+      <table class="ctab">
+        <tr><th></th><th>MySQL</th><th>PostgreSQL</th></tr>
+        <tr><td>Port</td><td class="mono">3306</td><td class="mono">5432</td></tr>
+        <tr><td>Admin user</td><td class="mono">root</td><td class="mono">postgres</td></tr>
+        <tr><td>Terminal client</td><td class="mono">mysql</td><td class="mono">psql</td></tr>
+        <tr><td>GUI clients</td><td>Workbench · SQLyog · DBeaver</td><td>pgAdmin · DBeaver</td></tr>
+        <tr><td>Inside a database</td><td>tables</td><td>schemas (default <span class="mono">public</span>) → tables</td></tr>
+      </table>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">⚠️ SQLyog cannot connect to PostgreSQL</span>SQLyog only works with MySQL and MariaDB. For PostgreSQL use <b>DBeaver</b> (free, and it connects to both) or <b>pgAdmin</b>, which the Windows installer adds for you.</div>
+      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">🤝 Both at once</span>MySQL listens on 3306 and PostgreSQL on 5432, so both servers can run on your laptop at the same time. In DBeaver they are simply two connections.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES AND DDL -->
+<section data-part="3" data-label="Part 3 · Coming from MySQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 2</span><span class="tag ddl">DDL</span><span class="tag th">📖 Theory</span></div>
   <h2>Creating tables: the words that change</h2>
   <table class="ctab">
     <tr><th>You need</th><th>MySQL</th><th>PostgreSQL</th></tr>
@@ -189,9 +436,9 @@ sajilo_books=# \dT
   <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🧠 Strings are the same</span>Text values use <b>single quotes</b> in both: <span class="mono">'Kathmandu'</span>. In PostgreSQL, double quotes mean a <b>name</b> (a table or column), never text.</div>
 </section>
 
-<!-- 7 · SAME TABLE, TWO DIALECTS -->
-<section data-label="MySQL vs PostgreSQL">
-<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 2</span><span class="tag ddl">DDL</span><span class="tag dml">DML</span></div>
+<!-- SAME TABLE, TWO DIALECTS -->
+<section data-part="3" data-label="Part 3 · Coming from MySQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 3</span><span class="tag ddl">DDL</span><span class="tag dml">DML</span></div>
   <h2>One table, written for each server</h2>
   <div class="g2" style="gap:16px">
     <div>
@@ -227,12 +474,12 @@ SELECT member_id, full_name, tier, is_active
 FROM   member_demo;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>2 rows</b></div><table class="grid"><tr><th class="n">member_id</th><th>full_name</th><th>tier</th><th>is_active</th></tr><tr><td class="n">1</td><td>Aarav</td><td>GOLD</td><td>t</td></tr><tr><td class="n">2</td><td>Bina</td><td>SILVER</td><td>t</td></tr></table></div>
     </div>
   </div>
-  <p class="cap">Same rows, same meaning. The only visible difference: <b>is_active</b> is the number 1 in MySQL and the boolean <b>t</b> (true) in PostgreSQL.</p>
+  <p class="cap">Same rows, same meaning. The only visible difference: <b>is_active</b> is the number 1 in MySQL and the boolean <b>t</b> (true) in PostgreSQL. DBeaver shows it as <b>true</b>.</p>
 </section>
 
-<!-- 8 · SAME QUERY, DIFFERENT ANSWERS -->
-<section data-label="MySQL vs PostgreSQL">
-<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 3</span><span class="tag dql">DQL</span><span class="tag min">both columns are real output</span></div>
+<!-- SAME QUERY, DIFFERENT ANSWERS -->
+<section data-part="3" data-label="Part 3 · Coming from MySQL">
+<div class="toprow"><span class="kicker">MySQL → PostgreSQL · 4</span><span class="tag dql">DQL</span><span class="tag min">both columns are real output</span></div>
   <h2>Same query, different answer</h2>
   <table class="ctab cmp">
     <tr><th>You type</th><th>MySQL says</th><th>PostgreSQL says</th><th>Works in both / PostgreSQL way</th></tr>
@@ -245,11 +492,11 @@ FROM   member_demo;</code></pre></div><div class="sqlwin res"><div class="rtab">
     <tr><td>list → one cell</td><td class="v">a;b<br><span class="tiny">GROUP_CONCAT(n SEPARATOR ';')</span></td><td class="v">a;b<br><span class="tiny">STRING_AGG(n, ';')</span></td><td>different function names, same result</td></tr>
     <tr><td>format a date</td><td class="v">30 Nov 2026<br><span class="tiny">DATE_FORMAT(d, '%d %b %Y')</span></td><td class="v">30 Nov 2026<br><span class="tiny">TO_CHAR(d, 'DD Mon YYYY')</span></td><td><span class="mono">EXTRACT(YEAR FROM d)</span> works in both (MySQL also has <span class="mono">YEAR(d)</span>)</td></tr>
   </table>
-  <p class="cap">psql prints true / false as <b>t</b> / <b>f</b>; MySQL prints <b>1</b> / <b>0</b>.</p>
+  <p class="cap">psql prints true / false as <b>t</b> / <b>f</b>; MySQL prints <b>1</b> / <b>0</b>; DBeaver shows <b>true</b> / <b>false</b>.</p>
 </section>
 
-<!-- 9 · ERRORS -->
-<section data-label="Common errors">
+<!-- ERRORS -->
+<section data-part="3" data-label="Part 3 · Common errors">
 <div class="toprow"><span class="kicker">Common errors</span><span class="tag min">what MySQL habits do in PostgreSQL</span></div>
   <h2>Five errors you will meet in your first hour</h2>
   <div class="split" style="grid-template-columns:1.2fr 0.8fr;gap:16px">
@@ -266,30 +513,24 @@ ROLLBACK;</code></pre></div><div class="sqlwin res log"><div class="ln"><span cl
     <div class="dlist" style="gap:7px">
       <div class="icard pc"><span class="ic">1️⃣</span><h4>Text in single quotes</h4><p><span class="mono">title = 'Matilda'</span>. Double quotes are for names.</p></div>
       <div class="icard pc"><span class="ic">2️⃣</span><h4>No backticks</h4><p>Write the name plainly, or in double quotes.</p></div>
-      <div class="icard pc"><span class="ic">3️⃣</span><h4>No SHOW TABLES</h4><p><span class="mono">\dt</span> in psql, or the tree in DBeaver.</p></div>
+      <div class="icard pc"><span class="ic">3️⃣</span><h4>No SHOW TABLES</h4><p>Use the DBeaver tree, or <span class="mono">\dt</span> in psql.</p></div>
       <div class="icard pc"><span class="ic">4️⃣</span><h4>Let IDENTITY number rows</h4><p>Leave the id out of the INSERT, like with AUTO_INCREMENT.</p></div>
-      <div class="icard pc"><span class="ic">5️⃣</span><h4>An error ends the transaction</h4><p>After any error, PostgreSQL ignores everything until <b>ROLLBACK</b>. MySQL just carries on.</p></div>
+      <div class="icard pc"><span class="ic">5️⃣</span><h4>An error ends the transaction</h4><p>After any error, PostgreSQL ignores everything until <b>ROLLBACK</b>. MySQL just carries on. In DBeaver manual-commit mode, press the Rollback button.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10 · WHAT POSTGRESQL ADDS -->
-<section data-label="PostgreSQL extras">
-<div class="toprow"><span class="kicker">What PostgreSQL adds</span><span class="tag th">📖 Theory</span></div>
-  <h2>Three things PostgreSQL can do that MySQL cannot</h2>
-  <table class="ctab">
-    <tr><th>Feature</th><th>MySQL</th><th>PostgreSQL</th></tr>
-    <tr><td>FULL OUTER JOIN</td><td>✗ not supported (syntax error)</td><td>✓ keeps the unmatched rows from <b>both</b> tables</td></tr>
-    <tr><td>RETURNING</td><td>✗ run a second SELECT to see the change</td><td>✓ the UPDATE shows the changed rows itself</td></tr>
-    <tr><td>ROLLBACK a CREATE TABLE</td><td>✗ the table is saved at once</td><td>✓ ROLLBACK removes the new table too</td></tr>
-  </table>
-  <div class="g2 mt1" style="gap:16px">
+<!-- WHAT POSTGRESQL ADDS -->
+<section data-part="3" data-label="Part 3 · PostgreSQL extras">
+<div class="toprow"><span class="kicker">See it yourself</span><span class="tag th">📖 Theory</span><span class="tag min">two PostgreSQL-only features</span></div>
+  <h2>Try two things MySQL cannot do</h2>
+  <div class="g2" style="gap:16px">
     <div>
-      <p class="h3s">Example 1 · RETURNING</p>
+      <p class="h3s">Example 1 · RETURNING: change and see in one step</p>
       <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">UPDATE book SET price = price + 50
 WHERE  title = 'Matilda'
 RETURNING title, price;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th>title</th><th class="n">price</th></tr><tr><td>Matilda</td><td class="n">750.00</td></tr></table></div>
-      <p class="cap">One statement changes the price <b>and</b> shows the new value (700 + 50).</p>
+      <p class="cap">One statement changes the price <b>and</b> shows the new value (700 + 50). Real world: an app inserts an order and gets its new <b>order_id</b> back at once.</p>
     </div>
     <div>
       <p class="h3s">Example 2 · ROLLBACK undoes CREATE TABLE</p>
@@ -297,15 +538,29 @@ RETURNING title, price;</code></pre></div><div class="sqlwin res"><div class="rt
 CREATE TABLE shelf (shelf_id INT PRIMARY KEY);
 ROLLBACK;
 SELECT to_regclass('shelf') AS shelf_table;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th class="n">shelf_table</th></tr><tr><td class="n"><span class="nul">NULL</span></td></tr></table></div>
-      <p class="cap"><b>NULL</b> means the table is gone. In MySQL the same steps leave the table in place.</p>
+      <p class="cap"><b>NULL</b> means the table is gone. In MySQL the same steps leave the table in place. Real world: a database upgrade that fails half-way leaves nothing broken.</p>
+    </div>
+  </div>
+  <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">➡️ Next</span>The bigger PostgreSQL wins, <b>materialized views</b> and richer <b>triggers</b>, come in Part 4 with full bookshop examples.</div>
+</section>
+
+<!-- ============================================================ PART 4 · MAKE THE DATABASE WORK FOR YOU -->
+<section class="pdiv" data-part="4" data-label="Part 4 · Database objects" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(244,114,182,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">04</div>
+    <div>
+      <p class="kicker">Part 4 · the main event</p>
+      <p class="big">Make the database <span class="pg">work for you</span></p>
+      <p class="dsub">Five objects that save SQL inside the database, each with a real job at the Sajilo Books shop</p>
+      <div class="pchips"><span>🗂️ Sajilo Books</span><span>🪟 Views</span><span>📸 Materialized views</span><span>🧮 Functions</span><span>📋 Stored procedures</span><span>⚡ Triggers</span></div>
     </div>
   </div>
 </section>
 
-<!-- 11 · PRACTICE DATABASE -->
-<section data-label="Practice">
-<div class="toprow"><span class="kicker">Practice</span><span class="tag min">sajilo_books_pg.sql</span><span class="tag labtag">🧪 Lab</span></div>
-  <h2>The practice database: Sajilo Books</h2>
+<!-- PRACTICE DATABASE -->
+<section data-part="4" data-label="Part 4 · Sajilo Books">
+<div class="toprow"><span class="kicker">Our database</span><span class="tag min">sajilo_books_pg.sql</span><span class="tag labtag">🧪 Lab</span></div>
+  <h2>The demo database: Sajilo Books</h2>
   <div class="split" style="grid-template-columns:0.9fr 1.1fr;gap:18px">
     <div>
       <div class="sqlwin res"><div class="rtab"><b>9 rows</b></div><table class="grid"><tr><th>table_name</th><th class="n">row_count</th></tr><tr><td>branch</td><td class="n">4</td></tr><tr><td>staff</td><td class="n">11</td></tr><tr><td>genre</td><td class="n">6</td></tr><tr><td>book</td><td class="n">12</td></tr><tr><td>stock</td><td class="n">29</td></tr><tr><td>member</td><td class="n">10</td></tr><tr><td>book_order</td><td class="n">21</td></tr><tr><td>order_line</td><td class="n">32</td></tr><tr><td>payment</td><td class="n">18</td></tr></table></div>
@@ -313,38 +568,981 @@ SELECT to_regclass('shelf') AS shelf_table;</code></pre></div><div class="sqlwin
     </div>
     <div>
       <div class="dlist" style="gap:7px">
-        <div class="icard pc"><span class="ic">🏬</span><h4>A small bookshop chain</h4><p>4 branches, 11 staff, 6 genres, 12 books, stock per branch, 10 members, 21 orders from 2025 and 2026, their lines and payments.</p></div>
-        <div class="icard pc"><span class="ic">🐘</span><h4>Written the PostgreSQL way</h4><p>IDENTITY keys · ENUM types (<span class="mono">member_tier</span>, <span class="mono">order_status</span>, <span class="mono">pay_method</span>) · BOOLEAN · TIMESTAMP · CHECK · a composite key (<span class="mono">stock</span>) · a self-referencing key (<span class="mono">staff.manager_id</span>) · ON DELETE CASCADE</p></div>
-        <div class="icard pc"><span class="ic">📥</span><h4>Load it</h4><p>Create the database <span class="mono">sajilo_books</span>, then run the file: <span class="mono">\i</span> in psql, or Alt+X in DBeaver (slides 4 and 5). Run it again any time to reset the data.</p></div>
-        <div class="icard pc"><span class="ic">🚫</span><h4>PostgreSQL only</h4><p>Try it in MySQL and it stops at the first CREATE TYPE. That is the point: this file is PostgreSQL SQL.</p></div>
+        <div class="icard pc"><span class="ic">🏬</span><h4>A small bookshop chain</h4><p>4 branches (New Road, Pulchowk, Lakeside, Bhanu Chowk), 11 staff, 6 genres, 12 books, stock per branch, 10 members, 21 orders from 2025 and 2026, their lines and payments. Small enough to check every result by eye; Part 5 practises on a much bigger one.</p></div>
+        <div class="icard pc"><span class="ic">🔗</span><h4>How the tables connect</h4><p><span class="mono">book_order</span> → <span class="mono">order_line</span> (which books, how many, at what price) → <span class="mono">book</span>. <span class="mono">stock</span> = copies of each book at each branch. <span class="mono">payment</span> belongs to an order.</p></div>
+        <div class="icard pc"><span class="ic">🐘</span><h4>Written the PostgreSQL way</h4><p>IDENTITY keys · ENUM types (<span class="mono">member_tier</span>, <span class="mono">order_status</span>, <span class="mono">pay_method</span>) · BOOLEAN · TIMESTAMP · CHECK · a composite key (<span class="mono">stock</span>) · a self-referencing key (<span class="mono">staff.manager_id</span>)</p></div>
+        <div class="icard pc"><span class="ic">📥</span><h4>Load it, reset it</h4><p>Create the database <span class="mono">sajilo_books</span> and run the file (Alt+X in DBeaver, <span class="mono">\i</span> in psql). Run it again any time to reset all the data.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 · QUESTIONS -->
-<section data-label="Practice">
-<div class="toprow"><span class="kicker">Practice</span><span class="tag labtag">🧪 Lab · you type</span><span class="tag min">answers: practice_answers.sql</span></div>
-  <h2>Twelve questions on Sajilo Books</h2>
-  <div class="g2" style="gap:10px 18px">
-    <ol class="pq">
-      <li>Number of books in each <b>genre</b>, with the genre name, including genres with no books.</li>
-      <li>For <b>2026</b>, the total paid with each <b>payment method</b>, largest first.</li>
-      <li>The <b>3 members</b> who spent the most on <b>COMPLETED</b> orders, with name and total.</li>
-      <li>Every staff member who <b>manages</b> someone: name, branch and team size.</li>
-      <li>Members who have <b>never ordered</b>: how many, then the list.</li>
-      <li>For each <b>tier</b>: members and average points, in the order SILVER, GOLD, PLATINUM.</li>
-    </ol>
-    <ol class="pq" start="7">
-      <li>The <b>5 best-selling books</b> (copies on COMPLETED orders).</li>
-      <li>For each <b>branch</b>: COMPLETED orders and their value in 2026, including a branch with none.</li>
-      <li>Raise every <b>Children</b> book's price by 10% and see the new prices with <b>RETURNING</b>.</li>
-      <li>Move 3 copies of <i>Palpasa Cafe</i> from New Road to Lakeside in <b>one transaction</b>: COMMIT, then again with ROLLBACK.</li>
-      <li>Create a view <b>v_member_spend</b> (name, orders, total spent) and query it.</li>
-      <li><b>CREATE TABLE</b> inside a transaction, then ROLLBACK: does the table exist? Compare with MySQL.</li>
-    </ol>
+<!-- FIRST QUERIES -->
+<section data-part="4" data-label="Part 4 · First queries">
+<div class="toprow"><span class="kicker">Warm-up</span><span class="tag dql">DQL</span><span class="tag min">objects_demo_pg.sql · Part A</span></div>
+  <h2>First queries: read SQL out loud</h2>
+  <div class="g2" style="gap:16px">
+    <div>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>A1 · books over Rs 1,000, dearest first</span></div><pre><code class="language-sql">SELECT title, author, price
+FROM   book
+WHERE  price > 1000
+ORDER  BY price DESC;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>title</th><th>author</th><th class="n">price</th></tr><tr><td>Cosmos</td><td>Carl Sagan</td><td class="n">1350.00</td></tr><tr><td>Atomic Habits</td><td>James Clear</td><td class="n">1250.00</td></tr><tr><td>A Brief History of Time</td><td>Stephen Hawking</td><td class="n">1100.00</td></tr><tr><td>Harry Potter and the Philosopher's Stone</td><td>J. K. Rowling</td><td class="n">1050.00</td></tr></table></div>
+      <p class="say"><b>Say it:</b> "Show title, author and price <b>from</b> the book table, only rows <b>where</b> price is over 1000, sorted by price, biggest first."</p>
+    </div>
+    <div>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>A2 · copies of each book in all branches, top 5</span></div><pre><code class="language-sql">SELECT b.title, SUM(s.copies) AS total_copies
+FROM   book b
+JOIN   stock s ON s.book_id = b.book_id
+GROUP  BY b.book_id, b.title
+ORDER  BY total_copies DESC, b.title
+LIMIT  5;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>5 rows</b></div><table class="grid"><tr><th>title</th><th class="n">total_copies</th></tr><tr><td>Palpasa Cafe</td><td class="n">26</td></tr><tr><td>Atomic Habits</td><td class="n">22</td></tr><tr><td>The Gruffalo</td><td class="n">21</td></tr><tr><td>Muna Madan</td><td class="n">20</td></tr><tr><td>Seto Dharti</td><td class="n">18</td></tr></table></div>
+      <p class="say"><b>Say it:</b> "Match each book to its stock rows, make one <b>group</b> per book, add up the copies, keep the top 5."</p>
+    </div>
   </div>
-  <div class="callout tip mt1" style="font-size:15px"><span class="lbl">✅ Check yourself</span>Try every question first. <span class="mono">practice_answers.sql</span> has a model answer and the real output for each. Different SQL can also be right: compare the <b>rows</b>. Questions 9 and 10 change data: run <span class="mono">sajilo_books_pg.sql</span> again to reset.</div>
+</section>
+
+<!-- FIVE OBJECTS AT A GLANCE -->
+<section data-part="4" data-label="Part 4 · Database objects">
+<div class="toprow"><span class="kicker">The big idea</span><span class="tag th">📖 Theory</span></div>
+  <h2>Five ways to save SQL inside the database</h2>
+  <table class="ctab">
+    <tr><th>Object</th><th>Think of it as…</th><th>What is stored</th><th>When it runs</th><th>Sajilo Books job</th></tr>
+    <tr><td>🪟 View</td><td>a <b>saved search</b> on a shopping app: the results are fresh every time</td><td>only the SELECT</td><td>every time you query it</td><td>shelf list per branch; staff list without salaries</td></tr>
+    <tr><td>📸 Materialized view</td><td>a <b>printed report</b> on the manager's desk: fast to read, true when printed</td><td>the SELECT <b>and</b> a copy of its rows</td><td>when you REFRESH it</td><td>monthly sales dashboard</td></tr>
+    <tr><td>🧮 Function</td><td>a <b>calculator button</b>: numbers in, one answer out</td><td>code</td><td>inside a query: <span class="mono">SELECT f(…)</span></td><td>member discount price</td></tr>
+    <tr><td>📋 Stored procedure</td><td>a <b>checklist</b> a staff member follows step by step</td><td>code</td><td>when you <span class="mono">CALL</span> it</td><td>move stock between branches; checkout</td></tr>
+    <tr><td>⚡ Trigger</td><td>a <b>motion-sensor light</b>: nobody presses a switch</td><td>code + the event to watch</td><td>by itself, on INSERT / UPDATE / DELETE</td><td>price-change log; stock goes down on each sale</td></tr>
+  </table>
+  <div class="g3 mt1" style="gap:10px">
+    <div class="callout tip mt0" style="font-size:14px;margin:0"><span class="lbl">✍️ Write once</span>The rule lives in the database, so the website, the till app and DBeaver all use the same one.</div>
+    <div class="callout tip mt0" style="font-size:14px;margin:0"><span class="lbl">🔒 Safer</span>Users can be given a view or a procedure without touching the tables behind it.</div>
+    <div class="callout warn mt0" style="font-size:14px;margin:0"><span class="lbl">🏷️ Naming habit</span><span class="mono">v_</span> view · <span class="mono">mv_</span> materialized view · <span class="mono">trg_</span> trigger. You can tell what a name is at a glance.</div>
+  </div>
+</section>
+
+<!-- VIEWS 1 -->
+<section data-part="4" data-label="Part 4 · Views">
+<div class="toprow"><span class="kicker">🪟 Views · 1</span><span class="tag ddl">DDL</span><span class="tag min">objects_demo_pg.sql · B1</span></div>
+  <h2>A view is a saved SELECT with a name</h2>
+  <div class="split" style="grid-template-columns:0.85fr 1.15fr;gap:18px">
+    <div>
+      <div class="icard pc"><h4>🏪 The real job</h4><p>Shop-floor staff ask "what do we have on <b>our</b> shelf?" all day. The answer needs a 3-table JOIN. Write it <b>once</b> as a view; after that everyone just selects from it.</p></div>
+      <ul class="plain mt1">
+        <li><b>Simpler:</b> hide long JOINs behind a short name.</li>
+        <li><b>Same answer for everyone:</b> one definition, not ten copies.</li>
+        <li><b>Safer:</b> show some columns, hide others (next slide).</li>
+        <li><b>No extra storage:</b> a view keeps <b>no rows</b>. It reads the tables each time, so it is always up to date.</li>
+      </ul>
+      <div class="callout dbv" style="font-size:14px"><span class="lbl">🦫 In DBeaver</span>public → <b>Views</b> → v_branch_stock (press F5 if it is missing). Double-click it, then open the <b>Data</b> tab to see its rows.</div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>create it once</span></div><pre><code class="language-sql">CREATE VIEW v_branch_stock AS
+SELECT br.name AS branch, b.title, b.author, s.copies
+FROM   stock  s
+JOIN   branch br ON br.branch_id = s.branch_id
+JOIN   book   b  ON b.book_id    = s.book_id;</code></pre></div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>use it like a table</span></div><pre><code class="language-sql">SELECT title, copies
+FROM   v_branch_stock
+WHERE  branch = 'Lakeside'
+ORDER  BY copies DESC, title;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>8 rows</b></div><table class="grid"><tr><th>title</th><th class="n">copies</th></tr><tr><td>Palpasa Cafe</td><td class="n">6</td></tr><tr><td>The Gruffalo</td><td class="n">6</td></tr><tr><td>Atomic Habits</td><td class="n">5</td></tr><tr><td>Karnali Blues</td><td class="n">4</td></tr><tr><td>Seto Dharti</td><td class="n">4</td></tr><tr><td>The Alchemist</td><td class="n">3</td></tr><tr><td>A Brief History of Time</td><td class="n">2</td></tr><tr><td>Cosmos</td><td class="n">1</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWS 2 -->
+<section data-part="4" data-label="Part 4 · Views">
+<div class="toprow"><span class="kicker">🪟 Views · 2</span><span class="tag dcl">DCL</span><span class="tag min">objects_demo_pg.sql · B2, B3</span></div>
+  <h2>Views are always live, and they can hide columns</h2>
+  <div class="g2" style="gap:16px">
+    <div>
+      <p class="h3s">Live: change the table, the view shows it at once</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>B2</span></div><pre><code class="language-sql">UPDATE stock SET copies = 20
+WHERE  branch_id = 3 AND book_id = 8;      -- Cosmos at Lakeside: 1 -> 20
+
+SELECT title, copies FROM v_branch_stock
+WHERE  branch = 'Lakeside' AND title = 'Cosmos';
+
+UPDATE stock SET copies = 1
+WHERE  branch_id = 3 AND book_id = 8;      -- put it back to 1</code></pre></div><div class="sqlwin res"><div class="rtab"><b>1 row</b></div><table class="grid"><tr><th>title</th><th class="n">copies</th></tr><tr><td>Cosmos</td><td class="n">20</td></tr></table></div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🧠 Rules of thumb</span>A view stores no rows · <span class="mono">DROP VIEW</span> never deletes table data · put ORDER BY in the query that <b>uses</b> the view · views work the same way in MySQL.</div>
+    </div>
+    <div>
+      <p class="h3s">Security: cashiers see who works where, never the salary</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>B3</span></div><pre><code class="language-sql">CREATE VIEW v_staff_directory AS
+SELECT s.full_name, s.job_title, br.name AS branch
+FROM   staff  s
+JOIN   branch br ON br.branch_id = s.branch_id;
+
+CREATE ROLE cashier_role;                           -- a group of users
+GRANT SELECT ON v_staff_directory TO cashier_role;  -- the view only
+
+SET ROLE cashier_role;                              -- act as a cashier
+SELECT * FROM staff;
+SELECT * FROM v_staff_directory WHERE branch = 'Lakeside';
+RESET ROLE;                                         -- back to postgres</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">SELECT * FROM staff;</span><span class="er">ERROR: permission denied for table staff</span></div><div class="ln"><span class="st">SELECT * FROM v_staff_directory …</span><span class="ok">3 rows: Rajesh KC · Branch Manager · Roshan Bhandari · Sales Assistant · Kabita Poudel · Cashier</span></div></div>
+      <p class="cap">The table is locked, but the view works: the view runs with its <b>owner's</b> rights and shows only the 3 columns we chose.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MV 1 -->
+<section data-part="4" data-label="Part 4 · Materialized views">
+<div class="toprow"><span class="kicker">📸 Materialized views · 1</span><span class="tag ddl">DDL</span><span class="tag min">PostgreSQL only · objects_demo_pg.sql · C1</span></div>
+  <h2>A materialized view saves the answer, not just the question</h2>
+  <div class="split" style="grid-template-columns:0.85fr 1.15fr;gap:18px">
+    <div>
+      <div class="icard pc"><h4>📊 The real job</h4><p>The owner opens a <b>sales-per-month dashboard</b> 50 times a day. With millions of order lines, that SUM over a JOIN takes seconds every time. Compute it <b>once</b>, keep the result, read it instantly.</p></div>
+      <ul class="plain mt1">
+        <li><b>View</b> = the recipe. <b>Materialized view</b> = the cooked dish in the fridge.</li>
+        <li>Reading it is <b>fast</b>: the rows are already on disk.</li>
+        <li>You can put <b>indexes</b> on it, like a table.</li>
+        <li>The catch: it is a <b>snapshot</b>. New sales appear only after <span class="mono">REFRESH</span>.</li>
+        <li>MySQL has <b>no</b> materialized views.</li>
+      </ul>
+      <div class="callout dbv" style="font-size:14px"><span class="lbl">🦫 In DBeaver</span>public → <b>Materialized Views</b> → mv_monthly_sales.</div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>C1 · compute once, keep the rows</span></div><pre><code class="language-sql">CREATE MATERIALIZED VIEW mv_monthly_sales AS
+SELECT date_trunc('month', o.ordered_at)::date AS month,
+       COUNT(DISTINCT o.order_id)              AS orders,
+       SUM(l.qty * l.unit_price)               AS revenue
+FROM   book_order o
+JOIN   order_line l ON l.order_id = o.order_id
+WHERE  o.status = 'COMPLETED'
+GROUP  BY 1;                         -- 1 = the first column (month)
+
+SELECT * FROM mv_monthly_sales
+WHERE  month >= '2026-06-01'
+ORDER  BY month;</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">CREATE MATERIALIZED VIEW …</span><span class="ok">SELECT 16 &nbsp;(16 month rows saved)</span></div></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>month</th><th class="n">orders</th><th class="n">revenue</th></tr><tr><td>2026-06-01</td><td class="n">1</td><td class="n">2400.00</td></tr><tr><td>2026-08-01</td><td class="n">1</td><td class="n">1190.00</td></tr><tr><td>2026-10-01</td><td class="n">1</td><td class="n">1900.00</td></tr><tr><td>2026-11-01</td><td class="n">1</td><td class="n">1650.00</td></tr></table></div>
+      <p class="cap"><b>date_trunc('month', …)</b> turns 2026-06-21 11:55 into 2026-06-01, so every order in June lands in one group.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MV 2 -->
+<section data-part="4" data-label="Part 4 · Materialized views">
+<div class="toprow"><span class="kicker">📸 Materialized views · 2</span><span class="tag dml">DML</span><span class="tag min">objects_demo_pg.sql · C2, C3</span></div>
+  <h2>A snapshot goes stale until you REFRESH it</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>C2 · a walk-in customer buys 2 Atomic Habits today</span></div><pre><code class="language-sql">INSERT INTO book_order (member_id, branch_id, ordered_at, status)
+VALUES (NULL, 1, '2026-12-08 11:00', 'COMPLETED')
+RETURNING order_id;
+
+INSERT INTO order_line (order_id, book_id, qty, unit_price)
+VALUES (22, 5, 2, 1250);
+
+SELECT * FROM mv_monthly_sales WHERE month = '2026-12-01';
+REFRESH MATERIALIZED VIEW mv_monthly_sales;
+SELECT * FROM mv_monthly_sales WHERE month = '2026-12-01';</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">INSERT … RETURNING order_id</span><span class="ok">order_id = 22</span></div><div class="ln"><span class="st">INSERT INTO order_line …</span><span class="ok">INSERT 0 1</span></div><div class="ln"><span class="st">SELECT … month = '2026-12-01'</span><span class="er">(0 rows) ← stale: the sale is not in the snapshot</span></div><div class="ln"><span class="st">REFRESH MATERIALIZED VIEW …</span><span class="ok">REFRESH MATERIALIZED VIEW</span></div><div class="ln"><span class="st">SELECT … month = '2026-12-01'</span><span class="ok">2026-12-01 | 1 | 2500.00 ✓</span></div></div>
+    </div>
+    <div>
+      <p class="h3s">Three ways to keep it fresh</p>
+      <ol class="flow">
+        <li><b>By hand</b>, after a big change: <span class="mono">REFRESH MATERIALIZED VIEW mv_monthly_sales;</span></li>
+        <li><b>Without blocking readers</b>: add a UNIQUE index once, then refresh <b>CONCURRENTLY</b>, so the dashboard keeps working during the refresh.</li>
+        <li><b>On a schedule</b>, e.g. every night at 2 AM, with the <span class="mono">pg_cron</span> extension or Windows Task Scheduler running psql.</li>
+      </ol>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>C3 · ran here</span></div><pre><code class="language-sql">CREATE UNIQUE INDEX ux_mv_monthly_sales ON mv_monthly_sales (month);
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_sales;</code></pre></div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>nightly job · not run here, needs pg_cron installed</span></div><pre><code class="language-sql">SELECT cron.schedule('nightly-sales', '0 2 * * *',
+  'REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_sales');</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW VS MV -->
+<section data-part="4" data-label="Part 4 · Materialized views">
+<div class="toprow"><span class="kicker">🪟 vs 📸</span><span class="tag th">📖 Theory</span></div>
+  <h2>View or materialized view? How to choose</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <table class="ctab">
+      <tr><th></th><th>🪟 View</th><th>📸 Materialized view</th></tr>
+      <tr><td>Stores rows?</td><td>No, only the SELECT</td><td>Yes, a copy on disk</td></tr>
+      <tr><td>Always up to date?</td><td class="yes">✓ every query reads the tables</td><td class="nope">✗ only after REFRESH</td></tr>
+      <tr><td>Speed</td><td>as fast as the SELECT inside it</td><td class="yes">fast: reads saved rows</td></tr>
+      <tr><td>Indexes on it?</td><td>no (index the tables)</td><td class="yes">✓ yes</td></tr>
+      <tr><td>Uses disk space?</td><td>almost none</td><td>yes, like a table</td></tr>
+      <tr><td>MySQL?</td><td class="yes">✓ same</td><td class="nope">✗ not available</td></tr>
+      <tr><td>Remove it</td><td class="mono">DROP VIEW v_…;</td><td class="mono">DROP MATERIALIZED VIEW mv_…;</td></tr>
+    </table>
+    <div>
+      <div class="gb" style="grid-template-columns:1fr">
+        <div class="good"><h4>🪟 Use a view when the number must be live</h4><p style="font-size:15px">copies on the shelf right now · a customer's wallet balance · today's pending orders · staff list for cashiers</p></div>
+        <div class="bad" style="border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.07)"><h4 style="color:#fcd34d">📸 Use a materialized view when it is heavy and can be a little old</h4><p style="font-size:15px">monthly sales dashboard · best-sellers of the week · yearly report for the board · leaderboards</p></div>
+      </div>
+      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">❓ Ask one question</span>"Is it OK if this number is a few hours old?" <b>No</b> → view. <b>Yes, and it is slow</b> → materialized view.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section data-part="4" data-label="Part 4 · Functions">
+<div class="toprow"><span class="kicker">🧮 Functions</span><span class="tag ddl">DDL</span><span class="tag min">objects_demo_pg.sql · D1</span></div>
+  <h2>A function: values in, one answer out</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div>
+      <div class="icard pc"><h4>🏷️ The real job</h4><p>Member discount: <b>SILVER</b> pays full price, <b>GOLD</b> gets 5% off, <b>PLATINUM</b> 10% off. Write the rule once; the website, the till and every report call the same function. If the rule changes, edit one place.</p></div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span>D1 · select the whole block in DBeaver, then Ctrl+Enter</span></div><pre><code class="language-sql">CREATE OR REPLACE FUNCTION member_price(p_price NUMERIC, p_tier member_tier)
+RETURNS NUMERIC
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF p_tier = 'PLATINUM' THEN
+    RETURN ROUND(p_price * 0.90, 2);      -- 10% off
+  ELSIF p_tier = 'GOLD' THEN
+    RETURN ROUND(p_price * 0.95, 2);      --  5% off
+  ELSE
+    RETURN p_price;                       -- SILVER: full price
+  END IF;
+END;
+$$;</code></pre></div>
+    </div>
+    <div>
+      <table class="ctab tight">
+        <tr><th>Part</th><th>Meaning</th></tr>
+        <tr><td>OR REPLACE</td><td>run it again after a fix without "already exists" errors</td></tr>
+        <tr><td>p_price, p_tier</td><td>parameters: the values you pass in (<b>p_</b> = parameter)</td></tr>
+        <tr><td>RETURNS NUMERIC</td><td>the type of the one answer that comes out</td></tr>
+        <tr><td>LANGUAGE plpgsql</td><td>the body uses IF, variables, RETURN …</td></tr>
+        <tr><td>$$ … $$</td><td>quotes around the whole body, so the <b>;</b> inside do not end the statement</td></tr>
+      </table>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span>use it inside a SELECT, like ROUND() or UPPER()</span></div><pre><code class="language-sql">SELECT title, price,
+       member_price(price, 'GOLD')     AS gold,
+       member_price(price, 'PLATINUM') AS platinum
+FROM   book
+WHERE  genre_id = 2                  -- Nepali Literature
+ORDER  BY title;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>4 rows</b></div><table class="grid"><tr><th>title</th><th class="n">price</th><th class="n">gold</th><th class="n">platinum</th></tr><tr><td>Karnali Blues</td><td class="n">625.00</td><td class="n">593.75</td><td class="n">562.50</td></tr><tr><td>Muna Madan</td><td class="n">250.00</td><td class="n">237.50</td><td class="n">225.00</td></tr><tr><td>Palpasa Cafe</td><td class="n">650.00</td><td class="n">617.50</td><td class="n">585.00</td></tr><tr><td>Seto Dharti</td><td class="n">595.00</td><td class="n">565.25</td><td class="n">535.50</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCEDURES -->
+<section data-part="4" data-label="Part 4 · Stored procedures">
+<div class="toprow"><span class="kicker">📋 Stored procedures</span><span class="tag ddl">DDL</span><span class="tag min">objects_demo_pg.sql · E1</span></div>
+  <h2>A stored procedure: a named job, run with CALL</h2>
+  <div class="split" style="grid-template-columns:1.12fr 0.88fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>E1 · move copies of a book between branches</span></div><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE transfer_stock(p_book INT, p_from INT, p_to INT, p_qty INT)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_have INT;                                        -- a variable
+BEGIN
+  SELECT copies INTO v_have
+  FROM   stock
+  WHERE  branch_id = p_from AND book_id = p_book
+  FOR UPDATE;                                        -- lock the row while we work
+
+  IF COALESCE(v_have, 0) &lt; p_qty THEN
+    RAISE EXCEPTION 'Not enough stock: branch % has % copies, you asked for %',
+                    p_from, COALESCE(v_have, 0), p_qty;
+  END IF;
+
+  UPDATE stock SET copies = copies - p_qty
+  WHERE  branch_id = p_from AND book_id = p_book;
+
+  INSERT INTO stock (branch_id, book_id, copies)
+  VALUES (p_to, p_book, p_qty)
+  ON CONFLICT (branch_id, book_id)                   -- the shelf row already exists?
+  DO UPDATE SET copies = stock.copies + EXCLUDED.copies;
+
+  RAISE NOTICE 'Moved % copies of book % from branch % to branch %',
+               p_qty, p_book, p_from, p_to;
+END;
+$$;</code></pre></div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>🚚 The real job</h4><p>Lakeside is running out of <i>Palpasa Cafe</i>; New Road has plenty. Check, take, add: three steps that must <b>all</b> happen. Staff just CALL the procedure.</p></div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span>book 1 = Palpasa Cafe · branch 1 = New Road · 3 = Lakeside</span></div><pre><code class="language-sql">CALL transfer_stock(1, 1, 3, 3);
+CALL transfer_stock(1, 1, 3, 50);
+
+SELECT branch, copies FROM v_branch_stock
+WHERE  title = 'Palpasa Cafe'
+  AND  branch IN ('New Road', 'Lakeside')
+ORDER  BY branch;</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">CALL … 3)</span><span class="nt">NOTICE: Moved 3 copies of book 1 from branch 1 to branch 3</span></div><div class="ln"><span class="st">CALL … 50)</span><span class="er">ERROR: Not enough stock: branch 1 has 9 copies, you asked for 50</span></div><div class="ln"><span class="st">SELECT …</span><span class="ok">Lakeside 9 · New Road 9 (12 − 3 and 6 + 3)</span></div></div>
+      <ul class="plain mt1">
+        <li><b>DECLARE</b> makes a variable; <b>SELECT … INTO</b> fills it.</li>
+        <li><b>RAISE EXCEPTION</b> stops and <b>undoes</b> everything that CALL did.</li>
+        <li><b>RAISE NOTICE</b> just prints a message (DBeaver: Output panel).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTION VS PROCEDURE -->
+<section data-part="4" data-label="Part 4 · Stored procedures">
+<div class="toprow"><span class="kicker">🧮 vs 📋</span><span class="tag th">📖 Theory</span></div>
+  <h2>Function or procedure? How to choose</h2>
+  <div class="split" style="grid-template-columns:1.15fr 0.85fr;gap:18px">
+    <table class="ctab">
+      <tr><th></th><th>🧮 Function</th><th>📋 Stored procedure</th></tr>
+      <tr><td>How you run it</td><td class="mono">SELECT member_price(650, 'GOLD');</td><td class="mono">CALL transfer_stock(1, 1, 3, 3);</td></tr>
+      <tr><td>Gives back</td><td>a value (or a set of rows), always</td><td>nothing, unless it has OUT parameters</td></tr>
+      <tr><td>Inside a SELECT?</td><td class="yes">✓ yes, in any column or WHERE</td><td class="nope">✗ no</td></tr>
+      <tr><td>COMMIT inside?</td><td class="nope">✗ no</td><td class="yes">✓ yes (PostgreSQL 11+)</td></tr>
+      <tr><td>Typical job</td><td>a <b>calculation</b>: discount, tax, age, order total</td><td>a <b>task</b>: transfer stock, place an order, close the month</td></tr>
+      <tr><td>In MySQL</td><td>also exists · needs <span class="mono">DELIMITER //</span> in the mysql client</td><td>also exists · needs <span class="mono">DELIMITER //</span> in the mysql client</td></tr>
+    </table>
+    <div>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">❓ Ask one question</span>"Do I need an <b>answer</b> to use inside a query?" → <b>function</b>. "Do I need a <b>job done</b>, several INSERT / UPDATE steps?" → <b>procedure</b>.</div>
+      <div class="callout dbv mt1" style="font-size:14.5px"><span class="lbl">🦫 Good news for DBeaver users</span>No <span class="mono">DELIMITER //</span> trick as in the MySQL client: the <span class="mono">$$ … $$</span> quotes do that job. Select the whole block, press <b>Ctrl+Enter</b>, and watch NOTICE messages in the <b>Output</b> panel.</div>
+      <div class="callout warn mt1" style="font-size:14.5px"><span class="lbl">⚠️ Common slip</span><span class="mono">SELECT transfer_stock(1, 1, 3, 3);</span> → <span class="mono" style="color:#fda4af">ERROR: transfer_stock(integer, integer, integer, integer) is a procedure. HINT: To call a procedure, use CALL.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIGGERS 1 -->
+<section data-part="4" data-label="Part 4 · Triggers">
+<div class="toprow"><span class="kicker">⚡ Triggers · 1</span><span class="tag th">📖 Theory</span></div>
+  <h2>A trigger runs by itself when rows change</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div>
+      <p class="h3s">In PostgreSQL a trigger has two parts</p>
+      <ol class="flow">
+        <li><b>A trigger function: what to do.</b> <span class="mono">CREATE FUNCTION … RETURNS trigger</span>. Inside, <b>OLD</b> is the row before the change and <b>NEW</b> the row after it.</li>
+        <li><b>The trigger: when to do it.</b> <span class="mono">CREATE TRIGGER … AFTER UPDATE ON book FOR EACH ROW EXECUTE FUNCTION …</span></li>
+      </ol>
+      <p class="h3s mt1">Real jobs triggers do every day</p>
+      <ul class="plain">
+        <li>📝 <b>Audit log:</b> who changed a price, from what, to what, when.</li>
+        <li>📦 <b>Stock:</b> copies go down by themselves when a sale is saved.</li>
+        <li>⭐ <b>Loyalty points:</b> added when an order becomes COMPLETED.</li>
+        <li>🛑 <b>Guard:</b> refuse to sell more copies than the shelf has.</li>
+        <li>🕒 <b>updated_at:</b> stamp the time on every changed row.</li>
+      </ul>
+    </div>
+    <div>
+      <table class="ctab tight">
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>BEFORE</td><td>runs before the row is saved: can <b>change</b> NEW or block it</td></tr>
+        <tr><td>AFTER</td><td>runs after the row is saved: good for logs and other tables</td></tr>
+        <tr><td>INSTEAD OF</td><td>on a <b>view</b>: do this instead of the INSERT / UPDATE</td></tr>
+        <tr><td>FOR EACH ROW</td><td>once per changed row (10 rows → 10 runs)</td></tr>
+        <tr><td>FOR EACH STATEMENT</td><td>once per statement, however many rows</td></tr>
+        <tr><td>OLD / NEW</td><td>the row before / after (no OLD on INSERT, no NEW on DELETE)</td></tr>
+        <tr><td>WHEN (…)</td><td>fire only if a condition holds</td></tr>
+        <tr><td>RETURN NEW</td><td>"go ahead and save this row" (in a BEFORE trigger)</td></tr>
+        <tr><td>RAISE EXCEPTION</td><td>cancel the whole statement</td></tr>
+      </table>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">🔁 Coming from MySQL</span>MySQL writes the code inside CREATE TRIGGER and has only FOR EACH ROW. PostgreSQL keeps the code in a separate function, so <b>one</b> function can serve many tables. It also adds statement-level triggers, INSTEAD OF on views and WHEN.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIGGERS 2 · AUDIT -->
+<section data-part="4" data-label="Part 4 · Triggers">
+<div class="toprow"><span class="kicker">⚡ Triggers · 2</span><span class="tag min">real job: audit trail · objects_demo_pg.sql · F1</span></div>
+  <h2>Example 1: log every price change automatically</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>the log table</span></div><pre><code class="language-sql">CREATE TABLE book_price_log (
+  log_id      INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  book_id     INT           NOT NULL,
+  old_price   NUMERIC(8,2),
+  new_price   NUMERIC(8,2),
+  changed_by  TEXT          NOT NULL DEFAULT current_user,
+  changed_at  TIMESTAMP     NOT NULL DEFAULT now()
+);</code></pre></div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>step 1 · the trigger function (what to do)</span></div><pre><code class="language-sql">CREATE OR REPLACE FUNCTION log_price_change()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  INSERT INTO book_price_log (book_id, old_price, new_price)
+  VALUES (OLD.book_id, OLD.price, NEW.price);   -- OLD = before, NEW = after
+  RETURN NEW;
+END;
+$$;</code></pre></div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>step 2 · the trigger (when to do it)</span></div><pre><code class="language-sql">CREATE TRIGGER trg_book_price_audit
+AFTER UPDATE OF price ON book
+FOR EACH ROW
+WHEN (OLD.price IS DISTINCT FROM NEW.price)      -- only if it really changed
+EXECUTE FUNCTION log_price_change();</code></pre></div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>🕵️ The real job</h4><p>The owner finds a book selling at the wrong price. Who changed it, and when? Without a log, nobody knows. With this trigger, <b>no one can forget</b> to write it down, not even someone typing in DBeaver.</p></div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span>test it: two normal UPDATEs</span></div><pre><code class="language-sql">UPDATE book SET price = 700 WHERE title = 'Palpasa Cafe';
+UPDATE book SET price = price * 0.90 WHERE genre_id = 3;  -- Science sale
+
+SELECT b.title, l.old_price, l.new_price, l.changed_by
+FROM   book_price_log l
+JOIN   book b ON b.book_id = l.book_id
+ORDER  BY l.log_id;</code></pre></div><div class="sqlwin res"><div class="rtab"><b>3 rows</b> · written by the trigger, not by us</div><table class="grid"><tr><th>title</th><th class="n">old_price</th><th class="n">new_price</th><th>changed_by</th></tr><tr><td>Palpasa Cafe</td><td class="n">650.00</td><td class="n">700.00</td><td>postgres</td></tr><tr><td>A Brief History of Time</td><td class="n">1100.00</td><td class="n">990.00</td><td>postgres</td></tr><tr><td>Cosmos</td><td class="n">1350.00</td><td class="n">1215.00</td><td>postgres</td></tr></table></div>
+      <p class="cap">One UPDATE touched 2 Science books, so the row-level trigger ran twice. <b>changed_at</b> holds the time you ran it.</p>
+      <div class="callout dbv" style="font-size:13.5px"><span class="lbl">🦫 In DBeaver</span>Tables → book → <b>Triggers</b> → trg_book_price_audit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIGGERS 3 · STOCK -->
+<section data-part="4" data-label="Part 4 · Triggers">
+<div class="toprow"><span class="kicker">⚡ Triggers · 3</span><span class="tag min">real job: the till · objects_demo_pg.sql · F2</span></div>
+  <h2>Example 2: a BEFORE trigger at the till</h2>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>F2 · runs before each new order line is saved</span></div><pre><code class="language-sql">CREATE OR REPLACE FUNCTION sell_from_stock()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_branch INT;
+  v_have   INT;
+BEGIN
+  IF NEW.unit_price IS NULL THEN                                  -- (1)
+    SELECT price INTO NEW.unit_price FROM book WHERE book_id = NEW.book_id;
+  END IF;
+
+  SELECT branch_id INTO v_branch FROM book_order WHERE order_id = NEW.order_id;
+  SELECT copies    INTO v_have   FROM stock
+  WHERE  branch_id = v_branch AND book_id = NEW.book_id;
+
+  IF COALESCE(v_have, 0) &lt; NEW.qty THEN                           -- (2)
+    RAISE EXCEPTION 'Only % copies left at branch %, cannot sell %',
+                    COALESCE(v_have, 0), v_branch, NEW.qty;
+  END IF;
+
+  UPDATE stock SET copies = copies - NEW.qty                      -- (3)
+  WHERE  branch_id = v_branch AND book_id = NEW.book_id;
+
+  RETURN NEW;                          -- BEFORE trigger: save this (changed) row
+END;
+$$;
+
+CREATE TRIGGER trg_sell_from_stock
+BEFORE INSERT ON order_line
+FOR EACH ROW
+EXECUTE FUNCTION sell_from_stock();</code></pre></div>
+    </div>
+    <div>
+      <ol class="flow" style="font-size:14px">
+        <li><b>Fill the price</b> if the cashier left it out. Only a <b>BEFORE</b> trigger can change NEW.</li>
+        <li><b>Refuse</b> to sell more copies than the shelf has.</li>
+        <li><b>Take the copies off the shelf</b>, so stock is always right.</li>
+      </ol>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>order 21 is a PENDING order at New Road</span></div><pre><code class="language-sql">SELECT copies FROM stock WHERE branch_id = 1 AND book_id = 9;
+INSERT INTO order_line (order_id, book_id, qty) VALUES (21, 9, 2);
+SELECT order_id, book_id, qty, unit_price FROM order_line
+WHERE  order_id = 21 AND book_id = 9;
+SELECT copies FROM stock WHERE branch_id = 1 AND book_id = 9;
+INSERT INTO order_line (order_id, book_id, qty) VALUES (21, 8, 5);</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">The Gruffalo at New Road</span><span class="ok">copies = 9</span></div><div class="ln"><span class="st">INSERT 2 Gruffalo, no price</span><span class="ok">INSERT 0 1</span></div><div class="ln"><span class="st">the saved line</span><span class="ok">21 | 9 | 2 | 550.00 ← price filled by the trigger</span></div><div class="ln"><span class="st">The Gruffalo at New Road</span><span class="ok">copies = 7 ← 2 fewer, by itself</span></div><div class="ln"><span class="st">INSERT 5 Cosmos</span><span class="er">ERROR: Only 2 copies left at branch 1, cannot sell 5</span></div></div>
+      <p class="cap">The failed INSERT saved nothing: RAISE EXCEPTION cancels the whole statement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALL TOGETHER -->
+<section data-part="4" data-label="Part 4 · All together">
+<div class="toprow"><span class="kicker">🧩 All together</span><span class="tag min">real job: checkout · objects_demo_pg.sql · G1</span></div>
+  <h2>One CALL at the till: procedure + trigger + view + MV</h2>
+  <div class="hier">
+    <span>📋 Procedure<small>the app makes one CALL</small></span><i>→</i>
+    <span>⚡ Trigger<small>fills the price, takes the stock</small></span><i>→</i>
+    <span>🪟 View<small>the shelf list shows the new count</small></span><i>→</i>
+    <span>📸 Materialized view<small>tonight's REFRESH adds the sale</small></span>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>G1 · the checkout procedure</span></div><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE place_order(
+  p_member INT, p_branch INT, p_book INT, p_qty INT, p_method pay_method)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_order INT;
+  v_total NUMERIC(10,2);
+BEGIN
+  INSERT INTO book_order (member_id, branch_id, ordered_at, status)
+  VALUES (p_member, p_branch, now(), 'COMPLETED')
+  RETURNING order_id INTO v_order;
+
+  INSERT INTO order_line (order_id, book_id, qty)      -- trigger fires here
+  VALUES (v_order, p_book, p_qty);
+
+  SELECT SUM(qty * unit_price) INTO v_total
+  FROM   order_line WHERE order_id = v_order;
+
+  INSERT INTO payment (order_id, method, amount)
+  VALUES (v_order, p_method, v_total);
+
+  RAISE NOTICE 'Order % done: Rs % paid by %', v_order, v_total, p_method;
+END;
+$$;</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>Hira (member 8) buys 2 × Seto Dharti (book 2) at Lakeside (branch 3)</span></div><pre><code class="language-sql">SELECT copies FROM v_branch_stock
+WHERE  branch = 'Lakeside' AND title = 'Seto Dharti';
+CALL place_order(8, 3, 2, 2, 'ESEWA');
+SELECT copies FROM v_branch_stock
+WHERE  branch = 'Lakeside' AND title = 'Seto Dharti';
+SELECT order_id, method, amount FROM payment WHERE order_id = 23;
+
+CALL place_order(8, 3, 2, 9, 'CASH');     -- 9 copies? only 2 left
+SELECT COUNT(*) AS orders FROM book_order;</code></pre></div><div class="sqlwin res log"><div class="ln"><span class="st">Seto Dharti at Lakeside</span><span class="ok">copies = 4</span></div><div class="ln"><span class="st">CALL place_order(… 2, 'ESEWA')</span><span class="nt">NOTICE: Order 23 done: Rs 1190.00 paid by ESEWA</span></div><div class="ln"><span class="st">Seto Dharti at Lakeside</span><span class="ok">copies = 2 ✓ (the trigger took 2)</span></div><div class="ln"><span class="st">payment for order 23</span><span class="ok">23 | ESEWA | 1190.00 ✓</span></div><div class="ln"><span class="st">CALL place_order(… 9, 'CASH')</span><span class="er">ERROR: Only 2 copies left at branch 3, cannot sell 9</span></div><div class="ln"><span class="st">SELECT COUNT(*) …</span><span class="ok">orders = 23 ← no half-order left behind</span></div></div>
+      <div class="callout tip mt1" style="font-size:13.5px"><span class="lbl">🧠 Why the error is good news</span>The trigger's RAISE EXCEPTION undid the whole CALL: no order without a line, no payment without an order. That is a <b>transaction</b> protecting the shop.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PART 5 · PRACTICE -->
+<section class="pdiv" data-part="lab" data-label="Part 5 · Practice" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(52,211,153,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">05</div>
+    <div>
+      <p class="kicker">Part 5</p>
+      <p class="big">Practice, <span class="pg">with answers</span></p>
+      <p class="dsub">A bigger database, so your queries have real work to do. Try each question first, then compare your rows with the answer slide; different SQL can also be right.</p>
+      <div class="pchips"><span>🗄️ Pustak Bhandar: 13,700 orders</span><span>🔎 16 questions, 4 levels</span><span>🛠️ 4 "your turn" tasks</span><span>🎯 10-question quiz</span><span>💬 Beginner FAQ</span><span>📄 Cheat sheet</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PUSTAK BHANDAR -->
+<section data-part="lab" data-label="Part 5 · Pustak Bhandar">
+<div class="toprow"><span class="kicker">Practice database</span><span class="tag min">pustak_bhandar_pg.sql · 2.5 MB</span><span class="tag labtag">🧪 Lab</span></div>
+  <h2>Meet Pustak Bhandar: a big practice database</h2>
+  <div class="split" style="grid-template-columns:0.72fr 1.28fr;gap:18px">
+    <div>
+      <div class="sqlwin res"><div class="rtab"><b>12 tables</b> · about 58,800 rows</div><table class="grid"><tr><th>table_name</th><th class="n">row_count</th></tr><tr><td>branch</td><td class="n">13</td></tr><tr><td>staff</td><td class="n">75</td></tr><tr><td>genre</td><td class="n">12</td></tr><tr><td>publisher</td><td class="n">20</td></tr><tr><td>author</td><td class="n">150</td></tr><tr><td>book</td><td class="n">500</td></tr><tr><td>stock</td><td class="n">3152</td></tr><tr><td>member</td><td class="n">2500</td></tr><tr><td>book_order</td><td class="n">13706</td></tr><tr><td>order_line</td><td class="n">23022</td></tr><tr><td>payment</td><td class="n">13394</td></tr><tr><td>review</td><td class="n">2223</td></tr></table></div>
+      <p class="cap">The file prints these counts at the end. Same numbers? You are ready.</p>
+    </div>
+    <div class="dlist" style="gap:7px">
+      <div class="icard pc"><span class="ic">🏬</span><h4>A bookshop chain across Nepal</h4><p>13 branches in 5 provinces · 500 books by 150 authors from 20 publishers · 2,500 members · store and online orders from <b>1 Jan 2024 to 7 Dec 2026</b>, with payments and reviews. Every name is made up.</p></div>
+      <div class="icard pc"><span class="ic">📥</span><h4>Load it once</h4><p><span class="mono">CREATE DATABASE pustak_bhandar;</span> → make it the editor's active database → open <span class="mono">pustak_bhandar_pg.sql</span> → <b>Alt+X</b>. It takes a few seconds. In the wrong database it stops before dropping anything.</p></div>
+      <div class="icard pc"><span class="ic">🔗</span><h4>How the tables connect</h4><p><span class="mono">book_order</span> → <span class="mono">order_line</span> → <span class="mono">book</span> → <span class="mono">author</span> / <span class="mono">genre</span> / <span class="mono">publisher</span>. A <span class="mono">payment</span> belongs to an order; a <span class="mono">review</span> joins a member to a book.</p></div>
+      <div class="icard pc"><span class="ic">🧩</span><h4>Untidy on purpose, like real data</h4><p>Walk-in orders have no member (<b>NULL</b>) · ONLINE orders have no cashier (<b>NULL</b>) · a 10% festival sale each autumn · PENDING orders only in the last week · Hetauda opens on 20 Dec, so no orders · Cookery has no books yet · and one data mistake for you to find.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section data-part="lab" data-label="Part 5 · Practice">
+<div class="toprow"><span class="kicker">Practice · questions</span><span class="tag labtag">🧪 Lab · you type</span><span class="tag min">on a freshly loaded pustak_bhandar</span></div>
+  <h2>Sixteen questions, four levels</h2>
+  <div class="lvlgrid">
+    <div class="lvl"><h4>Level 1 · Warm-up <small>one table: WHERE, ORDER BY, LIMIT, NULL</small></h4>
+    <ol class="pq">
+      <li>The 5 dearest books still <b>in print</b>: title and price.</li>
+      <li>The 5 <b>cities</b> with the most members.</li>
+      <li>Books with <b>"sql"</b> in the title, in any case. Why does <span class="mono">LIKE '%sql%'</span> find none?</li>
+      <li>In one query: members with <b>no e-mail</b>, and with <b>no birth date</b>. What does <span class="mono">email = NULL</span> give?</li>
+    </ol></div>
+    <div class="lvl"><h4>Level 2 · JOIN + GROUP BY <small>HAVING, FILTER</small></h4>
+    <ol class="pq" start="5">
+      <li>Top 5 <b>branches by revenue</b> in 2025 (COMPLETED orders), with order counts.</li>
+      <li>The 5 best-selling <b>authors</b> (copies sold), with their country.</li>
+      <li>Average <b>rating per genre</b>, only for genres with at least 200 reviews.</li>
+      <li>Payments per <b>method</b>, with one column for each year 2024, 2025, 2026.</li>
+    </ol></div>
+    <div class="lvl"><h4>Level 3 · Subqueries, CTEs, windows <small>NOT EXISTS, RANK, LAG</small></h4>
+    <ol class="pq" start="9">
+      <li>Books <b>never sold</b>: how many, and the 5 dearest of them.</li>
+      <li><b>Data check:</b> COMPLETED orders with <b>no payment</b> row, and the amount due.</li>
+      <li>The <b>best seller in each genre</b>, using a window function.</li>
+      <li>Revenue per month, July to December 2026, with the <b>% change</b> on the month before.</li>
+    </ol></div>
+    <div class="lvl"><h4>Level 4 · PostgreSQL tools <small>view, MV, function, transaction</small></h4>
+    <ol class="pq" start="13">
+      <li>View <b>v_order_totals</b> (one row per order). Use it to compare STORE and ONLINE in 2026.</li>
+      <li>Materialized view <b>mv_branch_month</b>: November 2026's top 5 branches, then refresh it.</li>
+      <li>Function <b>top_books(genre, n)</b> that returns a table, used in FROM.</li>
+      <li>Add the missing payments from Q10 with one <b>INSERT … SELECT … RETURNING</b>, check, then <b>ROLLBACK</b>.</li>
+    </ol></div>
+  </div>
+  <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">✅ Check yourself</span>The next six slides show a model answer and the real output for each question; all 16 are also in <span class="mono">pustak_bhandar_answers.sql</span>. Compare the <b>rows</b>, not the spelling. Questions 13–15 create objects; 16 changes data inside a transaction and rolls it back.</div>
+</section>
+
+<!-- ANSWERS 1-4 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 1</span><span class="tag try">✅ compare, do not copy</span><span class="tag dql">DQL</span></div>
+  <h2>Answers 1–4 · warm-up</h2>
+  <div class="ansgrid">
+    <div class="ans"><h5>① The 5 dearest books still in print</h5><code class="q">SELECT title, price
+FROM   book
+WHERE  in_print
+ORDER  BY price DESC, title
+LIMIT  5;</code><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">price</th></tr><tr><td>Practical Java Step by Step</td><td class="n">2575.00</td></tr><tr><td>Learning Web Design</td><td class="n">2545.00</td></tr><tr><td>Learning JavaScript Step by Step</td><td class="n">2395.00</td></tr><tr><td>Learning Algorithms Step by Step</td><td class="n">2295.00</td></tr><tr><td>Practical Git</td><td class="n">2240.00</td></tr></table></div><p class="why2"><b>Why:</b> <span class="mono">in_print</span> is a BOOLEAN, so <span class="mono">WHERE in_print</span> is enough. The second sort column makes ties predictable.</p></div>
+    <div class="ans"><h5>② The 5 cities with the most members</h5><code class="q">SELECT city, COUNT(*) AS members
+FROM   member
+GROUP  BY city
+ORDER  BY members DESC, city
+LIMIT  5;</code><div class="sqlwin res"><table class="grid"><tr><th>city</th><th class="n">members</th></tr><tr><td>Kathmandu</td><td class="n">818</td></tr><tr><td>Lalitpur</td><td class="n">294</td></tr><tr><td>Pokhara</td><td class="n">248</td></tr><tr><td>Biratnagar</td><td class="n">159</td></tr><tr><td>Bhaktapur</td><td class="n">158</td></tr></table></div><p class="why2"><b>Why:</b> GROUP BY makes one row per city; ORDER BY can use the alias <span class="mono">members</span>.</p></div>
+    <div class="ans"><h5>③ "sql" in the title, any case → 4 books</h5><code class="q">SELECT title, price
+FROM   book
+WHERE  title ILIKE '%sql%'
+ORDER  BY title;
+
+SELECT COUNT(*) AS with_like FROM book WHERE title LIKE '%sql%';</code><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">price</th></tr><tr><td>Learning SQL</td><td class="n">2125.00</td></tr><tr><td>PostgreSQL for Beginners</td><td class="n">2200.00</td></tr><tr><td>PostgreSQL Step by Step</td><td class="n">1960.00</td></tr><tr><td>SQL for Beginners</td><td class="n">1700.00</td></tr></table></div><div class="sqlwin res log"><div class="ln"><span class="st">LIKE '%sql%'</span><span class="er">0 rows ✗ (case-sensitive)</span></div></div><p class="why2"><b>Why:</b> in PostgreSQL <b>LIKE is case-sensitive</b>, so <span class="mono">sql</span> ≠ <span class="mono">SQL</span>. ILIKE ignores case. MySQL's LIKE usually ignores case, so this catches MySQL users out.</p></div>
+    <div class="ans"><h5>④ Missing data in one query</h5><code class="q">SELECT COUNT(*)                     AS members,
+       COUNT(*) - COUNT(email)      AS no_email,
+       COUNT(*) - COUNT(birth_date) AS no_birth_date
+FROM   member;
+
+SELECT COUNT(*) AS wrong_way FROM member WHERE email = NULL;</code><div class="sqlwin res"><table class="grid"><tr><th class="n">members</th><th class="n">no_email</th><th class="n">no_birth_date</th></tr><tr><td class="n">2500</td><td class="n">198</td><td class="n">254</td></tr></table></div><div class="sqlwin res log"><div class="ln"><span class="st">WHERE email = NULL</span><span class="er">wrong_way = 0 ✗</span></div></div><p class="why2"><b>Why:</b> <span class="mono">COUNT(column)</span> skips NULLs and <span class="mono">COUNT(*)</span> does not, so the difference is the number of NULLs. <span class="mono">= NULL</span> is never true: use <span class="mono">IS NULL</span>.</p></div>
+  </div>
+</section>
+
+<!-- ANSWERS 5-8 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 2</span><span class="tag try">✅ compare, do not copy</span><span class="tag dql">DQL</span></div>
+  <h2>Answers 5–8 · JOIN and GROUP BY</h2>
+  <div class="ansgrid">
+    <div class="ans"><h5>⑤ Top 5 branches by revenue, 2025</h5><code class="q">SELECT br.name AS branch, COUNT(DISTINCT o.order_id) AS orders,
+       SUM(l.qty * l.unit_price) AS revenue
+FROM   book_order o
+JOIN   branch br    ON br.branch_id = o.branch_id
+JOIN   order_line l ON l.order_id   = o.order_id
+WHERE  o.status = 'COMPLETED'
+  AND  o.ordered_at &gt;= '2025-01-01' AND o.ordered_at &lt; '2026-01-01'
+GROUP  BY br.branch_id, br.name
+ORDER  BY revenue DESC
+LIMIT  5;</code><div class="sqlwin res"><table class="grid"><tr><th>branch</th><th class="n">orders</th><th class="n">revenue</th></tr><tr><td>New Road</td><td class="n">657</td><td class="n">1364022.50</td></tr><tr><td>Baneshwor</td><td class="n">520</td><td class="n">1102306.00</td></tr><tr><td>Pulchowk</td><td class="n">537</td><td class="n">1099927.00</td></tr><tr><td>Thamel</td><td class="n">560</td><td class="n">1090087.00</td></tr><tr><td>Lakeside</td><td class="n">498</td><td class="n">1075672.00</td></tr></table></div><p class="why2"><b>Why:</b> use <b>unit_price</b>: the festival sale changed prices. COUNT(DISTINCT …) because an order has many lines.</p></div>
+    <div class="ans"><h5>⑥ The 5 best-selling authors</h5><code class="q">SELECT a.full_name AS author, a.country, SUM(l.qty) AS copies_sold
+FROM   order_line l
+JOIN   book_order o ON o.order_id  = l.order_id
+JOIN   book b       ON b.book_id   = l.book_id
+JOIN   author a     ON a.author_id = b.author_id
+WHERE  o.status = 'COMPLETED'
+GROUP  BY a.author_id, a.full_name, a.country
+ORDER  BY copies_sold DESC
+LIMIT  5;</code><div class="sqlwin res"><table class="grid"><tr><th>author</th><th>country</th><th class="n">copies_sold</th></tr><tr><td>Adam Kapoor</td><td>Spain</td><td class="n">1567</td></tr><tr><td>Amit Subedi</td><td>Nepal</td><td class="n">1378</td></tr><tr><td>Daniel Varga</td><td>Spain</td><td class="n">1004</td></tr><tr><td>Anil Koirala</td><td>Nepal</td><td class="n">908</td></tr><tr><td>Yubaraj Acharya</td><td>Nepal</td><td class="n">768</td></tr></table></div><p class="why2"><b>Why:</b> one chain: order_line → book → author. Group by <span class="mono">author_id</span> so same-name authors stay apart.</p></div>
+    <div class="ans"><h5>⑦ Average rating per genre (≥ 200 reviews)</h5><code class="q">SELECT g.name AS genre, COUNT(*) AS reviews,
+       ROUND(AVG(r.rating), 2) AS avg_rating
+FROM   review r
+JOIN   book b  ON b.book_id  = r.book_id
+JOIN   genre g ON g.genre_id = b.genre_id
+GROUP  BY g.genre_id, g.name
+HAVING COUNT(*) &gt;= 200
+ORDER  BY avg_rating DESC;</code><div class="sqlwin res"><table class="grid"><tr><th>genre</th><th class="n">reviews</th><th class="n">avg_rating</th></tr><tr><td>Self-Help</td><td class="n">222</td><td class="n">3.91</td></tr><tr><td>Travel</td><td class="n">221</td><td class="n">3.61</td></tr><tr><td>Nepali Literature</td><td class="n">389</td><td class="n">3.59</td></tr><tr><td>Fiction</td><td class="n">441</td><td class="n">3.45</td></tr><tr><td>Children</td><td class="n">274</td><td class="n">3.41</td></tr></table></div><p class="why2"><b>Why:</b> <b>HAVING</b> filters groups, WHERE filters rows. Science (173) and Technology (174) drop out.</p></div>
+    <div class="ans"><h5>⑧ Payment methods, one column per year</h5><code class="q">SELECT method,
+       COUNT(*) FILTER (WHERE EXTRACT(YEAR FROM paid_at) = 2024) AS y2024,
+       COUNT(*) FILTER (WHERE EXTRACT(YEAR FROM paid_at) = 2025) AS y2025,
+       COUNT(*) FILTER (WHERE EXTRACT(YEAR FROM paid_at) = 2026) AS y2026
+FROM   payment
+GROUP  BY method
+ORDER  BY method;</code><div class="sqlwin res"><table class="grid"><tr><th>method</th><th class="n">y2024</th><th class="n">y2025</th><th class="n">y2026</th></tr><tr><td>CASH</td><td class="n">1782</td><td class="n">1655</td><td class="n">1327</td></tr><tr><td>CARD</td><td class="n">583</td><td class="n">825</td><td class="n">899</td></tr><tr><td>ESEWA</td><td class="n">618</td><td class="n">1029</td><td class="n">1248</td></tr><tr><td>KHALTI</td><td class="n">343</td><td class="n">603</td><td class="n">791</td></tr><tr><td>FONEPAY</td><td class="n">173</td><td class="n">496</td><td class="n">1022</td></tr></table></div><p class="why2"><b>Why:</b> <b>FILTER</b> counts only some rows of each group (MySQL: SUM(CASE …)). FONEPAY grew almost 6×.</p></div>
+  </div>
+</section>
+
+<!-- ANSWERS 9-10 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 3</span><span class="tag try">✅ compare, do not copy</span><span class="tag dql">DQL</span></div>
+  <h2>Answers 9–10 · subqueries that find gaps</h2>
+  <div class="ansgrid big">
+    <div class="ans"><h5>⑨ Books never sold → 40 books</h5><code class="q">SELECT COUNT(*) AS never_sold
+FROM   book b
+WHERE  NOT EXISTS (SELECT 1 FROM order_line l WHERE l.book_id = b.book_id);
+
+SELECT b.title, b.price, b.in_print
+FROM   book b
+WHERE  NOT EXISTS (SELECT 1 FROM order_line l WHERE l.book_id = b.book_id)
+ORDER  BY b.price DESC
+LIMIT  5;</code><div class="sqlwin res log"><div class="ln"><span class="st">never_sold</span><span class="ok">40</span></div></div><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">price</th><th>in_print</th></tr><tr><td>Learning JavaScript Step by Step</td><td class="n">2395.00</td><td>t</td></tr><tr><td>The Science of Glaciers</td><td class="n">2160.00</td><td>f</td></tr><tr><td>Understanding Glaciers</td><td class="n">2020.00</td><td>f</td></tr><tr><td>Cloud Computing for Beginners</td><td class="n">1980.00</td><td>t</td></tr><tr><td>PostgreSQL Step by Step</td><td class="n">1960.00</td><td>t</td></tr></table></div><p class="why2"><b>Why:</b> <span class="mono">NOT EXISTS</span> asks "is there no order line for this book?" for each book. <span class="mono">LEFT JOIN … WHERE l.book_id IS NULL</span> gives the same rows. Out-of-print books (<b>f</b>) are easy to explain; the in-print ones need a sales push.</p></div>
+    <div class="ans"><h5>⑩ Data check: COMPLETED but never paid → 6 orders</h5><code class="q">SELECT o.order_id, br.branch_code, o.ordered_at::date AS ordered_on, o.channel,
+       SUM(l.qty * l.unit_price) AS amount_due
+FROM   book_order o
+JOIN   branch br    ON br.branch_id = o.branch_id
+JOIN   order_line l ON l.order_id   = o.order_id
+WHERE  o.status = 'COMPLETED'
+  AND  NOT EXISTS (SELECT 1 FROM payment p WHERE p.order_id = o.order_id)
+GROUP  BY o.order_id, br.branch_code
+ORDER  BY o.order_id;</code><div class="sqlwin res"><table class="grid"><tr><th class="n">order_id</th><th>branch_code</th><th>ordered_on</th><th>channel</th><th class="n">amount_due</th></tr><tr><td class="n">2241</td><td>LTP-01</td><td>2024-09-15</td><td>STORE</td><td class="n">3310.00</td></tr><tr><td class="n">4967</td><td>BKT-01</td><td>2025-05-01</td><td>STORE</td><td class="n">4675.00</td></tr><tr><td class="n">6275</td><td>BTW-01</td><td>2025-08-23</td><td>STORE</td><td class="n">495.00</td></tr><tr><td class="n">9381</td><td>KTM-01</td><td>2026-03-21</td><td>STORE</td><td class="n">1550.00</td></tr><tr><td class="n">12202</td><td>KTM-03</td><td>2026-09-30</td><td>STORE</td><td class="n">5390.00</td></tr><tr><td class="n">12601</td><td>BKT-01</td><td>2026-10-17</td><td>STORE</td><td class="n">477.00</td></tr></table></div><p class="why2"><b>Why:</b> six sales were never recorded as paid. Real databases have mistakes like this, and NOT EXISTS finds them. <span class="mono">::date</span> is PostgreSQL's short cast. Grouping by the primary key <span class="mono">o.order_id</span> lets you show o's other columns. Question 16 fixes them.</p></div>
+  </div>
+</section>
+
+<!-- ANSWERS 11-12 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 3</span><span class="tag try">✅ compare, do not copy</span><span class="tag dql">DQL</span></div>
+  <h2>Answers 11–12 · window functions</h2>
+  <div class="ansgrid big">
+    <div class="ans"><h5>⑪ The best seller in each genre</h5><code class="q">WITH sales AS (
+  SELECT g.name AS genre, b.title, SUM(l.qty) AS copies,
+         RANK() OVER (PARTITION BY g.genre_id
+                      ORDER BY SUM(l.qty) DESC) AS rnk
+  FROM   order_line l
+  JOIN   book_order o ON o.order_id = l.order_id
+  JOIN   book b       ON b.book_id  = l.book_id
+  JOIN   genre g      ON g.genre_id = b.genre_id
+  WHERE  o.status = 'COMPLETED'
+  GROUP  BY g.genre_id, g.name, b.book_id, b.title
+)
+SELECT genre, title, copies
+FROM   sales
+WHERE  rnk = 1
+ORDER  BY copies DESC;</code><div class="sqlwin res"><table class="grid"><tr><th>genre</th><th>title</th><th class="n">copies</th></tr><tr><td>Travel</td><td>Walking Lumbini</td><td class="n">1221</td></tr><tr><td>Self-Help</td><td>Small Patience, Big Budget</td><td class="n">904</td></tr><tr><td>Fiction</td><td>The Bridge of Bhaktapur</td><td class="n">823</td></tr><tr><td>Children</td><td>Sanu and the Happy Dolphin</td><td class="n">685</td></tr><tr><td>Technology</td><td>Git Step by Step</td><td class="n">656</td></tr><tr><td>Nepali Literature</td><td>Seto Khola</td><td class="n">423</td></tr><tr><td>Science</td><td>The Science of Plants</td><td class="n">354</td></tr><tr><td>History</td><td>The Forts of Ilam</td><td class="n">328</td></tr><tr><td>Biography</td><td>Remembering Sameer Karki</td><td class="n">256</td></tr><tr><td>Business</td><td>The Bold Price</td><td class="n">200</td></tr><tr><td>Poetry</td><td>Saathi Ka Kabita</td><td class="n">37</td></tr></table></div><p class="why2"><b>Why:</b> <span class="mono">PARTITION BY</span> restarts the ranking for every genre. A window result cannot go straight into WHERE, so the CTE works it out first. RANK keeps ties; ROW_NUMBER would pick one. Cookery has no books, so 11 rows.</p></div>
+    <div class="ans"><h5>⑫ Month on month, July to December 2026</h5><code class="q">WITH monthly AS (
+  SELECT date_trunc('month', o.ordered_at) AS month,
+         SUM(l.qty * l.unit_price)       AS revenue
+  FROM   book_order o
+  JOIN   order_line l ON l.order_id = o.order_id
+  WHERE  o.status = 'COMPLETED'
+  GROUP  BY 1
+), with_prev AS (
+  SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev
+  FROM   monthly
+)
+SELECT to_char(month, 'YYYY-MM') AS month, revenue,
+       ROUND(100 * (revenue - prev) / prev, 1) AS change_pct
+FROM   with_prev
+WHERE  month &gt;= '2026-07-01'
+ORDER  BY month;</code><div class="sqlwin res"><table class="grid"><tr><th>month</th><th class="n">revenue</th><th class="n">change_pct</th></tr><tr><td>2026-07</td><td class="n">770705.00</td><td class="n">4.8</td></tr><tr><td>2026-08</td><td class="n">815035.00</td><td class="n">5.8</td></tr><tr><td>2026-09</td><td class="n">945800.00</td><td class="n">16.0</td></tr><tr><td>2026-10</td><td class="n">1446830.00</td><td class="n">53.0</td></tr><tr><td>2026-11</td><td class="n">1176080.00</td><td class="n">-18.7</td></tr><tr><td>2026-12</td><td class="n">163390.00</td><td class="n">-86.1</td></tr></table></div><p class="why2"><b>Why:</b> <span class="mono">LAG</span> reads the previous row. Filter <b>after</b> the window: if WHERE kept only July onwards first, July would have no month before it. October is the festival sale; December has only 7 days so far, so −86% is not a crash.</p></div>
+  </div>
+</section>
+
+<!-- ANSWERS 13-14 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 4</span><span class="tag try">✅ compare, do not copy</span><span class="tag ddl">DDL</span><span class="tag dql">DQL</span></div>
+  <h2>Answers 13–14 · a view, then a materialized view on top</h2>
+  <div class="ansgrid big">
+    <div class="ans"><h5>⑬ View v_order_totals, used for STORE vs ONLINE</h5><code class="q">CREATE OR REPLACE VIEW v_order_totals AS
+SELECT o.order_id, o.member_id, o.branch_id, o.ordered_at,
+       o.channel, o.status,
+       SUM(l.qty)                AS items,
+       SUM(l.qty * l.unit_price) AS total
+FROM   book_order o
+JOIN   order_line l ON l.order_id = o.order_id
+GROUP  BY o.order_id;
+
+SELECT channel, COUNT(*) AS orders,
+       ROUND(AVG(items), 2) AS avg_items,
+       ROUND(AVG(total), 2) AS avg_value
+FROM   v_order_totals
+WHERE  status = 'COMPLETED' AND ordered_at &gt;= '2026-01-01'
+GROUP  BY channel
+ORDER  BY channel;</code><div class="sqlwin res"><table class="grid"><tr><th>channel</th><th class="n">orders</th><th class="n">avg_items</th><th class="n">avg_value</th></tr><tr><td>STORE</td><td class="n">3546</td><td class="n">2.15</td><td class="n">2082.57</td></tr><tr><td>ONLINE</td><td class="n">1614</td><td class="n">2.13</td><td class="n">2043.30</td></tr></table></div><p class="why2"><b>Why:</b> the view hides the JOIN and the SUMs, so later queries (and question 14) just say <span class="mono">FROM v_order_totals</span>. <span class="mono">GROUP BY o.order_id</span> is enough because it is the primary key. Online baskets are almost the same size as in-store ones.</p></div>
+    <div class="ans"><h5>⑭ Materialized view mv_branch_month</h5><code class="q">CREATE MATERIALIZED VIEW mv_branch_month AS
+SELECT branch_id, date_trunc('month', ordered_at)::date AS month,
+       COUNT(*) AS orders, SUM(total) AS revenue
+FROM   v_order_totals
+WHERE  status = 'COMPLETED'
+GROUP  BY branch_id, month;
+
+CREATE UNIQUE INDEX ON mv_branch_month (branch_id, month);
+
+SELECT b.name AS branch, m.orders, m.revenue
+FROM   mv_branch_month m
+JOIN   branch b ON b.branch_id = m.branch_id
+WHERE  m.month = '2026-11-01'
+ORDER  BY m.revenue DESC
+LIMIT  5;
+
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_branch_month;</code><div class="sqlwin res log"><div class="ln"><span class="st">CREATE MATERIALIZED VIEW</span><span class="ok">SELECT 380</span></div></div><div class="sqlwin res"><table class="grid"><tr><th>branch</th><th class="n">orders</th><th class="n">revenue</th></tr><tr><td>New Road</td><td class="n">87</td><td class="n">187220.00</td></tr><tr><td>Lakeside</td><td class="n">61</td><td class="n">133025.00</td></tr><tr><td>Pulchowk</td><td class="n">66</td><td class="n">127345.00</td></tr><tr><td>Thamel</td><td class="n">67</td><td class="n">120480.00</td></tr><tr><td>Baneshwor</td><td class="n">59</td><td class="n">112080.00</td></tr></table></div><div class="sqlwin res log"><div class="ln"><span class="st">REFRESH … CONCURRENTLY</span><span class="ok">REFRESH MATERIALIZED VIEW</span></div></div><p class="why2"><b>Why:</b> the MV keeps <b>380 summary rows</b>, so a report no longer adds up 23,000 order lines. <span class="mono">CONCURRENTLY</span> lets people keep reading during the refresh, but it needs a UNIQUE index. (The answers file starts with <span class="mono">DROP MATERIALIZED VIEW IF EXISTS</span> so you can run it twice.)</p></div>
+  </div>
+</section>
+
+<!-- ANSWERS 15-16 -->
+<section data-part="lab" data-label="Part 5 · Answers">
+<div class="toprow"><span class="kicker">Answers · level 4</span><span class="tag try">✅ compare, do not copy</span><span class="tag ddl">DDL</span><span class="tag dml">DML</span><span class="tag tcl">TCL</span></div>
+  <h2>Answers 15–16 · a table function, then a safe fix</h2>
+  <div class="ansgrid big">
+    <div class="ans"><h5>⑮ Function top_books(genre, n) → a table</h5><code class="q">CREATE OR REPLACE FUNCTION top_books(p_genre TEXT, p_n INT DEFAULT 3)
+RETURNS TABLE (title VARCHAR, copies BIGINT)
+LANGUAGE sql
+AS $$
+  SELECT b.title, SUM(l.qty)
+  FROM   order_line l
+  JOIN   book_order o ON o.order_id = l.order_id
+  JOIN   book b       ON b.book_id  = l.book_id
+  JOIN   genre g      ON g.genre_id = b.genre_id
+  WHERE  o.status = 'COMPLETED' AND g.name = p_genre
+  GROUP  BY b.book_id, b.title
+  ORDER  BY 2 DESC
+  LIMIT  p_n;
+$$;
+
+SELECT * FROM top_books('Children');
+SELECT * FROM top_books('Poetry', 2);</code><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">copies</th></tr><tr><td>Sanu and the Happy Dolphin</td><td class="n">685</td></tr><tr><td>Sanu and the Brave Red Panda</td><td class="n">484</td></tr><tr><td>Raju and the Happy Tiger</td><td class="n">209</td></tr></table></div><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">copies</th></tr><tr><td>Saathi Ka Kabita</td><td class="n">37</td></tr><tr><td>Verses of the River</td><td class="n">27</td></tr></table></div><p class="why2"><b>Why:</b> a function that <b>RETURNS TABLE</b> works like a table with parameters, so it goes in FROM. <span class="mono">p_n</span> has a DEFAULT, so <span class="mono">top_books('Children')</span> means 3. 🦫 Select the whole <span class="mono">$$</span> block before Ctrl+Enter.</p></div>
+    <div class="ans"><h5>⑯ Add the 6 missing payments, check, ROLLBACK</h5><code class="q">BEGIN;
+INSERT INTO payment (order_id, method, amount, paid_at)
+SELECT o.order_id, 'CASH', SUM(l.qty * l.unit_price), o.ordered_at
+FROM   book_order o
+JOIN   order_line l ON l.order_id = o.order_id
+WHERE  o.status = 'COMPLETED'
+  AND  NOT EXISTS (SELECT 1 FROM payment p WHERE p.order_id = o.order_id)
+GROUP  BY o.order_id
+ORDER  BY o.order_id
+RETURNING payment_id, order_id, amount;
+
+SELECT COUNT(*) AS still_unpaid
+FROM   book_order o
+WHERE  o.status = 'COMPLETED'
+  AND  NOT EXISTS (SELECT 1 FROM payment p WHERE p.order_id = o.order_id);
+
+ROLLBACK;     -- run the check again now: 6 again</code><div class="sqlwin res"><table class="grid"><tr><th class="n">payment_id</th><th class="n">order_id</th><th class="n">amount</th></tr><tr><td class="n">13395</td><td class="n">2241</td><td class="n">3310.00</td></tr><tr><td class="n">13396</td><td class="n">4967</td><td class="n">4675.00</td></tr><tr><td class="n">13397</td><td class="n">6275</td><td class="n">495.00</td></tr><tr><td class="n">13398</td><td class="n">9381</td><td class="n">1550.00</td></tr><tr><td class="n">13399</td><td class="n">12202</td><td class="n">5390.00</td></tr><tr><td class="n">13400</td><td class="n">12601</td><td class="n">477.00</td></tr></table></div><div class="sqlwin res log"><div class="ln"><span class="st">still_unpaid, inside</span><span class="ok">0 ✓</span></div><div class="ln"><span class="st">after ROLLBACK</span><span class="rs">6 again: nothing was saved</span></div></div><p class="why2"><b>Why:</b> <span class="mono">INSERT … SELECT</span> adds many rows in one statement, and RETURNING shows the ids they got. COMMIT would keep them. After the ROLLBACK the next payment gets id 13401, not 13395: identity numbers are never handed back.</p></div>
+  </div>
+</section>
+
+<!-- YOUR TURN -->
+<section data-part="lab" data-label="Part 5 · Your turn">
+<div class="toprow"><span class="kicker">Your turn · objects</span><span class="tag labtag">🧪 Lab · you build</span><span class="tag min">after running objects_demo_pg.sql Parts A–G</span></div>
+  <h2>Build one of each yourself</h2>
+  <ol class="chk two">
+    <li><b>🪟 View <span class="mono">v_low_stock</span>:</b> every shelf with <b>fewer than 3 copies</b> (branch, title, copies). Query it, fewest first. <i>Hint: start from v_branch_stock's SELECT and add a WHERE.</i></li>
+    <li><b>📸 Materialized view <span class="mono">mv_book_sales</span>:</b> copies sold per book on COMPLETED orders. Show the top 3. Sell one Gruffalo with <span class="mono">CALL place_order(NULL, 2, 9, 1, 'CASH');</span>. Does the MV change? Refresh it and check again.</li>
+    <li><b>🧮 Function <span class="mono">order_total(p_order INT)</span>:</b> returns the value of one order: SUM(qty × unit_price), or 0 if it has no lines. Use it for orders 10, 18 and 21. <i>Hint: the body is one SELECT, so LANGUAGE sql is enough.</i></li>
+    <li><b>⚡ Trigger: loyalty points.</b> When an order's status <b>changes to COMPLETED</b>, give its member 1 point per full Rs 100. Test it on order 18 (Eshan, Rs 1,100): his points should go from 990 to 1001. <i>Hint: AFTER UPDATE OF status ON book_order; compare OLD.status and NEW.status; reuse order_total().</i></li>
+  </ol>
+  <div class="g2 mt1" style="gap:10px">
+    <div class="callout tip mt0" style="font-size:14.5px;margin:0"><span class="lbl">✅ Rules</span>Name objects with <span class="mono">v_</span>, <span class="mono">mv_</span>, <span class="mono">trg_</span>. Predict the result <b>before</b> you run. Answers are on the next two slides and at the end of <span class="mono">objects_demo_pg.sql</span>.</div>
+    <div class="callout dbv mt0" style="font-size:14.5px;margin:0"><span class="lbl">🦫 DBeaver reminder</span>Select each whole CREATE FUNCTION … $$; block before Ctrl+Enter. Press F5 on <b>public</b> to see the new objects in the tree.</div>
+  </div>
+</section>
+
+<!-- YOUR TURN ANSWERS 1 -->
+<section data-part="lab" data-label="Part 5 · Your turn answers">
+<div class="toprow"><span class="kicker">Your turn · answers 1–2</span><span class="tag try">✅ compare, do not copy</span></div>
+  <h2>Answers: the view and the materialized view</h2>
+  <div class="ansgrid">
+    <div class="ans"><h5>① View v_low_stock</h5><code class="q">CREATE VIEW v_low_stock AS
+SELECT br.name AS branch, b.title, s.copies
+FROM   stock  s
+JOIN   branch br ON br.branch_id = s.branch_id
+JOIN   book   b  ON b.book_id    = s.book_id
+WHERE  s.copies &lt; 3;
+
+SELECT * FROM v_low_stock ORDER BY copies, branch, title;</code><div class="sqlwin res"><table class="grid"><tr><th>branch</th><th>title</th><th class="n">copies</th></tr><tr><td>Lakeside</td><td>Cosmos</td><td class="n">1</td></tr><tr><td>Bhanu Chowk</td><td>The Gruffalo</td><td class="n">2</td></tr><tr><td>Lakeside</td><td>A Brief History of Time</td><td class="n">2</td></tr><tr><td>Lakeside</td><td>Seto Dharti</td><td class="n">2</td></tr><tr><td>New Road</td><td>Cosmos</td><td class="n">2</td></tr></table></div><p class="why2"><b>Why:</b> the WHERE lives inside the view, so every user gets the same rule for "low". Seto Dharti at Lakeside is here because Hira bought 2 in the checkout demo. A <b>view</b> fits because the shop needs this list live.</p></div>
+    <div class="ans"><h5>② Materialized view mv_book_sales</h5><code class="q">CREATE MATERIALIZED VIEW mv_book_sales AS
+SELECT b.title, SUM(l.qty) AS copies_sold
+FROM   order_line l
+JOIN   book_order o ON o.order_id = l.order_id
+JOIN   book       b ON b.book_id  = l.book_id
+WHERE  o.status = 'COMPLETED'
+GROUP  BY b.book_id, b.title;
+
+SELECT * FROM mv_book_sales ORDER BY copies_sold DESC, title LIMIT 3;
+CALL place_order(NULL, 2, 9, 1, 'CASH');       -- 1 Gruffalo at Pulchowk
+SELECT copies_sold FROM mv_book_sales WHERE title = 'The Gruffalo';
+REFRESH MATERIALIZED VIEW mv_book_sales;
+SELECT copies_sold FROM mv_book_sales WHERE title = 'The Gruffalo';</code><div class="sqlwin res"><table class="grid"><tr><th>title</th><th class="n">copies_sold</th></tr><tr><td>Atomic Habits</td><td class="n">7</td></tr><tr><td>The Gruffalo</td><td class="n">7</td></tr><tr><td>Seto Dharti</td><td class="n">5</td></tr></table></div><div class="sqlwin res log"><div class="ln"><span class="st">CALL place_order(…)</span><span class="nt">NOTICE: Order 25 done: Rs 550.00 paid by CASH</span></div><div class="ln"><span class="st">Gruffalo, before REFRESH</span><span class="er">7 ← still the old snapshot</span></div><div class="ln"><span class="st">Gruffalo, after REFRESH</span><span class="ok">8 ✓</span></div></div><p class="why2"><b>Why order 25, not 24?</b> The failed CALL in the checkout demo used up number 24. Identity numbers are never handed back, so gaps are normal.</p></div>
+  </div>
+</section>
+
+<!-- YOUR TURN ANSWERS 2 -->
+<section data-part="lab" data-label="Part 5 · Your turn answers">
+<div class="toprow"><span class="kicker">Your turn · answers 3–4</span><span class="tag try">✅ compare, do not copy</span></div>
+  <h2>Answers: the function and the trigger</h2>
+  <div class="ansgrid">
+    <div class="ans"><h5>③ Function order_total</h5><code class="q">CREATE OR REPLACE FUNCTION order_total(p_order INT)
+RETURNS NUMERIC
+LANGUAGE sql
+AS $$
+  SELECT COALESCE(SUM(qty * unit_price), 0)
+  FROM   order_line
+  WHERE  order_id = p_order;
+$$;
+
+SELECT order_id, status, order_total(order_id) AS total
+FROM   book_order
+WHERE  order_id IN (10, 18, 21)
+ORDER  BY order_id;</code><div class="sqlwin res"><table class="grid"><tr><th class="n">order_id</th><th>status</th><th class="n">total</th></tr><tr><td class="n">10</td><td>COMPLETED</td><td class="n">3249.00</td></tr><tr><td class="n">18</td><td>PENDING</td><td class="n">1100.00</td></tr><tr><td class="n">21</td><td>PENDING</td><td class="n">2698.00</td></tr></table></div><p class="why2"><b>Why:</b> one value out, used inside SELECT, so a <b>function</b>. A one-SELECT body can be <span class="mono">LANGUAGE sql</span>: no BEGIN … END needed. Order 21 = 2 × 799 + the 2 Gruffalos (2 × 550) the till trigger added.</p></div>
+    <div class="ans"><h5>④ Trigger: loyalty points on COMPLETED</h5><code class="q">CREATE OR REPLACE FUNCTION award_points()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NEW.status = 'COMPLETED' AND OLD.status &lt;&gt; 'COMPLETED'
+     AND NEW.member_id IS NOT NULL THEN
+    UPDATE member
+    SET    points = points + FLOOR(order_total(NEW.order_id) / 100)
+    WHERE  member_id = NEW.member_id;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_award_points
+AFTER UPDATE OF status ON book_order
+FOR EACH ROW
+EXECUTE FUNCTION award_points();
+
+UPDATE book_order SET status = 'COMPLETED' WHERE order_id = 18;</code><div class="sqlwin res log"><div class="ln"><span class="st">Eshan Maharjan, before</span><span class="rs">points = 990</span></div><div class="ln"><span class="st">UPDATE … order_id = 18</span><span class="ok">UPDATE 1</span></div><div class="ln"><span class="st">Eshan Maharjan, after</span><span class="ok">points = 1001 (+11 for Rs 1,100) ✓</span></div></div><p class="why2"><b>Why:</b> checking <b>OLD.status</b> stops double points if someone saves COMPLETED twice. Walk-ins (member_id NULL) are skipped.</p></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section data-part="lab" data-label="Part 5 · Quiz">
+<div class="toprow"><span class="kicker">Quick quiz</span><span class="tag try">🎯 click an answer</span><span class="tag min">score: <b data-score>0 / 10</b></span></div>
+  <h2>Ten questions: do you have it?</h2>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="1"><p class="qn">Question 1 of 10</p><p class="qt">What does a normal view store?</p><div class="opts"><button><i>A</i>A copy of the rows</button><button><i>B</i>Only its SELECT statement</button><button><i>C</i>An index</button><button><i>D</i>Last night's backup</button></div><p class="why"><b>B.</b> A view keeps only the query. Every time you use it, it reads the tables, so it is always up to date.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 2 of 10</p><p class="qt">You add a new sale. When does <span class="mono">mv_monthly_sales</span> show it?</p><div class="opts"><button><i>A</i>Immediately</button><button><i>B</i>After REFRESH MATERIALIZED VIEW</button><button><i>C</i>After restarting PostgreSQL</button><button><i>D</i>Never</button></div><p class="why"><b>B.</b> A materialized view is a saved snapshot. It changes only when you refresh it, by hand or on a schedule.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 3 of 10</p><p class="qt">How do you run the stored procedure <span class="mono">transfer_stock</span>?</p><div class="opts"><button><i>A</i>SELECT transfer_stock(1, 1, 3, 3);</button><button><i>B</i>EXEC transfer_stock 1, 1, 3, 3;</button><button><i>C</i>CALL transfer_stock(1, 1, 3, 3);</button><button><i>D</i>RUN transfer_stock;</button></div><p class="why"><b>C.</b> Procedures are run with CALL. SELECT is for functions; PostgreSQL even hints "To call a procedure, use CALL".</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 4 of 10</p><p class="qt">Which one can you use inside a SELECT, like <span class="mono">SELECT title, ___(price, 'GOLD')</span>?</p><div class="opts"><button><i>A</i>A stored procedure</button><button><i>B</i>A function</button><button><i>C</i>A trigger</button><button><i>D</i>A role</button></div><p class="why"><b>B.</b> A function returns a value, so it can sit in any column or WHERE, just like ROUND() or UPPER().</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 5 of 10</p><p class="qt">In an UPDATE trigger on book, what is <span class="mono">OLD.price</span>?</p><div class="opts"><button><i>A</i>The price before the UPDATE</button><button><i>B</i>The price after the UPDATE</button><button><i>C</i>The average price</button><button><i>D</i>Always NULL</button></div><p class="why"><b>A.</b> OLD is the row before the change, NEW the row after. The audit trigger saves both.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 6 of 10</p><p class="qt">Which trigger can <b>change</b> the row before it is saved, e.g. fill in a missing unit_price?</p><div class="opts"><button><i>A</i>AFTER INSERT</button><button><i>B</i>BEFORE INSERT</button><button><i>C</i>FOR EACH STATEMENT</button><button><i>D</i>None of them</button></div><p class="why"><b>B.</b> Only a BEFORE row trigger can edit NEW and then RETURN NEW, as the sell_from_stock trigger does.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 7 of 10</p><p class="qt">A trigger runs <span class="mono">RAISE EXCEPTION</span> during an INSERT. What happens?</p><div class="opts"><button><i>A</i>The row is saved with a warning</button><button><i>B</i>Only the trigger is skipped</button><button><i>C</i>The INSERT is cancelled and its changes undone</button><button><i>D</i>The table is locked for ever</button></div><p class="why"><b>C.</b> The statement fails as a whole. Inside place_order the entire CALL was undone, so no half-order was left behind.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 8 of 10</p><p class="qt">Which of these does PostgreSQL have and MySQL does <b>not</b>?</p><div class="opts"><button><i>A</i>Views</button><button><i>B</i>Stored procedures</button><button><i>C</i>Materialized views</button><button><i>D</i>Triggers</button></div><p class="why"><b>C.</b> MySQL has views, procedures and (row-level) triggers, but no materialized views.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 9 of 10</p><p class="qt">In DBeaver, Ctrl+Enter on a CREATE FUNCTION gives a syntax error half-way through the body. Best fix?</p><div class="opts"><button><i>A</i>Add more semicolons</button><button><i>B</i>Select the whole block from CREATE to $$; then Ctrl+Enter</button><button><i>C</i>Use backticks</button><button><i>D</i>Restart the laptop</button></div><p class="why"><b>B.</b> DBeaver sent only part of the statement. Selecting the whole block (or Alt+X) sends all of it.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 10 of 10</p><p class="qt">A dashboard query takes 40 seconds, the owner opens it 50 times a day, and last night's numbers are fine. Best tool?</p><div class="opts"><button><i>A</i>A view</button><button><i>B</i>A materialized view refreshed nightly</button><button><i>C</i>A trigger</button><button><i>D</i>A new table typed by hand</button></div><p class="why"><b>B.</b> Pay the 40 seconds once a night, then every open is instant. A plain view would cost 40 seconds every time.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section data-part="lab" data-label="Part 5 · FAQ">
+<div class="toprow"><span class="kicker">Beginner FAQ</span><span class="tag th">💬 questions students ask</span></div>
+  <h2>Questions you might be too shy to ask, answered</h2>
+  <div class="faq">
+    <div><h4>Is PostgreSQL really free?</h4><p><b>Yes.</b> The PostgreSQL Licence lets anyone use it, even inside a paid product, with no fee and no "enterprise edition" of the core.</p></div>
+    <div><h4>Do I have to forget MySQL?</h4><p><b>No.</b> SELECT, JOIN, GROUP BY, keys and transactions are the same. Learn the short list of differences in Part 3.</p></div>
+    <div><h4>Is DBeaver the database?</h4><p><b>No.</b> DBeaver is a client, like a browser. The data lives in the PostgreSQL server; committed data is safe when DBeaver closes.</p></div>
+    <div><h4>pgAdmin or DBeaver?</h4><p><b>Both are free.</b> We use DBeaver because one app opens MySQL and PostgreSQL. pgAdmin is made only for PostgreSQL.</p></div>
+    <div><h4>Is a view slower than a table?</h4><p><b>It is as fast as the SELECT inside it.</b> For a slow, heavy SELECT use a materialized view, or add indexes to the tables.</p></div>
+    <div><h4>Do triggers slow things down?</h4><p><b>A little:</b> a row trigger runs once per changed row. Keep trigger code short, and avoid triggers that start other triggers.</p></div>
+    <div><h4>Function or procedure?</h4><p><b>Need a value inside a query</b> → function. <b>Need a job done</b> (several INSERT / UPDATE steps) → procedure, run with CALL.</p></div>
+    <div><h4>Can my app use PostgreSQL?</h4><p><b>Yes.</b> Python: psycopg · PHP: PDO (pgsql) · Node.js: pg · Java: the PostgreSQL JDBC driver, the same one DBeaver uses.</p></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section data-part="lab" data-label="Part 5 · Cheat sheet">
+<div class="toprow"><span class="kicker">Cheat sheet</span><span class="tag min">take a photo of this slide 📸</span></div>
+  <h2>The five objects on one page</h2>
+  <div class="g3" style="gap:10px">
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>🪟 view</span></div><pre><code class="language-sql">CREATE OR REPLACE VIEW v_name AS
+SELECT …;
+
+SELECT * FROM v_name;
+DROP VIEW v_name;</code></pre></div>
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>📸 materialized view</span></div><pre><code class="language-sql">CREATE MATERIALIZED VIEW mv_name AS
+SELECT …;
+
+REFRESH MATERIALIZED VIEW mv_name;
+DROP MATERIALIZED VIEW mv_name;</code></pre></div>
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>🧮 function</span></div><pre><code class="language-sql">CREATE OR REPLACE FUNCTION f(p INT)
+RETURNS NUMERIC LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN p * 2;
+END; $$;
+SELECT f(21);</code></pre></div>
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>📋 stored procedure</span></div><pre><code class="language-sql">CREATE OR REPLACE PROCEDURE p(x INT)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE …;  INSERT …;
+  RAISE NOTICE 'done %', x;
+END; $$;
+CALL p(1);</code></pre></div>
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>⚡ trigger (two steps)</span></div><pre><code class="language-sql">CREATE OR REPLACE FUNCTION fn() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  -- use OLD and NEW here
+  RETURN NEW;
+END; $$;
+CREATE TRIGGER trg_x AFTER UPDATE ON t
+FOR EACH ROW EXECUTE FUNCTION fn();
+DROP TRIGGER trg_x ON t;</code></pre></div>
+    <div class="icard pc"><h4>🧠 Remember</h4><p>① A view stores the <b>question</b>; a materialized view also stores the <b>answer</b>.<br>② Function = value, used in SELECT. Procedure = job, run with CALL.<br>③ Trigger = function + CREATE TRIGGER; OLD / NEW; BEFORE can edit NEW.<br>④ RAISE EXCEPTION undoes the statement.<br>⑤ In DBeaver: select the whole $$ block, Ctrl+Enter, Output panel for NOTICEs, F5 to refresh.</p></div>
+  </div>
+  <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">📚 Free reading</span>PostgreSQL documentation, <span class="mono">postgresql.org/docs/current</span>: CREATE VIEW · CREATE MATERIALIZED VIEW · CREATE FUNCTION · CREATE PROCEDURE · CREATE TRIGGER · the PL/pgSQL chapter · the Triggers chapter</div>
+</section>
+
+<!-- CLOSING -->
+<section class="pdiv" data-part="4" data-label="Thank you" data-background-gradient="radial-gradient(800px 560px at 50% 45%, rgba(96,165,250,.16), transparent 70%)">
+  <div style="text-align:center">
+    <p class="big" style="font-size:58px;font-family:var(--display);font-weight:800;margin:0 0 14px">Same SQL. <span class="grad">Smarter database.</span> 🐘</p>
+    <p class="dsub" style="font-size:21px;color:var(--ink-dim)">Views to simplify · materialized views to speed up · functions to calculate · procedures to do the job · triggers to never forget.</p>
+    <p class="dsub" style="font-size:21px;color:var(--ink-dim)">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em></p>
+    <p class="dsub mt2" style="font-size:19px"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Esc</kbd> overview · <kbd>F</kbd> fullscreen</p>
+  </div>
 </section>
 
 </div>
