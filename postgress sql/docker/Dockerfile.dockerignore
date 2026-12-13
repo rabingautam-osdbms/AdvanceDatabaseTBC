@@ -1,0 +1,8 @@
+# Send only the files the Dockerfile copies (the slides and their assets stay out).
+*
+!docker/01_postgis.sql
+!pustak_bhandar_pg.sql
+!objects_demo_pg.sql
+!json_demo_pg.sql
+!gis_demo_pg.sql
+!pustak_bhandar_answers.sql

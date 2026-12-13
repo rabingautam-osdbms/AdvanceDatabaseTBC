@@ -20,7 +20,8 @@
 --           DBeaver: open it in a SQL editor on pustak_bhandar, Execute SQL Script (Alt+X)
 --           psql   : psql -U postgres -h localhost -d pustak_bhandar -f pustak_bhandar_pg.sql
 --
---  It takes a few seconds. Safe to run again: it drops and rebuilds its own tables.
+--  It takes a few seconds. Safe to run again: it drops and rebuilds its own tables
+--  and types, and with them any view, function or trigger you built on top (CASCADE).
 --  PostgreSQL only (15 or newer). Practice questions are at the end of the file;
 --  model answers with real output are in pustak_bhandar_answers.sql.
 --
@@ -45,9 +46,11 @@ BEGIN
     RAISE EXCEPTION 'You are connected to "%". Press Stop, then create and connect to pustak_bhandar (STEP 1 and 2).',
                     current_database();
   END IF;
-  DROP TABLE IF EXISTS review, payment, order_line, book_order, member, stock, book, author,
+  DROP TABLE IF EXISTS book_price_log,              -- the log table from objects_demo_pg.sql
+                       gateway_log, delivery_zone,  -- tables from json_demo_pg.sql and gis_demo_pg.sql
+                       review, payment, order_line, book_order, member, stock, book, author,
                        publisher, genre, staff, branch CASCADE;
-  DROP TYPE  IF EXISTS member_tier, order_status, order_channel, pay_method;
+  DROP TYPE  IF EXISTS member_tier, order_status, order_channel, pay_method CASCADE;
 END
 $$;
 

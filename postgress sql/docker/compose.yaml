@@ -1,0 +1,39 @@
+# Pustak Bhandar on PostgreSQL 15 + PostGIS, for the PostgreSQL lecture.
+# Run these commands in THIS folder (postgress sql/docker):
+#   Start (first time 2-5 minutes):  docker compose up -d --build
+#   Is it ready?                     docker compose ps        (STATUS says "healthy")
+#   Stop (data is kept):             docker compose stop
+#   Start again:                     docker compose start
+#   Fresh copy of the data:          docker compose down -v   then   docker compose up -d
+#
+# Connect DBeaver: host localhost · port 5433 · database pustak_bhandar · user postgres · password postgres
+
+name: pustak
+
+services:
+  db:
+    build:
+      context: ..                    # the "postgress sql" folder, where the .sql files are
+      dockerfile: docker/Dockerfile
+    image: pustak-postgis:15
+    container_name: pustak-postgis
+    environment:
+      POSTGRES_PASSWORD: postgres    # a password for this practice container only
+      POSTGRES_DB: pustak_bhandar
+      TZ: Asia/Kathmandu
+    ports:
+      # 5433 on your laptop -> 5432 in the container. 5433, so it does not clash with a
+      # PostgreSQL you installed earlier on 5432. 127.0.0.1 = only your own laptop can connect.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: while the first start is still loading the data, PostgreSQL accepts
+      # no network connections, so "healthy" really means "loaded and ready"
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d pustak_bhandar"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
