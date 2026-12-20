@@ -1,0 +1,76 @@
+/* Part I additions on top of the Nov 18 deck styles */
+.reveal .okbox { margin-top: 6px; background: #0b1030; border: 1px solid rgba(52,211,153,.35); border-radius: 10px; padding: 5px 11px; font: 600 11.5px/1.45 var(--mono); color: #6ee7b7; }
+.reveal .sqlwin.res.log { padding: 5px 11px; }
+.reveal .sqlwin.log .ln { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 12px; font: 600 11.5px/1.4 var(--mono); padding: 4px 0; border-bottom: 1px dashed rgba(148,163,255,.14); }
+.reveal .sqlwin.log .ln:last-child { border-bottom: 0; }
+.reveal .sqlwin.log .st { color: #c7d2fe; }
+.reveal .sqlwin.log .rs { color: #e0f2fe; }
+.reveal .sqlwin.log .ok { color: #6ee7b7; }
+.reveal .sqlwin.log .er { color: #fda4af; }
+.reveal .sqlwin.term pre code { color: #d1fae5; }
+.reveal .sqlwin.term .bar span::before { content: "❯ "; color: #34d399; }
+.reveal table.grid td.more { color: var(--ink-faint); font-style: italic; text-align: left; }
+.reveal .g2 > .sqlwin.res, .reveal .g3 > .sqlwin.res { margin-top: 0; }
+
+/* normal-form tables */
+.reveal .nfrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.reveal table.nf { width: auto; flex: 0 0 auto; border-collapse: separate; border-spacing: 0; margin: 0; background: rgba(9,14,36,.6); border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; }
+.reveal table.nf caption { caption-side: top; text-align: left; font: 800 13px var(--mono); color: #67e8f9; padding: 0 0 4px 2px; letter-spacing: .03em; }
+.reveal table.nf caption small { font: 600 11px var(--sans); color: var(--ink-faint); letter-spacing: 0; margin-left: 6px; }
+.reveal table.nf th { font: 700 11.5px var(--mono); color: #c7d2fe; background: #16225a; padding: 4px 7px; text-align: left; border-bottom: 1px solid var(--card-border); white-space: nowrap; text-transform: none; letter-spacing: 0; }
+.reveal table.nf td { padding: 3px 7px; color: var(--ink); border-bottom: 1px solid rgba(148,163,255,.08); white-space: nowrap; font: 500 12px/1.3 var(--sans); }
+.reveal table.nf td:first-child { font: 500 12px/1.3 var(--sans); color: var(--ink); }
+.reveal table.nf tr:last-child td { border-bottom: 0; }
+.reveal table.nf th.pk { color: #fbbf24; text-decoration: underline; text-underline-offset: 3px; }
+.reveal table.nf th.fk { color: #f9a8d4; font-style: italic; }
+.reveal table.nf th.pk.fk { color: #fbbf24; font-style: italic; }
+.reveal table.nf th.pk.fk::after { content: " FK"; color: #f9a8d4; font-size: 9.5px; font-style: normal; text-decoration: none; display: inline-block; margin-left: 3px; }
+.reveal table.nf td.multi { color: #fcd34d; white-space: normal; }
+.reveal table.nf td.dup { color: #fda4af; }
+.reveal table.nf tr.grp td { border-top: 2px solid rgba(103,232,249,.28); }
+.reveal table.nf.sm th { font-size: 11px; padding: 3px 6px; }
+.reveal table.nf.sm td { font-size: 11.5px; padding: 2px 6px; }
+.reveal table.nf td.mono { font: 600 11.5px var(--mono); color: #e0e7ff; }
+
+/* relation notation: BILL (<u>bill_no</u>, bill_at, <i>branch_code</i>) */
+.reveal .rel { font: 600 13.5px/1.6 var(--mono); color: #dbe4ff; }
+.reveal .rel b { color: #67e8f9; font-weight: 800; }
+.reveal .rel u { color: #fbbf24; text-underline-offset: 3px; }
+.reveal .rel i { color: #f9a8d4; }
+
+/* dependency diagram */
+.reveal .fdsvg .fdbox { fill: #0f1840; stroke: #4b5aa8; stroke-width: 1.4; }
+.reveal .fdsvg .fdbox.key { fill: #2a2410; stroke: #fbbf24; stroke-width: 2; }
+
+/* task map */
+.reveal table.tmap { width: 100%; border-collapse: collapse; font-size: 15px; }
+.reveal table.tmap th { font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #93a0d0; text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--card-border); }
+.reveal table.tmap td { padding: 6px 8px; border-bottom: 1px solid rgba(148,163,255,.1); color: var(--ink-dim); vertical-align: top; line-height: 1.35; }
+.reveal table.tmap td:first-child { font: 800 15px var(--mono); color: #fbbf24; white-space: nowrap; }
+.reveal table.tmap td b { color: var(--ink); }
+.reveal table.tmap td.s { font: 600 13px var(--mono); color: #67e8f9; white-space: nowrap; }
+.reveal table.tmap td.m { font: 600 13px var(--mono); color: var(--ink-faint); text-align: right; white-space: nowrap; }
+
+/* generic compact table for constraint lists */
+.reveal table.ctab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.reveal table.ctab th { font: 700 11.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #93a0d0; text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--card-border); }
+.reveal table.ctab td { padding: 6px 8px; border-bottom: 1px solid rgba(148,163,255,.1); color: var(--ink-dim); vertical-align: top; line-height: 1.38; }
+.reveal table.ctab td:first-child { font: 800 13.5px var(--mono); color: #fbbf24; white-space: nowrap; }
+.reveal table.ctab td.mono { font: 600 12.5px var(--mono); color: #e0e7ff; }
+.reveal table.ctab td b { color: var(--ink); }
+
+.reveal .pill { display: inline-block; font: 700 11.5px var(--mono); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--card-border); color: #c7d2fe; background: rgba(9,14,36,.6); }
+.reveal .h3s { font: 800 15px var(--display); color: var(--ink); margin: 0 0 6px; }
+.reveal .tiny { font-size: 12.5px; color: var(--ink-faint); line-height: 1.4; }
+
+/* PostgreSQL deck */
+.reveal table.ctab.cmp td { font-size: 13.5px; padding: 5px 8px; vertical-align: middle; }
+.reveal table.ctab.cmp td:first-child { font: 700 12.5px var(--mono); color: #e0e7ff; white-space: nowrap; }
+.reveal table.ctab.cmp td.v { font: 700 13px var(--mono); color: #fcd34d; white-space: nowrap; }
+.reveal table.ctab.cmp td.v.er { color: #fda4af; white-space: normal; font-size: 11.5px; max-width: 250px; }
+.reveal table.ctab.cmp td .tiny { font: 500 11px var(--mono); color: var(--ink-faint); }
+.reveal ol.pq { margin: 0; padding-left: 26px; }
+.reveal ol.pq li { font-size: 16px; line-height: 1.45; color: var(--ink-dim); margin: 0 0 9px; padding-left: 4px; }
+.reveal ol.pq li::marker { color: #60a5fa; font: 800 15px var(--mono); }
+.reveal ol.pq li b { color: var(--ink); }
+.reveal .icard h4 { margin-top: 0; }

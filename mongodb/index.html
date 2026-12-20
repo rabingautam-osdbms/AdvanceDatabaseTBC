@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — MongoDB from zero · Class 1</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+<link rel="stylesheet" href="assets/er.css">
+<link rel="stylesheet" href="assets/day3.css">
+<link rel="stylesheet" href="assets/nov18.css">
+<link rel="stylesheet" href="assets/extra.css">
+<link rel="stylesheet" href="assets/mongo.css">
+<style>
+/* question / answer pieces shared with the PostgreSQL deck */
+.reveal .qa { display: flex; gap: 12px; align-items: baseline; background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.32); border-left: 4px solid #60a5fa; border-radius: 10px; padding: 6px 14px; margin: 0 0 10px; }
+.reveal .qa .ql { font: 800 11.5px var(--sans); letter-spacing: .07em; color: #93c5fd; text-transform: uppercase; white-space: nowrap; }
+.reveal .qa p { margin: 0; font-size: 15px; line-height: 1.42; color: var(--ink); }
+.reveal .qa p b { color: #fcd34d; }
+.reveal .qa .qw { font: 700 12.5px var(--sans); color: #c4b5fd; margin-right: 8px; white-space: nowrap; }
+.reveal .alab { font: 800 11.5px var(--sans); letter-spacing: .07em; color: #86efac; text-transform: uppercase; margin: 8px 0 5px; }
+.reveal ol.how { list-style: none; counter-reset: hw; margin: 0; padding: 0; }
+.reveal ol.how li { counter-increment: hw; position: relative; padding-left: 26px; margin: 0 0 4px; font-size: 13px; line-height: 1.38; color: var(--ink-dim); }
+.reveal ol.how li::before { content: counter(hw); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--pc) 25%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent); color: var(--ink); font: 700 10.5px/17px var(--sans); text-align: center; }
+.reveal ol.how li b { color: var(--ink); }
+.reveal ol.how .k { font: 700 12px var(--mono); color: #fcd34d; }
+.reveal table.ctab.tight td { padding: 4px 8px; font-size: 13.5px; line-height: 1.32; }
+.reveal table.ctab td.yes { color: #6ee7b7; }
+.reveal table.ctab td.ex { color: var(--ink-faint); font-size: 12.5px; }
+.reveal ul.plain { list-style: none; margin: 0; padding: 0; }
+.reveal ul.plain li { font-size: 15px; line-height: 1.45; color: var(--ink-dim); margin: 0 0 7px; padding-left: 24px; position: relative; }
+.reveal ul.plain li::before { content: "▸"; position: absolute; left: 4px; color: var(--pc); }
+.reveal ul.plain li b { color: var(--ink); }
+.reveal .ansgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .ans .why2 { font: 500 11.5px/1.4 var(--sans); color: var(--ink-dim); margin: 5px 0 0; }
+.reveal .ans .why2 b { color: #86efac; }
+.reveal .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .faq > div { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 9px 13px; }
+.reveal .faq h4 { font: 700 15px var(--display); color: var(--ink); margin: 0 0 4px; text-transform: none; letter-spacing: 0; }
+.reveal .faq p { font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); margin: 0; }
+.reveal .faq p b { color: #86efac; }
+.reveal .quiz .qt { font-size: 25px; }
+.reveal .quiz .opts button { font-size: 16px; }
+</style>
+</head>
+<body class="c1">
+<div class="reveal">
+<div class="slides">
+
+<!-- TITLE -->
+<section data-label="Welcome" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(0,237,100,.13), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases · NoSQL · Class 1</p>
+      <h1>MongoDB<br><span class="grad mg">from zero.</span></h1>
+      <p class="sub">No MongoDB knowledge needed. We start with <b>JSON</b>, meet <b>BSON</b>, install MongoDB <b>step by step on Windows and macOS</b>, learn the <b>Compass</b> screen, and then <b>create, read, update and delete</b> our own data.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>🧩 <b>JSON</b> first</span><span>📸 <b>real</b> screenshots</span><span>🎮 quizzes and games</span></div>
+    </div>
+    <div style="display:grid;gap:14px;max-width:480px">
+      <div class="idc"><div class="hd">Student card</div><div class="bd"><div class="ph">👩🏽‍🎓</div><dl><dt>Name</dt><dd>Asha Rai</dd><dt>Age</dt><dd>21</dd><dt>City</dt><dd>Pokhara</dd></dl></div></div>
+      <p style="text-align:center;font-size:28px;margin:0;line-height:1">⬇️</p>
+      <div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>
+}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section data-label="Roadmap">
+<div class="toprow"><span class="kicker">Today's plan</span><span class="tag min">4 parts</span></div>
+  <h2>What you will be able to do after this class</h2>
+  <div class="split" style="grid-template-columns:1.15fr .85fr;gap:22px">
+    <ol class="flow">
+      <li><b>Read and write JSON.</b> What it is, with many examples, and the mistakes everyone makes. Then <b>BSON</b>, its computer version. 🧠 <i>Quiz</i></li>
+      <li><b>Explain MongoDB.</b> What it is, its few new words, and who uses it.</li>
+      <li><b>Install it yourself</b> on <b>Windows</b> or <b>macOS</b>, with a real picture of every screen.</li>
+      <li><b>Use MongoDB Compass</b> to create, read, update and delete data (<b>CRUD</b>). 🎮 <i>Game</i> · 🧪 <i>Practice</i> · 🏆 <i>Final quiz</i></li>
+    </ol>
+    <div>
+      <div class="icard pc"><h4>👀 How to use these slides</h4>
+        <p style="font-size:15.5px;line-height:1.75"><kbd>→</kbd> next step &nbsp; <kbd>←</kbd> back<br><kbd>A</kbd> show everything on this slide<br><kbd>Esc</kbd> see all slides &nbsp; <kbd>F</kbd> full screen<br>🔍 <b>Click any picture</b> to make it bigger<br><span style="color:#fb7185;font-weight:800">❶</span> Pink numbers on a picture match the steps beside it</p></div>
+      <div class="callout tip mt1" style="font-size:15px"><span class="lbl">📚 Class 2</span>When this class feels easy, open <a href="class2.html" style="color:#6ee7b7;font-weight:700">class2.html</a>: SQL vs NoSQL, and questions on a file of <b>100,000 food orders</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 1 -->
+<section class="pdiv" data-part="1" data-label="Part 1 · JSON and BSON" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(52,211,153,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">01</div>
+    <div>
+      <p class="kicker">Part 1</p>
+      <p class="big">First, <span class="pg">JSON</span> 🧩</p>
+      <p class="dsub">MongoDB stores its data in this shape, so learn this and half the work is done</p>
+      <div class="pchips"><span>🪪 What is JSON?</span><span>🔎 Read it piece by piece</span><span>🌐 JSON on real websites</span><span>🩺 Fix broken JSON</span><span>⚙️ BSON</span><span>🧠 Quiz</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS JSON -->
+<section data-part="1" data-label="Part 1 · What is JSON?">
+<div class="toprow"><span class="kicker">JSON · 1</span><span class="tag th">📖 Start here</span></div>
+  <h2>What is JSON?</h2>
+  <p class="lead"><b>JSON is a simple way to write information as text.</b> People can read it, and computers can read it too. Think of a form: on the left the <b>name</b> of the box, on the right <b>what you wrote in it</b>.</p>
+  <div class="split" style="grid-template-columns:1fr 60px 1.1fr;gap:10px;align-items:center">
+    <div>
+      <p class="h3s">🪪 A student card, for people</p>
+      <div class="idc"><div class="hd">Student card</div><div class="bd"><div class="ph">👩🏽‍🎓</div><dl><dt>Name</dt><dd>Asha Rai</dd><dt>Age</dt><dd>21</dd><dt>City</dt><dd>Pokhara</dd><dt>Active</dt><dd>Yes</dd></dl></div></div>
+    </div>
+    <div style="text-align:center;font-size:38px">➡️</div>
+    <div>
+      <p class="h3s">🧩 The same card, written as JSON</p>
+      <div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>,
+  <span class="k">&quot;active&quot;</span>: <span class="n">true</span>
+}</div>
+    </div>
+  </div>
+  <div class="g3 mt1" style="margin-top:16px">
+    <div class="icard pc"><h4>🔤 The name</h4><p><b>J</b>ava<b>S</b>cript <b>O</b>bject <b>N</b>otation. You say it "JAY-son". You do <b>not</b> need to know JavaScript.</p></div>
+    <div class="icard pc"><h4>📄 It is only text</h4><p>You can write JSON in Notepad or TextEdit and save it as <span class="mono">student.json</span>.</p></div>
+    <div class="icard pc"><h4>🌍 Every language reads it</h4><p>Python, Java, PHP, JavaScript, C#… That is why apps use it to send data to each other.</p></div>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section data-part="1" data-label="Part 1 · Read JSON piece by piece">
+<div class="toprow"><span class="kicker">JSON · 2</span><span class="tag min">only 6 signs to learn</span></div>
+  <h2>Read JSON piece by piece</h2>
+  <div class="split" style="grid-template-columns:.92fr 1.08fr;gap:22px">
+    <div>
+      <div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;skills&quot;</span>: [<span class="s">"SQL"</span>, <span class="s">"Python"</span>]
+}</div>
+      <div class="callout tip mt1" style="font-size:16px;margin-top:14px"><span class="lbl">🗣️ Read it aloud</span>"One student. Her <b>name</b> is Asha Rai, her <b>age</b> is 21, and her <b>skills</b> are a list: SQL and Python."</div>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">📏 Spaces and new lines</span>They are only there to look tidy. This is the same JSON on one line:<br><span class="mono" style="font-size:13.5px">{"name":"Asha Rai","age":21,"skills":["SQL","Python"]}</span></div>
+    </div>
+    <table class="ctab" style="font-size:17px">
+      <tr><th>Sign</th><th>Its name</th><th>What it means</th></tr>
+      <tr><td style="font-size:22px">{ }</td><td><b>curly brackets</b></td><td>One thing: one student, one order. This is called an <b>object</b>.</td></tr>
+      <tr><td style="font-size:19px">"name"</td><td><b>key</b></td><td>The label on the left. Always inside <b>"double quotes"</b>.</td></tr>
+      <tr><td style="font-size:22px">:</td><td><b>colon</b></td><td>Means "is". Name <b>is</b> Asha Rai.</td></tr>
+      <tr><td style="font-size:19px">21</td><td><b>value</b></td><td>The information on the right.</td></tr>
+      <tr><td style="font-size:22px">,</td><td><b>comma</b></td><td>Means "and the next one". <b>No comma after the last one.</b></td></tr>
+      <tr><td style="font-size:22px">[ ]</td><td><b>square brackets</b></td><td>A <b>list</b> of values. This is called an <b>array</b>.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section data-part="1" data-label="Part 1 · Six kinds of value">
+<div class="toprow"><span class="kicker">JSON · 3</span><span class="tag min">this is the full list</span></div>
+  <h2>A value can be one of six kinds</h2>
+  <div class="g3" style="gap:14px">
+    <div class="icard pc"><h4>1 · String = text</h4><div class="doc"><span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span></div><p style="margin-top:8px">Any words, always in <b>"double quotes"</b>. A phone number is text too: <span class="mono">"9800000000"</span>.</p></div>
+    <div class="icard pc"><h4>2 · Number</h4><div class="doc"><span class="k">&quot;age&quot;</span>: <span class="n">21</span>
+<span class="k">&quot;gpa&quot;</span>: <span class="n">3.75</span></div><p style="margin-top:8px"><b>No quotes.</b> <span class="mono">21</span> is a number you can add; <span class="mono">"21"</span> is only text.</p></div>
+    <div class="icard pc"><h4>3 · Boolean = yes or no</h4><div class="doc"><span class="k">&quot;active&quot;</span>: <span class="n">true</span>
+<span class="k">&quot;hostel&quot;</span>: <span class="n">false</span></div><p style="margin-top:8px">Only <b>true</b> or <b>false</b>, small letters, no quotes.</p></div>
+    <div class="icard pc"><h4>4 · Null = empty</h4><div class="doc"><span class="k">&quot;email&quot;</span>: <span class="n">null</span></div><p style="margin-top:8px">"We have no value for this." The same idea as NULL in SQL.</p></div>
+    <div class="icard pc"><h4>5 · Array = a list</h4><div class="doc"><span class="k">&quot;skills&quot;</span>: [<span class="s">"SQL"</span>, <span class="s">"Python"</span>]</div><p style="margin-top:8px">Many values in one place. A single SQL cell normally cannot do this.</p></div>
+    <div class="icard pc"><h4>6 · Object = a box inside</h4><div class="doc"><span class="k">&quot;address&quot;</span>: {
+  <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>,
+  <span class="k">&quot;ward&quot;</span>: <span class="n">6</span>
+}</div><p style="margin-top:8px">JSON inside JSON: small facts that belong together.</p></div>
+  </div>
+  <div class="callout tip" style="font-size:16px;margin-top:14px"><span class="lbl">🗣️ Ask the class</span>Which kind is each one? &nbsp; <span class="mono">"true"</span> &nbsp;·&nbsp; <span class="mono">true</span> &nbsp;·&nbsp; <span class="mono">"3.75"</span> &nbsp;·&nbsp; <span class="mono">[ ]</span> &nbsp;·&nbsp; <span class="mono">{ }</span></div>
+</section>
+
+<!-- GROWING EXAMPLES -->
+<section data-part="1" data-label="Part 1 · One example that grows" class="nosteps">
+<div class="toprow"><span class="kicker">JSON · 4</span><span class="tag try">👆 click the buttons, 1 to 4</span></div>
+  <h2>One student, four examples that grow</h2>
+  <div class="tgl">
+    <div class="btns"><button class="on">1 · Simple</button><button>2 · Add a list</button><button>3 · Add a box inside</button><button>4 · Many students</button></div>
+    <div class="pane on"><div class="split" style="grid-template-columns:1.1fr .9fr;gap:22px"><div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>
+}</div><div class="icard pc"><h4>Two facts about one student</h4><p style="font-size:16.5px">One pair of <span class="mono">{ }</span> because it is <b>one</b> student. Two names, so <b>one comma</b> between them.</p></div></div></div>
+    <div class="pane"><div class="split" style="grid-template-columns:1.1fr .9fr;gap:22px"><div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;skills&quot;</span>: [<span class="s">"SQL"</span>, <span class="s">"Python"</span>]
+}</div><div class="icard pc"><h4>She has more than one skill</h4><p style="font-size:16.5px">Put them in a list with <span class="mono">[ ]</span>. She can learn ten more skills and the shape does not change.</p></div></div></div>
+    <div class="pane"><div class="split" style="grid-template-columns:1.1fr .9fr;gap:22px"><div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;skills&quot;</span>: [<span class="s">"SQL"</span>, <span class="s">"Python"</span>],
+  <span class="k">&quot;address&quot;</span>: {
+    <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>,
+    <span class="k">&quot;ward&quot;</span>: <span class="n">6</span>
+  }
+}</div><div class="icard pc"><h4>An address has parts</h4><p style="font-size:16.5px">City and ward belong together, so they go in their own <span class="mono">{ }</span>. We say the address is <b>nested</b>, or <b>embedded</b>, inside the student.</p></div></div></div>
+    <div class="pane"><div class="split" style="grid-template-columns:1.1fr .9fr;gap:22px"><div class="doc lg">[
+  { <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,     <span class="k">&quot;age&quot;</span>: <span class="n">21</span> },
+  { <span class="k">&quot;name&quot;</span>: <span class="s">"Bikash Thapa"</span>, <span class="k">&quot;age&quot;</span>: <span class="n">23</span> },
+  { <span class="k">&quot;name&quot;</span>: <span class="s">"Deepak Karki"</span>, <span class="k">&quot;age&quot;</span>: <span class="n">25</span>,
+    <span class="k">&quot;email&quot;</span>: <span class="s">"deepak@example.com"</span> }
+]</div><div class="icard pc"><h4>A list of students</h4><p style="font-size:16.5px">Square brackets outside, one <span class="mono">{ }</span> for each student, commas between them.</p><p style="font-size:16.5px">Only Deepak has an <b>email</b>, and that is fine. <b>MongoDB works exactly like this.</b></p></div></div></div>
+  </div>
+</section>
+
+<!-- TABLE TO JSON -->
+<section data-part="1" data-label="Part 1 · From a table to JSON">
+<div class="toprow"><span class="kicker">JSON · 5</span><span class="tag min">you know SQL tables already</span></div>
+  <h2>From a SQL table to JSON</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <p class="h3s">🐘 🐬 A table in PostgreSQL or MySQL</p>
+      <div class="sqlwin res"><div class="rtab"><b>students</b> · 3 rows</div><table class="grid"><tr><th>name</th><th class="n">age</th><th>city</th><th>email</th></tr><tr><td>Asha Rai</td><td class="n">21</td><td>Pokhara</td><td>NULL</td></tr><tr><td>Bikash Thapa</td><td class="n">23</td><td>Kathmandu</td><td>NULL</td></tr><tr><td>Deepak Karki</td><td class="n">25</td><td>Butwal</td><td>deepak@example.com</td></tr></table></div>
+      <table class="ctab" style="margin-top:14px;font-size:15.5px">
+        <tr><th>In the table</th><th>In JSON</th></tr>
+        <tr><td>the whole table</td><td>a list <span class="mono">[ ]</span></td></tr>
+        <tr><td>one row</td><td>one object <span class="mono">{ }</span></td></tr>
+        <tr><td>a column name</td><td>a key, like <span class="mono">"age"</span></td></tr>
+        <tr><td>a cell</td><td>a value, like <span class="mono">21</span></td></tr>
+        <tr><td>NULL</td><td>simply <b>leave it out</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <p class="h3s">🧩 The same data as JSON</p>
+      <div class="doc lg" style="font-size:16px">[
+  {
+    <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+    <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+    <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>
+  },
+  {
+    <span class="k">&quot;name&quot;</span>: <span class="s">"Bikash Thapa"</span>,
+    <span class="k">&quot;age&quot;</span>: <span class="n">23</span>,
+    <span class="k">&quot;city&quot;</span>: <span class="s">"Kathmandu"</span>
+  },
+  {
+    <span class="k">&quot;name&quot;</span>: <span class="s">"Deepak Karki"</span>,
+    <span class="k">&quot;age&quot;</span>: <span class="n">25</span>,
+    <span class="k">&quot;city&quot;</span>: <span class="s">"Butwal"</span>,
+    <span class="k">&quot;email&quot;</span>: <span class="s">"deepak@example.com"</span>
+  }
+]</div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL WEBSITES -->
+<section data-part="1" data-label="Part 1 · JSON on real websites">
+<div class="toprow"><span class="kicker">JSON · 6</span><span class="tag min">🌐 real websites</span><span class="tag try">🔍 click a picture</span></div>
+  <h2>JSON is everywhere. Look at these real sites</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>jsonplaceholder.typicode.com/users/1</span><em>🔍</em></div><div class="im"><img src="assets/img/site-api-json.webp" width="1100" height="678" alt="A free practice website that answers in JSON. The person is made up."></div><figcaption>A free practice website that answers in JSON. The person is made up.</figcaption></figure>
+      <p class="under">👆 <b>Try it now:</b> type <span class="mono">jsonplaceholder.typicode.com/users/1</span> in your browser. Can you find the <b>object inside an object inside an object</b>?</p>
+    </div>
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>json.org</span><em>🔍</em></div><div class="im"><img src="assets/img/site-json-org.webp" width="1200" height="581" alt="The official JSON page: all the rules fit on one page."></div><figcaption>The official JSON page: all the rules fit on one page.</figcaption></figure>
+      <div class="icard pc" style="margin-top:12px"><h4>📱 Where you already use JSON</h4><p style="font-size:15px">A weather app gets the temperature as JSON. A food app gets your order as JSON. Many programs keep their settings in a <span class="mono">.json</span> file. <b>MongoDB stores data in the same shape</b>, so nothing has to be translated.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section data-part="1" data-label="Part 1 · Five common mistakes">
+<div class="toprow"><span class="kicker">JSON · 7</span><span class="tag min">🩺 everyone makes these</span></div>
+  <h2>Five mistakes everyone makes</h2>
+  <table class="ctab" style="font-size:16px">
+    <tr><th></th><th>❌ Wrong</th><th>✅ Right</th><th>The rule</th></tr>
+    <tr><td>1</td><td class="mono" style="color:#fda4af;font-size:15.5px">{ name: "Asha" }</td><td class="mono" style="color:#6ee7b7;font-size:15.5px">{ "name": "Asha" }</td><td>Names need <b>double quotes</b></td></tr>
+    <tr><td>2</td><td class="mono" style="color:#fda4af;font-size:15.5px">{ "name": 'Asha' }</td><td class="mono" style="color:#6ee7b7;font-size:15.5px">{ "name": "Asha" }</td><td><b>Double</b> quotes, never single quotes</td></tr>
+    <tr><td>3</td><td class="mono" style="color:#fda4af;font-size:15.5px">{ "name": "Asha" "age": 21 }</td><td class="mono" style="color:#6ee7b7;font-size:15.5px">{ "name": "Asha", "age": 21 }</td><td>A <b>comma</b> between two facts</td></tr>
+    <tr><td>4</td><td class="mono" style="color:#fda4af;font-size:15.5px">{ "name": "Asha", "age": 21, }</td><td class="mono" style="color:#6ee7b7;font-size:15.5px">{ "name": "Asha", "age": 21 }</td><td><b>No comma</b> after the last one</td></tr>
+    <tr><td>5</td><td class="mono" style="color:#fda4af;font-size:15.5px">{ "active": True }</td><td class="mono" style="color:#6ee7b7;font-size:15.5px">{ "active": true }</td><td><b>true</b>, <b>false</b>, <b>null</b> in small letters</td></tr>
+  </table>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+    <div class="sqlwin res err"><div class="rtab"><b>real error</b> · what the browser says about mistake 3</div><pre><code class="nohighlight plain" style="white-space:pre-wrap;font-size:13.5px">Expected ',' or '}' after property value in JSON
+at position 17 (line 1 column 18)</code></pre></div>
+    <div class="callout tip" style="font-size:16px;margin:0"><span class="lbl">🤝 Good news</span>Inside MongoDB you may skip the quotes around names: <span class="mono">{ name: "Asha" }</span> works there. You may also type them. <b>Both are correct in MongoDB.</b></div>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<section data-part="1" data-label="Part 1 · 🩺 JSON doctor" class="nosteps">
+<div class="toprow"><span class="kicker">🩺 JSON doctor</span><span class="tag try">⌨️ type here, it checks as you type</span></div>
+  <h2>Your turn: be the JSON doctor</h2>
+  <div class="jck">
+    <div>
+      <div class="sam"><button data-s="good" class="on">✅ Healthy</button><button data-s="b1">🤒 Patient 1</button><button data-s="b2">🤒 Patient 2</button><button data-s="b3">🤒 Patient 3</button><button data-s="b4">🤒 Patient 4</button></div>
+      <textarea spellcheck="false" autocomplete="off" aria-label="Type JSON here"></textarea>
+    </div>
+    <div>
+      <div class="msg"></div>
+      <div class="icard pc" style="margin-top:14px"><h4>🎯 Missions</h4><p style="font-size:16px;line-height:1.6">① Cure all four patients.<br>② Write <b>yourself</b>: name, age, city.<br>③ Add a <b>list</b> of three foods you like.<br>④ Add an <b>address</b> box with city and ward.<br>⑤ 🏆 Make a list of <b>two friends</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BSON -->
+<section data-part="1" data-label="Part 1 · What is BSON?">
+<div class="toprow"><span class="kicker">BSON · 1</span><span class="tag th">📖 Simple idea</span></div>
+  <h2>What is BSON? JSON packed for the computer</h2>
+  <div class="flow3">
+    <div><b>1 · You type JSON</b><code>{ name: "Asha", age: 21 }</code><p>Easy for <b>you</b> to read.</p></div><i>→</i>
+    <div><b>2 · MongoDB saves BSON</b><code>1d 00 00 00 02 6e 61 …</code><p>Fast for the <b>computer</b> to read.</p></div><i>→</i>
+    <div><b>3 · You see JSON again</b><code>{ name: "Asha", age: 21 }</code><p>MongoDB changes it back for you.</p></div>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <p class="lead" style="font-size:17.5px"><b>BSON = Binary JSON.</b> JSON is like a handwritten letter. BSON is the same letter put into <b>boxes with labels</b>, so the computer can jump straight to the box it needs.</p>
+      <div class="icard pc"><h4>➕ BSON also adds kinds of value that JSON does not have</h4>
+        <table class="ctab" style="font-size:15px">
+          <tr><td>Date</td><td>A real date and time, so "orders from last week" works</td></tr>
+          <tr><td>ObjectId</td><td>A ready-made unique id for every document</td></tr>
+          <tr><td>Int32 · Double</td><td>Whole numbers and decimal numbers kept apart</td></tr>
+          <tr><td>Decimal128</td><td>Exact decimals, good for money</td></tr>
+        </table></div>
+      <div class="callout tip mt1" style="font-size:15.5px"><span class="lbl">😌 Relax</span>You will <b>never type BSON</b>. MongoDB does it for you. Just know the word.</div>
+    </div>
+    <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>bsonspec.org</span><em>🔍</em></div><div class="im"><img src="assets/img/site-bsonspec.webp" width="1100" height="643" alt="The official BSON page: &quot;short for Binary JSON&quot;, and it names MongoDB."></div><figcaption>The official BSON page: "short for Binary JSON", and it names MongoDB.</figcaption></figure>
+  </div>
+</section>
+
+<!-- BYTES -->
+<section data-part="1" data-label="Part 1 · Look inside BSON">
+<div class="toprow"><span class="kicker">BSON · 2</span><span class="tag min">🔬 real bytes, saved by MongoDB</span></div>
+  <h2>Look inside: what MongoDB really saved</h2>
+  <div class="split" style="grid-template-columns:.7fr 1.3fr;gap:20px;align-items:center;margin-bottom:12px">
+    <div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>
+}</div>
+    <p class="lead" style="margin:0">We stored this small document in MongoDB and looked at the file it wrote. The computer saved <b>29 bytes</b>. Every box starts by saying <b>what kind</b> of value it holds, and text also says <b>how long</b> it is.</p>
+  </div>
+  <div class="bytes">
+    <div style="--bc:#fbbf24"><code>1d 00 00 00</code><span>whole size: 29 bytes</span></div>
+    <div style="--bc:#f472b6"><code>02</code><span>kind: text</span></div>
+    <div style="--bc:#60a5fa"><code>6e 61 6d 65 00</code><span>the name "name"</span></div>
+    <div style="--bc:#fbbf24"><code>05 00 00 00</code><span>length: 5</span></div>
+    <div style="--bc:#34d399"><code>41 73 68 61 00</code><span>the value "Asha"</span></div>
+    <div style="--bc:#f472b6"><code>10</code><span>kind: whole number</span></div>
+    <div style="--bc:#60a5fa"><code>61 67 65 00</code><span>the name "age"</span></div>
+    <div style="--bc:#34d399"><code>15 00 00 00</code><span>the value 21</span></div>
+    <div style="--bc:#94a3b8"><code>00</code><span>the end</span></div>
+  </div>
+  <table class="ctab" style="font-size:16px;margin-top:18px">
+    <tr><th></th><th>JSON</th><th>BSON</th></tr>
+    <tr><td>Made for</td><td>people, and sending data between apps</td><td>computers: storing and searching fast</td></tr>
+    <tr><td>Looks like</td><td>text you can read</td><td>bytes you cannot read</td></tr>
+    <tr><td>Dates</td><td>none, you write text like <span class="mono">"2026-12-19"</span></td><td>a real <b>Date</b></td></tr>
+    <tr><td>This example</td><td>24 bytes</td><td>29 bytes: a little bigger, because it also stores kinds and lengths. <b>The gain is speed, not size.</b></td></tr>
+  </table>
+</section>
+
+<!-- QUIZ 1 -->
+<section data-part="1" data-label="Part 1 · 🧠 Quiz" class="nosteps">
+<div class="toprow"><span class="kicker">🧠 Quiz break</span><span class="tag try">🎯 click an answer</span><span class="tag min">score: <b data-score>0 / 5</b></span></div>
+  <h2>Five quick ones on JSON and BSON</h2>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="1"><p class="qn">Question 1 of 5</p><p class="qt">Which one is correct JSON?</p><div class="opts"><button><i>A</i>{ name: 'Asha' }</button><button><i>B</i>{ "name": "Asha" }</button><button><i>C</i>{ "name" = "Asha" }</button><button><i>D</i>( "name": "Asha" )</button></div><p class="why"><b>B.</b> Curly brackets, double quotes, and a colon.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 2 of 5</p><p class="qt">Asha speaks three languages. What do you use?</p><div class="opts"><button><i>A</i>Three separate files</button><button><i>B</i>Curly brackets { }</button><button><i>C</i>A list with square brackets [ ]</button><button><i>D</i>It is not possible</button></div><p class="why"><b>C.</b> "languages": ["Nepali", "English", "Hindi"]</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 3 of 5</p><p class="qt">What is the difference between <span class="mono">21</span> and <span class="mono">"21"</span>?</p><div class="opts"><button><i>A</i>No difference</button><button><i>B</i>"21" is bigger</button><button><i>C</i>21 is wrong in JSON</button><button><i>D</i>21 is a number, "21" is text</button></div><p class="why"><b>D.</b> Quotes make it text. You cannot do maths with text.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 4 of 5</p><p class="qt">What is wrong here? <span class="mono">{ "name": "Asha", "age": 21, }</span></p><div class="opts"><button><i>A</i>The comma after 21</button><button><i>B</i>21 needs quotes</button><button><i>C</i>name must be a capital letter</button><button><i>D</i>Nothing</button></div><p class="why"><b>A.</b> No comma after the last fact.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 5 of 5</p><p class="qt">What is BSON?</p><div class="opts"><button><i>A</i>A new database company</button><button><i>B</i>JSON saved in a form the computer reads fast</button><button><i>C</i>A JSON file with errors</button><button><i>D</i>A picture format</button></div><p class="why"><b>B.</b> Binary JSON. MongoDB stores it; you still type and see JSON.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section class="pdiv" data-part="2" data-label="Part 2 · Meet MongoDB" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,191,36,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">02</div>
+    <div>
+      <p class="kicker">Part 2</p>
+      <p class="big">Meet <span class="pg">MongoDB</span> 🍃</p>
+      <p class="dsub">A database that keeps JSON-style documents instead of rows</p>
+      <div class="pchips"><span>🍃 What is it?</span><span>🗄️ Four words</span><span>🔁 Tables vs one document</span><span>🌍 Who uses it</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS MONGODB -->
+<section data-part="2" data-label="Part 2 · What is MongoDB?">
+<div class="toprow"><span class="kicker">MongoDB · 1</span><span class="tag th">📖 Theory</span></div>
+  <h2>What is MongoDB?</h2>
+  <p class="lead"><b>MongoDB is a database that saves JSON-style documents.</b> PostgreSQL keeps rows in tables. MongoDB keeps <b>documents</b> in <b>collections</b>. That is the whole idea.</p>
+  <div class="split" style="grid-template-columns:1.05fr .95fr;gap:22px">
+    <div class="g2" style="gap:12px">
+      <div class="icard pc"><span class="ic">📄</span><h4>It stores documents</h4><p>One document = one <span class="mono">{ }</span>, the JSON you just learned.</p></div>
+      <div class="icard pc"><span class="ic">🧘</span><h4>It is flexible</h4><p>One student can have an email and another not. No CREATE TABLE, no ALTER TABLE.</p></div>
+      <div class="icard pc"><span class="ic">📦</span><h4>It keeps things together</h4><p>A student and her list of skills live in one document, so often no JOIN is needed.</p></div>
+      <div class="icard pc"><span class="ic">🆓</span><h4>It is free to use</h4><p>The <b>Community Server</b> runs on your laptop. <b>Atlas</b> is the cloud version, with a free plan.</p></div>
+    </div>
+    <div>
+      <p class="h3s">📄 A real document from MongoDB</p>
+      <div class="sqlwin res out" style="margin-top:0"><pre><code class="nohighlight plain" style="font-size:15.5px;line-height:1.55">{
+  _id: ObjectId(&#x27;6b265d5bad79f3ae24450bf9&#x27;),
+  name: &#x27;Asha Rai&#x27;,
+  age: 21,
+  city: &#x27;Pokhara&#x27;,
+  skills: [ &#x27;SQL&#x27;, &#x27;Python&#x27; ]
+}</code></pre></div>
+      <div class="callout tip mt1" style="font-size:15.5px"><span class="lbl">🔑 What is _id?</span>Every document has an <span class="mono">_id</span>, like a primary key. If you do not give one, <b>MongoDB makes it for you</b>.</div>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">🤓 The name</span>"Mongo" comes from hu<b>mongo</b>us, which means very, very big.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORDS -->
+<section data-part="2" data-label="Part 2 · Four words">
+<div class="toprow"><span class="kicker">MongoDB · 2</span><span class="tag min">learn these four and you are ready</span></div>
+  <h2>Only four new words</h2>
+  <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+    <div class="icard pc" style="text-align:center"><span class="ic" style="font-size:46px">🗄️</span><h4 style="font-size:21px">Database</h4><p style="font-size:15.5px">The whole <b>cupboard</b></p><p class="mono" style="color:#fcd34d;margin-top:6px">college</p></div>
+    <div class="icard pc" style="text-align:center"><span class="ic" style="font-size:46px">🗂️</span><h4 style="font-size:21px">Collection</h4><p style="font-size:15.5px">One <b>drawer</b> in it</p><p class="mono" style="color:#fcd34d;margin-top:6px">students</p></div>
+    <div class="icard pc" style="text-align:center"><span class="ic" style="font-size:46px">📄</span><h4 style="font-size:21px">Document</h4><p style="font-size:15.5px">One <b>paper</b> in the drawer</p><p class="mono" style="color:#fcd34d;margin-top:6px">{ name: "Asha Rai", … }</p></div>
+    <div class="icard pc" style="text-align:center"><span class="ic" style="font-size:46px">✏️</span><h4 style="font-size:21px">Field</h4><p style="font-size:15.5px">One <b>line</b> on the paper</p><p class="mono" style="color:#fcd34d;margin-top:6px">age: 21</p></div>
+  </div>
+  <table class="ctab" style="font-size:17px;margin-top:20px">
+    <tr><th>You know this from SQL</th><th>In MongoDB it is called</th><th>Easy difference</th></tr>
+    <tr><td>Database</td><td><b>Database</b></td><td>The same word</td></tr>
+    <tr><td>Table</td><td><b>Collection</b></td><td>No fixed columns</td></tr>
+    <tr><td>Row</td><td><b>Document</b></td><td>Looks like JSON, can hold lists and boxes inside</td></tr>
+    <tr><td>Column</td><td><b>Field</b></td><td>Each document may have different ones</td></tr>
+    <tr><td>Primary key</td><td><b>_id</b></td><td>Made for you automatically</td></tr>
+  </table>
+</section>
+
+<!-- TWO WAYS -->
+<section data-part="2" data-label="Part 2 · Tables vs one document" class="nosteps">
+<div class="toprow"><span class="kicker">MongoDB · 3</span><span class="tag try">👆 click the two buttons</span></div>
+  <h2>One student, stored two ways</h2>
+  <div class="split" style="grid-template-columns:1.25fr .75fr;gap:20px">
+    <div class="tgl">
+      <div class="btns"><button class="on">🐬 🐘 SQL: two tables</button><button>🍃 MongoDB: one document</button></div>
+      <div class="pane on">
+        <div class="g2" style="gap:12px">
+          <div class="sqlwin res"><div class="rtab"><b>students</b></div><table class="grid"><tr><th class="n">id</th><th>name</th><th class="n">age</th><th>city</th></tr><tr><td class="n">1</td><td>Asha Rai</td><td class="n">21</td><td>Pokhara</td></tr></table></div>
+          <div class="sqlwin res"><div class="rtab"><b>student_skills</b></div><table class="grid"><tr><th class="n">student_id</th><th>skill</th></tr><tr><td class="n">1</td><td>SQL</td></tr><tr><td class="n">1</td><td>Python</td></tr></table></div>
+        </div>
+        <div class="sqlwin sm" style="margin-top:12px"><div class="bar"><i></i><i></i><i></i><span>SQL · join them to see Asha and her skills</span></div><pre><code class="language-sql">SELECT s.name, k.skill
+FROM students s
+JOIN student_skills k ON k.student_id = s.id
+WHERE s.name = 'Asha Rai';</code></pre></div>
+      </div>
+      <div class="pane">
+        <div class="doc lg">{
+  <span class="k">&quot;name&quot;</span>: <span class="s">"Asha Rai"</span>,
+  <span class="k">&quot;age&quot;</span>: <span class="n">21</span>,
+  <span class="k">&quot;city&quot;</span>: <span class="s">"Pokhara"</span>,
+  <span class="k">&quot;skills&quot;</span>: [<span class="s">"SQL"</span>, <span class="s">"Python"</span>]    <span class="c">// the list lives inside</span>
+}</div>
+        <div class="sqlwin sm" style="margin-top:12px"><div class="bar"><i></i><i></i><i></i><span class="mg">MongoDB · one read, no JOIN</span></div><pre><code class="language-javascript">db.students.findOne({ name: "Asha Rai" })</code></pre></div>
+      </div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>🧠 The big difference</h4><p style="font-size:16px"><b>SQL</b> splits data into small tables, then joins them when you read.</p><p style="font-size:16px"><b>MongoDB</b> keeps what belongs together in one document.</p></div>
+      <div class="callout warn mt1" style="font-size:15.5px"><span class="lbl">⚖️ Is one better?</span>No. SQL is great for strict, connected data like bank accounts. MongoDB is great for flexible data that changes often. <b>Many companies use both.</b> Class 2 compares them in detail.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO USES -->
+<section data-part="2" data-label="Part 2 · Who uses MongoDB?">
+<div class="toprow"><span class="kicker">MongoDB · 4</span><span class="tag min">🌐 real pages, December 2026</span><span class="tag try">🔍 click a picture</span></div>
+  <h2>Who uses MongoDB?</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>mongodb.com · Customer success stories</span><em>🔍</em></div><div class="im"><img src="assets/img/site-customers.webp" width="1100" height="428" alt="MongoDB says it has more than 67,000 customers."><span class="bx" style="left:3.25%;top:51.69%;width:74.98%;height:9.48%"></span></div><figcaption>MongoDB says it has more than 67,000 customers.</figcaption></figure>
+      <div class="g2" style="gap:10px;margin-top:12px">
+        <div class="icard pc"><h4>🛒 Online shops</h4><p>A phone has RAM, a kurta has a size. Each product keeps its own fields.</p></div>
+        <div class="icard pc"><h4>📱 Mobile apps</h4><p>Apps already speak JSON, so data goes in almost as it is.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>db-engines.com/en/ranking</span><em>🔍</em></div><div class="im"><img src="assets/img/site-db-engines.webp" width="1200" height="365" alt="Popularity ranking of 442 database systems, December 2026."><span class="bx" style="left:0.87%;top:72.57%;width:98.25%;height:11.83%"></span></div><figcaption>Popularity ranking of 442 database systems, December 2026.</figcaption></figure>
+      <p class="under" style="font-size:16px">🏅 MongoDB is <b>number 5</b> of all databases, and the <b>first one on the list that is not a relational (SQL) database</b>.</p>
+      <div class="g2" style="gap:10px;margin-top:12px">
+        <div class="icard pc"><h4>🚗 Cars and sensors</h4><p>Toyota Connected uses it for its safety platform.</p></div>
+        <div class="icard pc"><h4>💼 Your CV</h4><p>The <b>MERN</b> stack is MongoDB, Express, React, Node.js: common in web jobs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="pdiv" data-part="3" data-label="Part 3 · Install" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(34,211,238,.16), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">03</div>
+    <div>
+      <p class="kicker">Part 3</p>
+      <p class="big">Install it, <span class="pg">step by step</span> 🛠️</p>
+      <p class="dsub">A real picture of every screen. Follow the pink numbers.</p>
+      <div class="pchips"><span>🧭 Before you start</span><span>🪟 Windows</span><span>🍎 macOS</span><span>🔌 Connect</span><span>🚑 If something goes wrong</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section id="before" data-part="3" data-label="Part 3 · Before you start">
+<div class="toprow"><span class="kicker">Install · 1</span><span class="tag min">read this first</span></div>
+  <h2>You need just two free programs</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <div class="g2" style="gap:12px">
+        <div class="icard pc"><span class="ic">⚙️</span><h4>1 · MongoDB Server</h4><p style="font-size:15.5px">The <b>engine</b>. It keeps your data and works quietly in the background. <b>You never see a window.</b></p></div>
+        <div class="icard pc"><span class="ic">🧭</span><h4>2 · MongoDB Compass</h4><p style="font-size:15.5px">The <b>screen</b>. You click here to see, add and change data. Like DBeaver or MySQL Workbench.</p></div>
+      </div>
+      <div class="callout tip mt1" style="font-size:16px;margin-top:12px"><span class="lbl">🍽️ Like a restaurant</span>The server is the kitchen, Compass is the waiter. If the <b>kitchen is closed</b>, the waiter cannot bring you anything.</div>
+      <div class="icard pc mt1" style="margin-top:12px"><h4>✅ Have these ready</h4><ul class="chk"><li>Good internet, because the files are large</li><li>Your computer's <b>admin password</b></li><li>A little patience: the downloads take a while</li></ul></div>
+    </div>
+    <div>
+      <p class="h3s">🔎 Which computer do I have?</p>
+      <table class="ctab" style="font-size:15.5px">
+        <tr><th>Computer</th><th>Where to look</th><th>On the website choose</th></tr>
+        <tr><td>🪟 Windows</td><td>Settings → System → About. "System type" should say <b>64-bit</b>.</td><td><b>Windows x64</b></td></tr>
+        <tr><td>🍎 New Mac</td><td>Apple menu (top left) → About This Mac. Chip: <b>Apple M1, M2, M3…</b></td><td><b>ARM 64</b> (Apple silicon)</td></tr>
+        <tr><td>🍎 Old Mac</td><td>Apple menu (top left) → About This Mac. Processor: <b>Intel</b></td><td><b>x64</b> (Intel)</td></tr>
+      </table>
+      <p class="h3s" style="margin-top:16px">👇 Now jump to your part</p>
+      <div class="g2" style="gap:12px">
+        <a class="jump" href="#/win-1"><b>🪟 I use Windows →</b>4 slides: download, two for the installer, check</a>
+        <a class="jump" href="#/mac-1"><b>🍎 I use a Mac →</b>3 slides: Homebrew, the server, Compass</a>
+      </div>
+      <p class="note2" style="font-size:14px">Already installed? Jump to <a href="#/connect" style="color:#67e8f9">connect Compass</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WIN 1 -->
+<section id="win-1" data-part="3" data-label="Part 3 · 🪟 Windows: download">
+<div class="toprow"><span class="kicker">🪟 Windows · 1 of 4</span><span class="tag min">download the server</span><span class="tag try">🔍 click a picture</span></div>
+  <h2>Windows: download the MongoDB Server</h2>
+  <div class="split" style="grid-template-columns:.8fr 1.05fr 1.05fr;gap:18px">
+    <ol class="ns">
+      <li>Open your browser and go to<br><b class="mono" style="font-size:13.5px;color:#67e8f9">mongodb.com/try/download/community</b><br>Scroll down a little and click the green <b>Select Package</b> button.</li>
+      <li><b>Version:</b> leave the first one, the one that says <b>(current)</b>.</li>
+      <li><b>Platform:</b> choose <b>Windows x64</b>.</li>
+      <li><b>Package:</b> choose <b>msi</b>.</li>
+      <li>Click <b>Download</b>. Wait until the file is fully in your <b>Downloads</b> folder.</li>
+    </ol>
+    <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>mongodb.com/try/download/community</span><em>🔍</em></div><div class="im"><img src="assets/img/dl-server-1.webp" width="900" height="675" alt="First you see this. Nothing to choose yet."><span class="bx" style="left:18.11%;top:70.59%;width:27.28%;height:13.04%"><b>1</b></span></div><figcaption>First you see this. Nothing to choose yet.</figcaption></figure>
+    <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>after you click Select Package</span><em>🔍</em></div><div class="im"><img src="assets/img/dl-server-win.webp" width="1000" height="933" alt="Now the three boxes appear. Your version number may be newer."><span class="bx" style="left:14.83%;top:19.28%;width:70.00%;height:15.18%"><b>2</b></span><span class="bx" style="left:14.83%;top:37.85%;width:70.00%;height:15.18%"><b>3</b></span><span class="bx" style="left:14.83%;top:56.42%;width:70.00%;height:15.18%"><b>4</b></span><span class="bx" style="left:14.83%;top:77.67%;width:28.00%;height:10.00%"><b>5</b></span></div><figcaption>Now the three boxes appear. Your version number may be newer.</figcaption></figure>
+  </div>
+  <div class="g2" style="margin-top:14px;gap:14px">
+    <div class="callout tip" style="font-size:15.5px;margin:0"><span class="lbl">💡 What is an .msi file?</span>A normal Windows installer. The file name looks like <span class="mono">mongodb-windows-x86_64-9.0.9-signed.msi</span>.</div>
+    <div class="callout warn" style="font-size:15.5px;margin:0"><span class="lbl">⚠️ Do not click the other button</span>"Get Started For Free" makes a cloud account. We do not need it today.</div>
+  </div>
+</section>
+
+<!-- WIN 2 -->
+<section id="win-2" data-part="3" data-label="Part 3 · 🪟 Windows: installer">
+<div class="toprow"><span class="kicker">🪟 Windows · 2 of 4</span><span class="tag min">double-click the .msi file in Downloads</span></div>
+  <h2>Windows: run the installer (first half)</h2>
+  <div class="wiz">
+    <div><p class="stepcap"><span class="no">1</span>Welcome: click Next</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-1-welcome.webp" width="900" height="705" alt="MongoDB Setup"><span class="bx p-t" style="left:63.24%;top:89.19%;width:15.71%;height:7.04%"><b>1</b></span></div></figure><p class="under">If nothing happens, look for a blinking icon in the taskbar.</p></div>
+    <div><p class="stepcap"><span class="no">2</span>Tick "I accept", then Next</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-2-license.webp" width="900" height="709" alt="MongoDB Setup"><span class="bx p-r" style="left:4.84%;top:77.50%;width:48.11%;height:5.98%"><b>2a</b></span><span class="bx p-t" style="left:63.24%;top:88.93%;width:15.71%;height:7.00%"><b>2b</b></span></div></figure><p class="under"><b>Next stays grey</b> until you tick the box.</p></div>
+    <div><p class="stepcap"><span class="no">3</span>Click the big "Complete" button</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-3-complete.webp" width="900" height="705" alt="MongoDB Setup"><span class="bx p-r" style="left:11.04%;top:28.40%;width:22.11%;height:7.04%"><b>3</b></span></div></figure><p class="under"><b>Complete</b> installs everything we need. Do not choose Custom.</p></div>
+  </div>
+  <p class="src" style="margin-top:14px">Installer pictures: Arham Rumi, <span class="mono">dev.to/arhamrumi</span>, "MongoDB Installation on Windows". They show version 8.0; MongoDB's own guide for 9.0 lists the same steps.</p>
+</section>
+
+<!-- WIN 3 -->
+<section id="win-3" data-part="3" data-label="Part 3 · 🪟 Windows: installer">
+<div class="toprow"><span class="kicker">🪟 Windows · 3 of 4</span><span class="tag min">the important half</span></div>
+  <h2>Windows: run the installer (second half)</h2>
+  <div class="wiz">
+    <div><p class="stepcap"><span class="no">4</span>Change nothing, click Next</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-4-service.webp" width="900" height="702" alt="MongoDB Setup"><span class="bx p-r" style="left:1.64%;top:23.64%;width:44.11%;height:11.16%"><b>4a</b></span><span class="bx p-t" style="left:65.44%;top:89.50%;width:15.51%;height:7.06%"><b>4b</b></span></div></figure><p class="under"><b>"Install MongoD as a Service" must stay ticked.</b> Then MongoDB starts by itself every time Windows starts.</p></div>
+    <div><p class="stepcap"><span class="no">5</span>Tick "Install MongoDB Compass"</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-5-compass.webp" width="900" height="708" alt="MongoDB Setup"><span class="bx p-r" style="left:3.84%;top:89.27%;width:30.31%;height:5.99%"><b>5a</b></span><span class="bx p-t" style="left:64.04%;top:89.01%;width:15.11%;height:6.75%"><b>5b</b></span></div></figure><p class="under"><b>The box must have a tick.</b> In this photo it is still empty. It gives you the Compass app for free.</p></div>
+    <div><p class="stepcap"><span class="no">6</span>Install, wait, Finish</p><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Setup</span><em>🔍</em></div><div class="im"><img src="assets/img/win-6-finish.webp" width="900" height="699" alt="MongoDB Setup"><span class="bx p-t" style="left:63.24%;top:89.43%;width:15.71%;height:7.10%"><b>6</b></span></div></figure><p class="under">Click <b>Install</b>. Windows asks "Do you want to allow this app…?" → <b>Yes</b>. Wait a few minutes, then <b>Finish</b>.</p></div>
+  </div>
+  <div class="callout tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">🐢 It looks frozen?</span>It is probably still downloading Compass. Give it a few minutes before you worry. &nbsp; <span style="color:var(--ink-faint);font-size:12.5px">Pictures: Arham Rumi, dev.to/arhamrumi (version 8.0)</span></div>
+</section>
+
+<!-- WIN 4 -->
+<section id="win-4" data-part="3" data-label="Part 3 · 🪟 Windows: check">
+<div class="toprow"><span class="kicker">🪟 Windows · 4 of 4</span><span class="tag min">2-minute check</span></div>
+  <h2>Windows: is the server running?</h2>
+  <div class="split" style="grid-template-columns:1.1fr .9fr;gap:22px">
+    <div>
+      <ol class="ns">
+        <li>Press the <kbd>⊞ Windows</kbd> key, type <b>services</b>, and open the <b>Services</b> app.</li>
+        <li>Find <b>MongoDB Server (MongoDB)</b> in the list. Press <kbd>M</kbd> to jump to the letter M.</li>
+        <li>The <b>Status</b> column should say <b>Running</b>. ✅ Done!</li>
+        <li>Empty? <b>Right-click</b> it and choose <b>Start</b>.</li>
+      </ol>
+      <div class="callout tip mt1" style="font-size:16px"><span class="lbl">⌨️ Or with one command</span>Open <b>PowerShell</b> and type:<br><span class="mono" style="font-size:16px;color:#fcd34d">Get-Service MongoDB</span> &nbsp; The answer should say <b>Running</b>.</div>
+      <a class="jump" href="#/connect" style="margin-top:14px"><b>All good? Open Compass and connect →</b>Jump over the Mac slides</a>
+    </div>
+    <div>
+      <p class="h3s">🧭 No Compass on your computer? Get it here</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>mongodb.com/try/download/compass</span><em>🔍</em></div><div class="im"><img src="assets/img/dl-compass-win.webp" width="900" height="765" alt="mongodb.com/try/download/compass"><span class="bx" style="left:14.77%;top:15.04%;width:70.11%;height:17.00%"><b>1</b></span><span class="bx" style="left:14.77%;top:35.43%;width:70.11%;height:16.80%"><b>2</b></span><span class="bx" style="left:14.77%;top:55.82%;width:70.11%;height:16.80%"><b>3</b></span><span class="bx" style="left:14.77%;top:79.35%;width:28.11%;height:11.11%"><b>4</b></span></div></figure>
+      <p class="under"><b>Version:</b> the one with <b>(Stable)</b> · <b>Platform:</b> Windows 64-bit · <b>Package:</b> exe · <b>Download</b>, then double-click the file. That page also shows the MongoDB Shell; take the box called <b>Compass</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAC 1 -->
+<section id="mac-1" data-part="3" data-label="Part 3 · 🍎 Mac: Homebrew">
+<div class="toprow"><span class="kicker">🍎 macOS · 1 of 3</span><span class="tag min">skip this if "brew --version" already works</span></div>
+  <h2>Mac: first install Homebrew</h2>
+  <p class="lead" style="font-size:17px"><b>Homebrew</b> is a free helper that installs programs with one typed line. MongoDB's own guide uses it.</p>
+  <div class="split" style="grid-template-columns:.95fr 1.05fr;gap:22px">
+    <ol class="ns">
+      <li><b>Open Terminal:</b> press <kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Return</kbd>.</li>
+      <li>Open <b class="mono" style="color:#67e8f9;font-size:14.5px">brew.sh</b> in your browser and click the small <b>copy</b> button beside the long line.</li>
+      <li>Go back to Terminal, <b>paste</b> with <kbd>⌘</kbd> + <kbd>V</kbd>, press <kbd>Return</kbd>.</li>
+      <li>Type your <b>Mac password</b> and press <kbd>Return</kbd>. <b>You will not see any letters or dots while typing.</b> That is normal.</li>
+      <li>Press <kbd>Return</kbd> again when it asks, and wait a few minutes.</li>
+      <li>At the end it may print <b>"Next steps"</b> with a few lines. <b>Copy those lines, paste them, press Return.</b> Many people miss this step!</li>
+    </ol>
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>brew.sh</span><em>🔍</em></div><div class="im"><img src="assets/img/site-homebrew.webp" width="1200" height="641" alt="Copy the line from the website itself, so you always get the newest one. Homebrew supports macOS 15 (Sequoia) and newer."><span class="bx p-t" style="left:92.13%;top:70.78%;width:4.95%;height:9.27%"><b>2</b></span></div><figcaption>Copy the line from the website itself, so you always get the newest one. Homebrew supports macOS 15 (Sequoia) and newer.</figcaption></figure>
+      <div class="sqlwin sm term" style="margin-top:12px"><div class="bar"><i></i><i></i><i></i><span>Terminal · check that it worked</span></div><pre><code class="nohighlight plain">brew --version</code></pre></div>
+      <p class="under">✅ You see <b>Homebrew</b> and a number: continue. &nbsp; ❌ "command not found": do step 6 again, then open a <b>new</b> Terminal window.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAC 2 -->
+<section id="mac-2" data-part="3" data-label="Part 3 · 🍎 Mac: server">
+<div class="toprow"><span class="kicker">🍎 macOS · 2 of 3</span><span class="tag min">type one line, press Return, wait, then the next</span></div>
+  <h2>Mac: install the MongoDB Server</h2>
+  <table class="ctab" style="font-size:16px">
+    <tr><th></th><th>Type this in Terminal</th><th>What it does</th><th>Good sign</th></tr>
+    <tr><td>1</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew tap mongodb/brew</td><td>Tells Homebrew where MongoDB lives</td><td>No red "Error" line</td></tr>
+    <tr><td>2</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew trust mongodb/brew</td><td>Says "I trust MongoDB's own packages" (new since Homebrew 6)</td><td>No red "Error" line</td></tr>
+    <tr><td>3</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew update</td><td>Gets the newest list of programs</td><td>"Updated" or "Already up-to-date"</td></tr>
+    <tr><td>4</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew install mongodb-community</td><td><b>Installs the server</b>, plus the shell and the import tools. Takes a few minutes</td><td>You get the <span class="mono">%</span> prompt back, no "Error"</td></tr>
+    <tr><td>5</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew services start mongodb-community</td><td><b>Starts the server</b> now, and every time you log in</td><td>"Successfully started"</td></tr>
+    <tr><td>6</td><td class="mono" style="font-size:15.5px;color:#fcd34d">brew services info mongodb-community</td><td>Asks: are you running?</td><td><b>Running: true</b> ✅</td></tr>
+  </table>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+    <div>
+      <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>Terminal · which version do I have?</span></div><pre><code class="nohighlight plain">mongod --version</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b> on our Mac, first line</div><pre><code class="nohighlight plain" style="font-size:14px">db version v9.0.2</code></pre></div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>⏯️ Useful later</h4><p style="font-size:15px;line-height:1.7"><span class="mono">brew services stop mongodb-community</span> → stop<br><span class="mono">brew services restart mongodb-community</span> → restart</p></div>
+      <p class="note2" style="font-size:13px">Steps from MongoDB's official guide: <span class="mono">mongodb.com/docs</span> → "Install MongoDB Community on macOS".</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAC 3 -->
+<section id="mac-3" data-part="3" data-label="Part 3 · 🍎 Mac: Compass">
+<div class="toprow"><span class="kicker">🍎 macOS · 3 of 3</span><span class="tag min">choose A or B</span></div>
+  <h2>Mac: install MongoDB Compass</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <span class="badge a">WAY A · EASIEST</span>
+      <p class="lead" style="font-size:16.5px;margin-bottom:8px">You already have Homebrew, so one line is enough:</p>
+      <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><code class="nohighlight plain">brew install --cask mongodb-compass</code></pre></div>
+      <p class="under" style="font-size:15.5px;margin-bottom:16px">Then press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <b>Compass</b>, press <kbd>Return</kbd>.</p>
+      <span class="badge b">WAY B · FROM THE WEBSITE</span>
+      <ol class="ns sm" style="margin-top:4px">
+        <li>Go to <b class="mono" style="color:#67e8f9;font-size:13.5px">mongodb.com/try/download/compass</b>. <b>Version:</b> the one with <b>(Stable)</b>.</li>
+        <li><b>Platform:</b> <b>arm64 (Apple silicon)</b> for M1, M2, M3… or <b>x64 (Intel)</b> for an old Mac.</li>
+        <li><b>Package:</b> <b>dmg</b>.</li>
+        <li><b>Download</b>, then double-click the file and <b>drag the Compass icon onto the Applications folder</b>.</li>
+        <li>Open Compass. If macOS asks "Are you sure you want to open it?", click <b>Open</b>.</li>
+      </ol>
+    </div>
+    <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>mongodb.com/try/download/compass</span><em>🔍</em></div><div class="im"><img src="assets/img/dl-compass-mac.webp" width="900" height="765" alt="The page also has a MongoDB Shell box. Use the one called Compass."><span class="bx" style="left:14.77%;top:15.04%;width:70.11%;height:17.00%"><b>1</b></span><span class="bx" style="left:14.77%;top:35.43%;width:70.11%;height:16.80%"><b>2</b></span><span class="bx" style="left:14.77%;top:55.82%;width:70.11%;height:16.80%"><b>3</b></span><span class="bx" style="left:14.77%;top:79.35%;width:28.11%;height:11.11%"><b>4</b></span></div><figcaption>The page also has a MongoDB Shell box. Use the one called Compass.</figcaption></figure>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect" data-part="3" data-label="Part 3 · 🔌 Connect">
+<div class="toprow"><span class="kicker">🪟 🍎 Both</span><span class="tag min">same on Windows and Mac</span><span class="tag try">🔍 click a picture</span></div>
+  <h2>Open Compass and connect</h2>
+  <div class="split" style="grid-template-columns:.92fr 1.08fr;gap:20px">
+    <div>
+      <p class="stepcap"><span class="no">1</span>First time only: click Start</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Compass</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-start.webp" width="1300" height="711" alt="MongoDB Compass"><span class="bx p-r" style="left:41.57%;top:77.16%;width:16.86%;height:7.84%"><b>1</b></span><span class="bx p-r" style="left:0.71%;top:37.44%;width:21.94%;height:6.98%"><b>2</b></span></div></figure>
+      <ol class="ns sm" style="--from:1;margin-top:12px">
+        <li>Click the green <b>+ Add new connection</b> on the left.</li>
+        <li>The address is <b>already filled in</b>: <span class="mono">mongodb://localhost:27017</span>. Do not change it.</li>
+        <li>Give it a <b>name</b>, for example <b>My Laptop</b>.</li>
+        <li>Click <b>Save &amp; Connect</b>.</li>
+      </ol>
+    </div>
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>New Connection</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-connect.webp" width="1400" height="749" alt="New Connection"><span class="bx p-i" style="left:3.58%;top:26.40%;width:63.74%;height:17.94%"><b>3</b></span><span class="bx p-i" style="left:4.79%;top:52.06%;width:28.49%;height:5.49%"><b>4</b></span><span class="bx p-t" style="left:82.68%;top:86.03%;width:13.22%;height:8.14%"><b>5</b></span></div></figure>
+      <div class="split" style="grid-template-columns:1.25fr .75fr;gap:14px;margin-top:10px;align-items:center">
+        <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Connected!</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-connected.webp" width="1300" height="390" alt="Connected!"><span class="bx p-r" style="left:0.89%;top:23.57%;width:11.32%;height:11.04%"><b>✓</b></span></div></figure>
+        <div class="callout tip" style="font-size:15px;margin:0"><span class="lbl">🎉 It worked</span>You see <b>My Laptop</b> on the left with a small green dot, and "Connected to My Laptop".</div>
+      </div>
+    </div>
+  </div>
+  <p class="note2" style="font-size:14.5px;margin-top:12px">🏠 <b>localhost</b> means "this computer". 🚪 <b>27017</b> is the door number (port) MongoDB listens on. There is no user name or password on your own laptop.</p>
+</section>
+
+<!-- TROUBLE -->
+<section id="help" data-part="3" data-label="Part 3 · 🚑 Help">
+<div class="toprow"><span class="kicker">🚑 Help</span><span class="tag min">find your problem in the list</span></div>
+  <h2>Something went wrong? Look here</h2>
+  <div class="split" style="grid-template-columns:.62fr 1.38fr;gap:20px">
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>the most common error</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-refused.webp" width="900" height="1002" alt="the most common error"><span class="bx p-r" style="left:1.37%;top:80.37%;width:66.91%;height:18.39%"><b>!</b></span></div></figure>
+      <p class="under" style="font-size:15.5px"><b>ECONNREFUSED</b> looks scary. It only means: <b>the server is not running</b>. The kitchen is closed, so open it.</p>
+    </div>
+    <table class="ctab" style="font-size:15px">
+      <tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
+      <tr><td class="mono">connect ECONNREFUSED<br>127.0.0.1:27017</td><td>The server is off</td><td>🪟 Services → MongoDB Server → right-click → <b>Start</b><br>🍎 <span class="mono">brew services start mongodb-community</span><br>Then click <b>Connect</b> in Compass again</td></tr>
+      <tr><td>"MongoDB" is not in the Services list</td><td>The service box was not ticked</td><td>🪟 Run the <b>.msi</b> again and keep "Install MongoD as a Service" ticked</td></tr>
+      <tr><td class="mono">command not found: brew</td><td>The "Next steps" lines were skipped</td><td>🍎 Run them, then open a <b>new</b> Terminal window</td></tr>
+      <tr><td>brew talks about a <b>trusted tap</b></td><td>New Homebrew rule</td><td>🍎 <span class="mono">brew trust mongodb/brew</span>, then install again</td></tr>
+      <tr><td>I installed it but I see no window</td><td>The server has no window</td><td>That is normal. Open <b>Compass</b></td></tr>
+      <tr><td>No Compass on my computer</td><td>Its box was not ticked</td><td>Download it: <span class="mono">mongodb.com/try/download/compass</span></td></tr>
+      <tr><td>Connected, but the list is <b>empty</b></td><td>You have no data yet</td><td>That is normal! We make some on the next slides</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- PART 4 -->
+<section class="pdiv" data-part="4" data-label="Part 4 · Compass and CRUD" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">04</div>
+    <div>
+      <p class="kicker">Part 4</p>
+      <p class="big">Compass and <span class="pg">CRUD</span> ✍️</p>
+      <p class="dsub">Click around, then create, read, update and delete your own students</p>
+      <div class="pchips"><span>🗺️ The Compass screen</span><span>🆕 Create</span><span>🔍 Read</span><span>✏️ Update</span><span>🗑️ Delete</span><span>🎮 Game</span><span>🏆 Quiz</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN MAP -->
+<section data-part="4" data-label="Part 4 · The Compass screen">
+<div class="toprow"><span class="kicker">Compass · 1</span><span class="tag min">🗺️ your map</span><span class="tag try">🔍 click to enlarge</span></div>
+  <h2>The Compass screen: know these 8 places</h2>
+  <div class="split" style="grid-template-columns:1.55fr .95fr;gap:20px">
+    <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>MongoDB Compass · a real window</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-screen.webp" width="1800" height="1125" alt="MongoDB Compass · a real window"><span class="bx p-r" style="left:-0.28%;top:32.15%;width:22.62%;height:4.18%"><b>1</b></span><span class="bx p-l" style="left:22.96%;top:9.44%;width:10.31%;height:6.07%"><b>2</b></span><span class="bx p-i" style="left:27.81%;top:17.80%;width:45.66%;height:3.71%"><b>3</b></span><span class="bx p-t" style="left:84.15%;top:17.56%;width:4.25%;height:4.18%"><b>4</b></span><span class="bx p-l" style="left:22.96%;top:23.68%;width:9.33%;height:3.48%"><b>5</b></span><span class="bx p-i" style="left:23.03%;top:28.62%;width:72.47%;height:14.65%"><b>6</b></span><span class="bx p-t" style="left:88.42%;top:17.56%;width:6.49%;height:4.18%"><b>7</b></span><span class="bx p-l" style="left:82.17%;top:5.68%;width:13.40%;height:4.18%"><b>8</b></span></div></figure>
+    <ol class="ns sm">
+      <li><b>Left side:</b> your connection → databases → collections. Click one to open it.</li>
+      <li><b>Documents tab:</b> see your data. Next to it: Aggregations, Schema, Indexes, Validation.</li>
+      <li><b>Filter box:</b> type what you are looking for.</li>
+      <li><b>Find:</b> run the search. <b>Reset</b> clears it.</li>
+      <li><b>ADD DATA:</b> type a document or import a file.</li>
+      <li><b>One document</b> = one box. Move the mouse over it for <b>edit</b> and <b>delete</b> buttons.</li>
+      <li><b>Options:</b> choose fields, sort, and limit.</li>
+      <li><b>Open MongoDB shell:</b> a place to <b>type commands</b>. It is inside Compass, nothing more to install.</li>
+    </ol>
+  </div>
+  <div class="callout tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">🤝 Two ways, same result</span>Everything today can be done by <b>clicking</b> in Compass or by <b>typing</b> in its shell. We show both. Clicking is easy to start; typing is what you will use in real programs.</div>
+</section>
+
+<!-- FIRST DB -->
+<section data-part="4" data-label="Part 4 · Your first database">
+<div class="toprow"><span class="kicker">Compass · 2</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Make your first database and collection</h2>
+  <div class="split" style="grid-template-columns:1.22fr .78fr;gap:20px">
+    <div>
+      <p class="stepcap"><span class="no">1</span>Click "My Laptop", then "Create database"</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Compass · Databases</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-databases.webp" width="1300" height="496" alt="The list is empty because you have no data yet."><span class="bx p-t" style="left:75.07%;top:10.89%;width:14.68%;height:9.40%"><b>1</b></span></div><figcaption>The list is empty because you have no data yet.</figcaption></figure>
+    </div>
+    <div>
+      <p class="stepcap"><span class="no">2</span>Type two names, then Create</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Create Database</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-create-db.webp" width="1100" height="928" alt="Create Database"><span class="bx p-i" style="left:5.28%;top:26.99%;width:89.44%;height:5.61%"><b>2</b></span><span class="bx p-i" style="left:5.28%;top:44.26%;width:89.44%;height:5.61%"><b>3</b></span><span class="bx p-t" style="left:72.60%;top:82.84%;width:23.69%;height:8.49%"><b>4</b></span></div></figure>
+    </div>
+  </div>
+  <div class="g3" style="margin-top:14px;gap:14px">
+    <div class="icard pc"><h4>🗄️ Database Name</h4><p style="font-size:15.5px">Type <b>college</b>. Small letters, no spaces.</p></div>
+    <div class="icard pc"><h4>🗂️ Collection Name</h4><p style="font-size:15.5px">Type <b>students</b>. Leave the other options alone and click <b>Create Database</b>.</p></div>
+    <div class="icard pc"><h4>⌨️ The typing way</h4><p style="font-size:15.5px">Open the shell and type <span class="mono" style="color:#fcd34d">use college</span>. MongoDB creates it when you save the first document.</p></div>
+  </div>
+</section>
+
+<!-- CRUD WORDS -->
+<section data-part="4" data-label="Part 4 · What is CRUD?">
+<div class="toprow"><span class="kicker">CRUD · 1</span><span class="tag th">📖 Four letters</span></div>
+  <h2>What is CRUD? Four things you do with any data</h2>
+  <p class="lead">Think of the <b>contacts</b> on your phone. You already do CRUD every day.</p>
+  <div class="crud">
+    <div style="--cc:#34d399"><div class="L">C</div><h4>Create</h4><p>📱 <b>Save</b> a new contact</p><small>SQL word</small><p class="m">INSERT</p><small>MongoDB</small><p class="m">insertOne()<br>insertMany()</p><small>In Compass</small><p><b>ADD DATA</b> button</p></div>
+    <div style="--cc:#60a5fa"><div class="L">R</div><h4>Read</h4><p>📱 <b>Search</b> for a contact</p><small>SQL word</small><p class="m">SELECT</p><small>MongoDB</small><p class="m">find()<br>findOne()</p><small>In Compass</small><p>Filter box, then <b>Find</b></p></div>
+    <div style="--cc:#fbbf24"><div class="L">U</div><h4>Update</h4><p>📱 <b>Change</b> a phone number</p><small>SQL word</small><p class="m">UPDATE</p><small>MongoDB</small><p class="m">updateOne()<br>updateMany()</p><small>In Compass</small><p><b>Pencil</b> button ✏️</p></div>
+    <div style="--cc:#fb7185"><div class="L">D</div><h4>Delete</h4><p>📱 <b>Remove</b> a contact</p><small>SQL word</small><p class="m">DELETE</p><small>MongoDB</small><p class="m">deleteOne()<br>deleteMany()</p><small>In Compass</small><p><b>Bin</b> button 🗑️</p></div>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <div class="icard pc"><h4>🔤 How to read a command</h4><p class="mono" style="font-size:18px;color:#fcd34d;margin:4px 0">db.students.find( … )</p><p style="font-size:15.5px"><b>db</b> = the database I am in &nbsp;·&nbsp; <b>students</b> = the collection &nbsp;·&nbsp; <b>find</b> = what to do</p></div>
+    <div class="callout tip" style="font-size:16px;margin:0"><span class="lbl">💡 One or Many</span><b>…One</b> touches one document, <b>…Many</b> touches all that match. The name tells you.</div>
+  </div>
+</section>
+
+<!-- SHELL -->
+<section data-part="4" data-label="Part 4 · The shell inside Compass">
+<div class="toprow"><span class="kicker">⌨️ Typing</span><span class="tag min">nothing more to install</span></div>
+  <h2>The shell inside Compass</h2>
+  <div class="split" style="grid-template-columns:1.3fr .7fr;gap:22px">
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Compass · mongosh tab</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-shell.webp" width="1400" height="662" alt="Click &quot;Open MongoDB shell&quot; at the top right. A real result from later today: your list is still empty now."></div><figcaption>Click "Open MongoDB shell" at the top right. A real result from later today: your list is still empty now.</figcaption></figure>
+      <div class="callout tip" style="font-size:16px;margin-top:14px"><span class="lbl">🪟 🍎 Same for everyone</span>Because the shell is inside Compass, Windows and Mac students type exactly the same thing and see the same answer.</div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>👣 Always start with these two</h4><p style="font-size:16px;line-height:1.7"><span class="mono" style="color:#fcd34d">use college</span><br>go into the database<br><span class="mono" style="color:#fcd34d">show collections</span><br>see what is inside</p></div>
+      <div class="icard pc" style="margin-top:12px"><h4>🆘 Good to know</h4><p style="font-size:15.5px;line-height:1.65"><kbd>↑</kbd> brings back your last command<br><b>Nothing happens</b> after Enter? A <span class="mono">)</span> or <span class="mono">}</span> is missing. Add it and press Enter again<br><span class="mono">cls</span> clears the screen</p></div>
+      <div class="callout warn mt1" style="font-size:15px;margin-top:12px"><span class="lbl">🕵️ Empty answer?</span>You are probably in the wrong database. Type <span class="mono">use college</span> again.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE ONE -->
+<section data-part="4" data-label="Part 4 · Create one">
+<div class="toprow"><span class="kicker" style="color:#34d399">C = Create</span><span class="tag min">add one student</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Create: add one student</h2>
+  <div class="split" style="grid-template-columns:1.12fr .88fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <div class="split" style="grid-template-columns:.9fr 1.1fr;gap:14px;margin-bottom:12px">
+        <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>the ADD DATA menu</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-add-menu.webp" width="720" height="280" alt="the ADD DATA menu"><span class="bx p-r" style="left:4.04%;top:61.07%;width:59.17%;height:26.44%"><b>1</b></span></div></figure>
+        <ol class="ns sm">
+          <li>In <b>students</b>, click <b>ADD DATA</b> → <b>Insert document</b>.</li>
+          <li><b>Delete everything</b> in the box and type Asha's document. JSON with quotes works.</li>
+          <li>Click <b>Insert</b>. She is in the list! 🎉</li>
+        </ol>
+      </div>
+      <div style="width:74%"><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Insert Document</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-insert-one.webp" width="1200" height="880" alt="Insert Document"><span class="bx p-i" style="left:3.75%;top:33.76%;width:89.66%;height:44.78%"><b>2</b></span><span class="bx p-r" style="left:82.00%;top:82.84%;width:10.75%;height:9.33%"><b>3</b></span></div></figure></div>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">Open MongoDB shell</span></div><pre><code class="language-javascript">use college
+
+db.students.insertOne({
+  name: &quot;Asha Rai&quot;,
+  age: 21,
+  city: &quot;Pokhara&quot;,
+  skills: [&quot;SQL&quot;, &quot;Python&quot;]
+})</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:13.5px">{
+  acknowledged: true,
+  insertedId: ObjectId(&#x27;6b265d5bad79f3ae24450bf9&#x27;)
+}</code></pre></div>
+      <ul class="plain mt1" style="margin-top:12px"><li><b>acknowledged: true</b> means "done, I saved it".</li><li><b>insertedId</b> is the <span class="mono">_id</span> MongoDB made for her. Yours will look different.</li></ul>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">☝️ Choose A or B</span>If you do both, you get <b>two</b> Ashas, because MongoDB gives each one a new <span class="mono">_id</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE MANY -->
+<section data-part="4" data-label="Part 4 · Create many">
+<div class="toprow"><span class="kicker" style="color:#34d399">C = Create</span><span class="tag min">add four students at once</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Create: add many students at once</h2>
+  <div class="split" style="grid-template-columns:.84fr 1.16fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Insert Document</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-insert-many.webp" width="1200" height="880" alt="Insert Document"><span class="bx p-i" style="left:3.75%;top:33.76%;width:89.66%;height:44.78%"><b>1</b></span><span class="bx p-r" style="left:82.00%;top:82.84%;width:10.75%;height:9.33%"><b>2</b></span></div></figure>
+      <p class="under" style="font-size:16px"><b>The trick:</b> put square brackets <span class="mono">[ ]</span> around them and a comma between them. It is a <b>list of documents</b>, as in Part 1.</p>
+      <div class="callout tip mt1" style="font-size:15.5px;margin-top:12px"><span class="lbl">👀 Look closely</span>Deepak has an <b>email</b> but no <b>skills</b>. MongoDB does not complain. In SQL you would need a new column first.</div>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">insertMany</span></div><pre><code class="language-javascript" style="font-size:12.3px">db.students.insertMany([
+  { name: &quot;Bikash Thapa&quot;, age: 23, city: &quot;Kathmandu&quot;, skills: [&quot;Java&quot;] },
+  { name: &quot;Chandni Gurung&quot;, age: 20, city: &quot;Pokhara&quot;, skills: [&quot;SQL&quot;] },
+  { name: &quot;Deepak Karki&quot;, age: 25, city: &quot;Butwal&quot;, email: &quot;deepak@example.com&quot; },
+  { name: &quot;Elina Shrestha&quot;, age: 22, city: &quot;Kathmandu&quot;, skills: [&quot;Python&quot;, &quot;Excel&quot;] }
+])</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:12.5px">{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;6b265d5bad79f3ae24450bfa&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;6b265d5bad79f3ae24450bfb&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;6b265d5bad79f3ae24450bfc&#x27;),
+    &#x27;3&#x27;: ObjectId(&#x27;6b265d5bad79f3ae24450bfd&#x27;)
+  }
+}</code></pre></div>
+      <div class="split" style="grid-template-columns:1.3fr .7fr;gap:10px;align-items:stretch;margin-top:10px">
+        <div class="sqlwin sm" style="margin:0"><div class="bar"><i></i><i></i><i></i><span class="mg">how many now?</span></div><pre><code class="language-javascript">db.students.countDocuments()</code></pre></div>
+        <div class="sqlwin res out" style="margin:0"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:18px">5</code></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWS -->
+<section data-part="4" data-label="Part 4 · Three ways to look" class="nosteps">
+<div class="toprow"><span class="kicker" style="color:#60a5fa">R = Read</span><span class="tag try">👆 click the buttons</span></div>
+  <h2>Read: look at your data in three ways</h2>
+  <div class="split" style="grid-template-columns:1.5fr .5fr;gap:20px">
+    <div class="tgl">
+      <div class="btns"><button class="on">☰ List view</button><button>{ } JSON view</button><button>▦ Table view</button></div>
+      <div class="pane on"><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>students · List view</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-view-list.webp" width="1400" height="819" alt="students · List view"></div></figure></div>
+      <div class="pane"><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>students · JSON view</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-view-json.webp" width="1400" height="819" alt="students · JSON view"></div></figure></div>
+      <div class="pane"><figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>students · Table view</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-view-table.webp" width="1400" height="581" alt="students · Table view"></div></figure></div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>Where?</h4><p style="font-size:15.5px">Three small buttons at the <b>top right</b> of the list. The data is the same, only the look changes.</p></div>
+      <div class="icard pc" style="margin-top:12px"><h4>Which one?</h4><p style="font-size:15.5px"><b>List</b>: easy to edit.<br><b>JSON</b>: easy to copy.<br><b>Table</b>: feels like SQL. Look at the empty cells for Deepak's skills.</p></div>
+      <div class="callout tip mt1" style="font-size:15px;margin-top:12px"><span class="lbl">⌨️ In the shell</span><span class="mono" style="color:#fcd34d">db.students.find()</span><br>shows all documents.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section data-part="4" data-label="Part 4 · Find">
+<div class="toprow"><span class="kicker" style="color:#60a5fa">R = Read</span><span class="tag min">find only what you need</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Read: find the students from Pokhara</h2>
+  <div class="split" style="grid-template-columns:1.2fr .8fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>students · filtered</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-filter.webp" width="1400" height="576" alt="students · filtered"><span class="bx p-i" style="left:7.38%;top:20.00%;width:58.57%;height:7.25%"><b>1</b></span><span class="bx p-t" style="left:79.66%;top:19.54%;width:5.44%;height:8.16%"><b>2</b></span><span class="bx p-b" style="left:63.52%;top:31.70%;width:5.51%;height:6.33%"><b>3</b></span></div></figure>
+      <ol class="ns sm" style="margin-top:12px">
+        <li>Type <span class="mono" style="color:#fcd34d">{ city: "Pokhara" }</span> in the filter box.</li>
+        <li>Click <b>Find</b>, or press <kbd>Enter</kbd>.</li>
+        <li>Two documents match. Click <b>Reset</b> to see everyone again.</li>
+      </ol>
+      <div class="callout tip mt1" style="font-size:15.5px"><span class="lbl">🧠 How to think</span>The filter is an <b>example</b> of what you want: "show me documents that have city Pokhara". In SQL: <span class="mono">WHERE city = 'Pokhara'</span>.</div>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">find</span></div><pre><code class="language-javascript">db.students.find({ city: &quot;Pokhara&quot; })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:13.5px">[
+  {
+    _id: ObjectId(&#x27;6b265d5bad79f3ae24450bf9&#x27;),
+    name: &#x27;Asha Rai&#x27;,
+    age: 21,
+    city: &#x27;Pokhara&#x27;,
+    skills: [ &#x27;SQL&#x27;, &#x27;Python&#x27; ]
+  },
+  {
+    _id: ObjectId(&#x27;6b265d5bad79f3ae24450bfb&#x27;),
+    name: &#x27;Chandni Gurung&#x27;,
+    age: 20,
+    city: &#x27;Pokhara&#x27;,
+    skills: [ &#x27;SQL&#x27; ]
+  }
+]</code></pre></div>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">🔠 Capital letters matter</span><span class="mono">"pokhara"</span> finds nothing, because it is saved as <span class="mono">"Pokhara"</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL WORDS -->
+<section data-part="4" data-label="Part 4 · Bigger, smaller, and">
+<div class="toprow"><span class="kicker" style="color:#60a5fa">R = Read</span><span class="tag min">type these in the filter box</span><span class="tag labtag">🧪 try each one</span></div>
+  <h2>Read: six questions you can ask now</h2>
+  <table class="ctab" style="font-size:16.5px">
+    <tr><th>I want…</th><th>Type this filter</th><th>Real answer</th><th>In SQL</th></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">students aged 22</td><td class="mono" style="font-size:16px;color:#fcd34d">{ age: 22 }</td><td>Elina</td><td class="mono">age = 22</td></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">older than 22</td><td class="mono" style="font-size:16px;color:#fcd34d">{ age: { $gt: 22 } }</td><td>Bikash (23), Deepak (25)</td><td class="mono">age &gt; 22</td></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">from Kathmandu <b>and</b> younger than 23</td><td class="mono" style="font-size:16px;color:#fcd34d">{ city: "Kathmandu", age: { $lt: 23 } }</td><td>Elina</td><td class="mono">city = … AND age &lt; 23</td></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">from Pokhara <b>or</b> Butwal</td><td class="mono" style="font-size:16px;color:#fcd34d">{ city: { $in: ["Pokhara", "Butwal"] } }</td><td>Asha, Chandni, Deepak</td><td class="mono">city IN (…)</td></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">who know SQL</td><td class="mono" style="font-size:16px;color:#fcd34d">{ skills: "SQL" }</td><td>Asha, Chandni</td><td>needs a JOIN</td></tr>
+    <tr><td style="font-family:var(--sans);white-space:normal;font-size:16px">with no skills saved</td><td class="mono" style="font-size:16px;color:#fcd34d">{ skills: { $exists: false } }</td><td>Deepak</td><td class="mono">IS NULL</td></tr>
+  </table>
+  <div class="split" style="grid-template-columns:1.25fr .75fr;gap:18px;margin-top:18px">
+    <div class="icard pc"><h4>💲 The small words with a dollar sign</h4><p style="font-size:16px;line-height:1.75"><span class="mono" style="color:#fcd34d">$gt</span> greater than &nbsp;·&nbsp; <span class="mono" style="color:#fcd34d">$gte</span> greater than or equal &nbsp;·&nbsp; <span class="mono" style="color:#fcd34d">$lt</span> less than &nbsp;·&nbsp; <span class="mono" style="color:#fcd34d">$lte</span> less than or equal &nbsp;·&nbsp; <span class="mono" style="color:#fcd34d">$ne</span> not equal &nbsp;·&nbsp; <span class="mono" style="color:#fcd34d">$in</span> one of these</p></div>
+    <div class="callout tip" style="font-size:16px;margin:0"><span class="lbl">➕ The comma means AND</span>Two facts in one filter: <b>both</b> must be true.</div>
+  </div>
+</section>
+
+<!-- OPTIONS -->
+<section data-part="4" data-label="Part 4 · Choose, sort, limit">
+<div class="toprow"><span class="kicker" style="color:#60a5fa">R = Read</span><span class="tag min">the Options button</span></div>
+  <h2>Read: show the 3 oldest students, name and age only</h2>
+  <div class="split" style="grid-template-columns:1.2fr .8fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>students · Options open</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-options.webp" width="1400" height="605" alt="students · Options open"><span class="bx p-i" style="left:2.75%;top:11.62%;width:89.96%;height:7.77%"><b>1</b></span><span class="bx p-i" style="left:2.75%;top:19.48%;width:64.90%;height:7.77%"><b>2</b></span><span class="bx p-i" style="left:72.45%;top:27.34%;width:20.26%;height:7.77%"><b>3</b></span><span class="bx p-t" style="left:79.66%;top:3.76%;width:5.44%;height:7.77%"><b>4</b></span></div></figure>
+      <p class="under" style="font-size:15.5px">Click <b>Options</b> first, then these boxes appear.</p>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <div class="sqlwin sm wrapcode"><div class="bar"><i></i><i></i><i></i><span class="mg">find + sort + limit</span></div><pre><code class="language-javascript">db.students.find({}, { _id: 0, name: 1, age: 1 })
+  .sort({ age: -1 })
+  .limit(3)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:13.5px">[
+  { name: &#x27;Deepak Karki&#x27;, age: 25 },
+  { name: &#x27;Bikash Thapa&#x27;, age: 23 },
+  { name: &#x27;Elina Shrestha&#x27;, age: 22 }
+]</code></pre></div>
+    </div>
+  </div>
+  <table class="ctab" style="font-size:16px;margin-top:14px">
+    <tr><th>Box</th><th>What we typed</th><th>Meaning</th><th>In SQL</th></tr>
+    <tr><td>1 Project</td><td class="mono" style="color:#fcd34d;font-size:15px">{ name: 1, age: 1, _id: 0 }</td><td><b>1</b> = show it, <b>0</b> = hide it</td><td class="mono">SELECT name, age</td></tr>
+    <tr><td>2 Sort</td><td class="mono" style="color:#fcd34d;font-size:15px">{ age: -1 }</td><td><b>-1</b> = biggest first, <b>1</b> = smallest first</td><td class="mono">ORDER BY age DESC</td></tr>
+    <tr><td>3 Limit</td><td class="mono" style="color:#fcd34d;font-size:15px">3</td><td>only the first three</td><td class="mono">LIMIT 3</td></tr>
+  </table>
+</section>
+
+<!-- UPDATE -->
+<section data-part="4" data-label="Part 4 · Update">
+<div class="toprow"><span class="kicker" style="color:#fbbf24">U = Update</span><span class="tag min">Asha had a birthday 🎂</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Update: change Asha's age from 21 to 22</h2>
+  <div class="split" style="grid-template-columns:1.08fr .92fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>move the mouse over a document</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-hover.webp" width="1400" height="256" alt="Four buttons appear: edit, copy, clone, delete."><span class="bx p-l" style="left:78.79%;top:39.81%;width:3.54%;height:15.25%"><b>1</b></span></div><figcaption>Four buttons appear: edit, copy, clone, delete.</figcaption></figure>
+      <div style="height:10px"></div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>editing</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-edit.webp" width="1400" height="256" alt="editing"><span class="bx p-t" style="left:86.71%;top:73.31%;width:6.76%;height:15.25%"><b>2</b></span></div></figure>
+      <p class="under" style="font-size:15.5px"><span style="color:#fb7185;font-weight:800">❶</span> Click the <b>pencil</b>, click on <b>21</b>, type <b>22</b>. <span style="color:#fb7185;font-weight:800">❷</span> Click <b>UPDATE</b>. Until you click it, <b>nothing is saved</b>.</p>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">updateOne( who, what )</span></div><pre><code class="language-javascript">db.students.updateOne(
+  { name: "Asha Rai" },     // who?
+  { $set: { age: 22 } }     // what to change
+)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:13px">{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}</code></pre></div>
+      <p class="under" style="font-size:15.5px"><b>matchedCount: 1</b> = found one. <b>modifiedCount: 1</b> = changed one.</p>
+      <table class="ctab" style="font-size:14.5px;margin-top:10px">
+        <tr><td>$set</td><td>change a field, or add a new one</td></tr>
+        <tr><td>$push</td><td>add to a list: <span class="mono" style="color:#fcd34d">{ $push: { skills: "MongoDB" } }</span></td></tr>
+        <tr><td>updateMany</td><td>change <b>all</b> that match: <span class="mono" style="color:#fcd34d">{ city: "Kathmandu" }</span> changed 2</td></tr>
+      </table>
+      <div class="callout warn mt1" style="font-size:14.5px"><span class="lbl">🔎 matchedCount: 0?</span>Nobody matched your filter. Check the spelling. MongoDB gives <b>no error</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DELETE -->
+<section data-part="4" data-label="Part 4 · Delete">
+<div class="toprow"><span class="kicker" style="color:#fb7185">D = Delete</span><span class="tag min">Deepak left the college</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Delete: remove one student</h2>
+  <div class="split" style="grid-template-columns:1.12fr .88fr;gap:22px">
+    <div>
+      <span class="badge a">WAY A · CLICK IN COMPASS</span>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>after you click the bin button</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-delete.webp" width="1400" height="383" alt="after you click the bin button"><span class="bx p-t" style="left:87.01%;top:63.17%;width:6.45%;height:10.20%"><b>2</b></span></div></figure>
+      <ol class="ns sm" style="margin-top:14px">
+        <li>Move the mouse over Deepak and click the <b>bin</b> 🗑️.</li>
+        <li>The box turns red and asks again. Click <b>DELETE</b>.</li>
+        <li>Changed your mind? Click <b>CANCEL</b>.</li>
+      </ol>
+      <div class="callout danger mt1" style="font-size:16.5px;margin-top:14px"><span class="lbl">🚨 There is no undo</span><span class="mono">deleteMany({})</span> with an <b>empty</b> filter deletes <b>every document</b>. MongoDB has no recycle bin.</div>
+    </div>
+    <div>
+      <span class="badge b">WAY B · TYPE IN THE SHELL</span>
+      <p class="h3s" style="margin:0 0 4px">① First check who matches</p>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">count first</span></div><pre><code class="language-javascript">db.students.countDocuments({ name: &quot;Deepak Karki&quot; })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:14px">1</code></pre></div>
+      <p class="h3s" style="margin:12px 0 4px">② Then delete</p>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">deleteOne</span></div><pre><code class="language-javascript">db.students.deleteOne({ name: &quot;Deepak Karki&quot; })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:14px">{ acknowledged: true, deletedCount: 1 }</code></pre></div>
+      <p class="h3s" style="margin:12px 0 4px">③ How many are left?</p>
+      <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">count again</span></div><pre><code class="language-javascript">db.students.countDocuments()</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:14px">4</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section data-part="4" data-label="Part 4 · 🎮 C, R, U or D?" class="nosteps">
+<div class="toprow"><span class="kicker">🎮 Game</span><span class="tag try">👆 click a letter</span><span class="scorebig" style="margin-left:auto">Score: <b data-sgscore>0 / 8</b></span></div>
+  <h2>C, R, U or D? Things you do on your phone</h2>
+  <div class="sg">
+    <div class="it" data-ans="c"><p class="q">1 · You post a new photo on Instagram</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Create.</b> insertOne(): a new document appears.</p></div>
+    <div class="it" data-ans="r"><p class="q">2 · You search "momo near me"</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Read.</b> find(): you only look, nothing changes.</p></div>
+    <div class="it" data-ans="u"><p class="q">3 · You change your WhatsApp "About" text</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Update.</b> updateOne() with $set.</p></div>
+    <div class="it" data-ans="d"><p class="q">4 · You remove a contact from your phone</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Delete.</b> deleteOne(): that contact is gone.</p></div>
+    <div class="it" data-ans="r"><p class="q">5 · You open your bank app to see the balance</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Read.</b> Looking does not change the money, sadly 😄</p></div>
+    <div class="it" data-ans="u"><p class="q">6 · You give a driver 5 stars on a finished ride</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Update.</b> The ride already exists; $set adds a rating field to it.</p></div>
+    <div class="it" data-ans="c"><p class="q">7 · The office uploads 60 new students from a list</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Create.</b> insertMany(): many at once.</p></div>
+    <div class="it" data-ans="d"><p class="q">8 · You empty your spam folder</p><div class="ch"><button data-v="c">C</button><button data-v="r">R</button><button data-v="u">U</button><button data-v="d">D</button></div><p class="why"><b>Delete.</b> deleteMany({ folder: "spam" }). Never with an empty filter!</p></div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section data-part="lab" data-label="🧪 Practice">
+<div class="toprow"><span class="kicker">Your turn</span><span class="tag labtag">🧪 Practice</span><span class="tag min">try first, then press → for each answer</span></div>
+  <h2>Six small tasks on your students</h2>
+  <div class="ansgrid p6">
+    <div class="ans"><h5>1 · Add <b>Farhan Ansari</b>, 24, from Birgunj, skill: Excel</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.insertOne({ name: &quot;Farhan Ansari&quot;, age: 24, city: &quot;Birgunj&quot;, skills: [&quot;Excel&quot;] })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">{
+  acknowledged: true,
+  insertedId: ObjectId(&#x27;6b265d5bad79f3ae24450bfe&#x27;)
+}</code></pre></div></div>
+    <div class="ans"><h5>2 · Who knows <b>Excel</b>? Show name and city only</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.find({ skills: &quot;Excel&quot; }, { _id: 0, name: 1, city: 1 })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">[
+  { name: &#x27;Elina Shrestha&#x27;, city: &#x27;Kathmandu&#x27; },
+  { name: &#x27;Farhan Ansari&#x27;, city: &#x27;Birgunj&#x27; }
+]</code></pre></div></div>
+    <div class="ans"><h5>3 · Students aged <b>22 or more</b>, youngest first</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.find({ age: { $gte: 22 } }, { _id: 0, name: 1, age: 1 }).sort({ age: 1 })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">[
+  { name: &#x27;Asha Rai&#x27;, age: 22 },
+  { name: &#x27;Elina Shrestha&#x27;, age: 22 },
+  { name: &#x27;Bikash Thapa&#x27;, age: 23 },
+  { name: &#x27;Farhan Ansari&#x27;, age: 24 }
+]</code></pre></div></div>
+    <div class="ans"><h5>4 · <b>Chandni</b> moved to Dharan. Change her city</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.updateOne({ name: &quot;Chandni Gurung&quot; }, { $set: { city: &quot;Dharan&quot; } })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">{ acknowledged: true, insertedId: null, matchedCount: 1, modifiedCount: 1, upsertedCount: 0 }</code></pre></div></div>
+    <div class="ans"><h5>5 · Delete <b>Farhan</b> again</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.deleteOne({ name: &quot;Farhan Ansari&quot; })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">{ acknowledged: true, deletedCount: 1 }</code></pre></div></div>
+    <div class="ans"><h5>6 · How many students are left?</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.students.countDocuments()</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">4</code></pre></div></div>
+  </div>
+  <p class="note2" style="font-size:14.5px;margin-top:12px">🏆 Extra: make a new collection called <span class="mono">movies</span>. Add three films you like, each with a title, a year and a <b>list of actors</b>. Then find the ones made after 2015.</p>
+</section>
+
+<!-- FINAL QUIZ -->
+<section data-part="lab" data-label="🏆 Final quiz" class="nosteps">
+<div class="toprow"><span class="kicker">🏆 Final quiz</span><span class="tag try">🎯 click an answer</span><span class="tag min">score: <b data-score>0 / 8</b></span></div>
+  <h2>Eight questions: did it stick?</h2>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="2"><p class="qn">Question 1 of 8</p><p class="qt">A MongoDB <b>collection</b> is like a SQL…</p><div class="opts"><button><i>A</i>row</button><button><i>B</i>column</button><button><i>C</i>table</button><button><i>D</i>password</button></div><p class="why"><b>C.</b> Collection = table, document = row, field = column.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 2 of 8</p><p class="qt">Compass says <span class="mono">ECONNREFUSED</span>. What do you do first?</p><div class="opts"><button><i>A</i>Start the MongoDB server</button><button><i>B</i>Buy a new laptop</button><button><i>C</i>Delete Compass</button><button><i>D</i>Change the port</button></div><p class="why"><b>A.</b> The kitchen is closed. Windows: Services. Mac: brew services start mongodb-community.</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 3 of 8</p><p class="qt">Which letter of CRUD is <span class="mono">find()</span>?</p><div class="opts"><button><i>A</i>C</button><button><i>B</i>D</button><button><i>C</i>U</button><button><i>D</i>R</button></div><p class="why"><b>D.</b> Read. It is the SELECT of MongoDB.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 4 of 8</p><p class="qt">Find students <b>older than 20</b>:</p><div class="opts"><button><i>A</i>{ age &gt; 20 }</button><button><i>B</i>{ age: { $gt: 20 } }</button><button><i>C</i>{ age: "&gt;20" }</button><button><i>D</i>{ $age: 20 }</button></div><p class="why"><b>B.</b> $gt means greater than, and it goes in its own { }.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 5 of 8</p><p class="qt">You save a student without an <span class="mono">_id</span>. What happens?</p><div class="opts"><button><i>A</i>An error</button><button><i>B</i>The student is not saved</button><button><i>C</i>MongoDB makes one</button><button><i>D</i>_id becomes 0</button></div><p class="why"><b>C.</b> It creates an ObjectId for you.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 6 of 8</p><p class="qt">What does <span class="mono">deleteMany({})</span> do?</p><div class="opts"><button><i>A</i>Nothing, the filter is empty</button><button><i>B</i>Deletes every document in the collection</button><button><i>C</i>Deletes one document</button><button><i>D</i>Asks you first</button></div><p class="why"><b>B.</b> An empty filter matches everything, and there is no undo.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 7 of 8</p><p class="qt">updateOne answers <span class="mono">matchedCount: 0</span>. Why?</p><div class="opts"><button><i>A</i>No document matched the filter</button><button><i>B</i>The update worked</button><button><i>C</i>The server is off</button><button><i>D</i>You need updateMany</button></div><p class="why"><b>A.</b> Check the spelling and the capital letters.</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 8 of 8</p><p class="qt">Deepak has an email, Asha has none. In MongoDB this is…</p><div class="opts"><button><i>A</i>an error</button><button><i>B</i>only possible after ALTER TABLE</button><button><i>C</i>bad JSON</button><button><i>D</i>completely fine</button></div><p class="why"><b>D.</b> Documents in one collection can have different fields.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section data-part="lab" data-label="📌 One-slide summary" class="nosteps">
+<div class="toprow"><span class="kicker">Take-away</span><span class="tag th">📌 keep this slide</span></div>
+  <h2>Everything from today on one slide</h2>
+  <div class="split" style="grid-template-columns:1.12fr .88fr;gap:22px">
+    <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span class="mg">CRUD in MongoDB</span></div><pre><code class="language-javascript">use college                        // go into the database
+
+// C = Create
+db.students.insertOne({ name: "Asha Rai", age: 21 })
+db.students.insertMany([ { name: "A" }, { name: "B" } ])
+
+// R = Read
+db.students.find()                          // all
+db.students.find({ city: "Pokhara" })       // some
+db.students.find({ age: { $gt: 22 } })
+  .sort({ age: -1 }).limit(3)
+db.students.countDocuments()
+
+// U = Update
+db.students.updateOne({ name: "Asha Rai" },
+                      { $set: { age: 22 } })
+
+// D = Delete
+db.students.deleteOne({ name: "Asha Rai" })</code></pre></div>
+    <div>
+      <div class="icard pc"><h4>🧠 Remember</h4><ul class="chk" style="margin-top:4px"><li><b>JSON</b>: names in "double quotes", <span class="mono">{ }</span> = one thing, <span class="mono">[ ]</span> = a list</li><li><b>BSON</b>: JSON packed for the computer</li><li>Database → <b>collection</b> → <b>document</b> → field</li><li>The <b>server</b> must be running before Compass can connect</li><li>Count before you delete: <b>no undo</b></li></ul></div>
+      <a class="jump" href="class2.html" style="margin-top:14px"><b>📚 Class 2 →</b>SQL vs NoSQL, importing 100,000 food orders, reports and speed</a>
+      <p class="big" style="font-size:38px;font-family:var(--display);font-weight:800;margin:18px 0 4px">Thank you! <span class="grad mg">Dhanyabad</span> 🍃</p>
+      <p style="font-size:16px;color:var(--ink-dim)">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em></p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">MongoDB · Class 1 · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/steps.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+<script src="assets/mongo.js"></script>
+</body>
+</html>

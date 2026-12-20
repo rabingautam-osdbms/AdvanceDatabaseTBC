@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — MongoDB with real data · Class 2</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+<link rel="stylesheet" href="assets/er.css">
+<link rel="stylesheet" href="assets/day3.css">
+<link rel="stylesheet" href="assets/nov18.css">
+<link rel="stylesheet" href="assets/extra.css">
+<link rel="stylesheet" href="assets/mongo.css">
+<style>
+/* question / answer pieces shared with the PostgreSQL deck */
+.reveal .qa { display: flex; gap: 12px; align-items: baseline; background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.32); border-left: 4px solid #60a5fa; border-radius: 10px; padding: 6px 14px; margin: 0 0 10px; }
+.reveal .qa .ql { font: 800 11.5px var(--sans); letter-spacing: .07em; color: #93c5fd; text-transform: uppercase; white-space: nowrap; }
+.reveal .qa p { margin: 0; font-size: 15px; line-height: 1.42; color: var(--ink); }
+.reveal .qa p b { color: #fcd34d; }
+.reveal .qa .qw { font: 700 12.5px var(--sans); color: #c4b5fd; margin-right: 8px; white-space: nowrap; }
+.reveal .alab { font: 800 11.5px var(--sans); letter-spacing: .07em; color: #86efac; text-transform: uppercase; margin: 8px 0 5px; }
+.reveal ol.how { list-style: none; counter-reset: hw; margin: 0; padding: 0; }
+.reveal ol.how li { counter-increment: hw; position: relative; padding-left: 26px; margin: 0 0 4px; font-size: 13px; line-height: 1.38; color: var(--ink-dim); }
+.reveal ol.how li::before { content: counter(hw); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--pc) 25%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent); color: var(--ink); font: 700 10.5px/17px var(--sans); text-align: center; }
+.reveal ol.how li b { color: var(--ink); }
+.reveal ol.how .k { font: 700 12px var(--mono); color: #fcd34d; }
+.reveal table.ctab.tight td { padding: 4px 8px; font-size: 13.5px; line-height: 1.32; }
+.reveal table.ctab td.yes { color: #6ee7b7; }
+.reveal table.ctab td.ex { color: var(--ink-faint); font-size: 12.5px; }
+.reveal ul.plain { list-style: none; margin: 0; padding: 0; }
+.reveal ul.plain li { font-size: 15px; line-height: 1.45; color: var(--ink-dim); margin: 0 0 7px; padding-left: 24px; position: relative; }
+.reveal ul.plain li::before { content: "▸"; position: absolute; left: 4px; color: var(--pc); }
+.reveal ul.plain li b { color: var(--ink); }
+.reveal .ansgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .ans .why2 { font: 500 11.5px/1.4 var(--sans); color: var(--ink-dim); margin: 5px 0 0; }
+.reveal .ans .why2 b { color: #86efac; }
+.reveal .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.reveal .faq > div { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 9px 13px; }
+.reveal .faq h4 { font: 700 15px var(--display); color: var(--ink); margin: 0 0 4px; text-transform: none; letter-spacing: 0; }
+.reveal .faq p { font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); margin: 0; }
+.reveal .faq p b { color: #86efac; }
+.reveal .quiz .qt { font-size: 25px; }
+.reveal .quiz .opts button { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section data-label="Welcome" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(0,237,100,.13), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases · NoSQL · Class 2</p>
+      <h1>MongoDB<br><span class="grad mg">with real data.</span></h1>
+      <p class="sub">You know JSON, Compass and CRUD from <b>Class 1</b>. Now we compare MongoDB with <b>MySQL and PostgreSQL</b>, load <b>100,000 food-delivery orders</b> from a CSV file, and ask them real questions. Games and quizzes along the way.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>🍃 <b>MongoDB</b> 9.0</span><span>🧭 <b>Compass</b> + mongosh</span><span>▶ every query here was run</span></div>
+    </div>
+    <div class="hero-art">
+      <svg class="ersvg" viewBox="0 0 500 520" role="img" aria-label="A table row turning into a MongoDB document">
+        <defs><radialGradient id="mgg"><stop offset="0" stop-color="#00ed64" stop-opacity=".18"/><stop offset="1" stop-color="#00ed64" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="250" cy="260" r="235" fill="url(#mgg)"/>
+        <rect x="40" y="40" width="190" height="120" rx="12" fill="#101a4a" stroke="#60a5fa" stroke-width="2"/>
+        <text class="te" x="135" y="62" text-anchor="middle" dominant-baseline="central" style="fill:#93c5fd;font-size:15px">SQL · 3 tables</text>
+        <g style="font-family:var(--mono);font-size:10.5px;fill:#c7d2fe">
+          <text x="54" y="88">orders │ 100001 │ Dharan</text>
+          <text x="54" y="108">items  │ 100001 │ Bara</text>
+          <text x="54" y="128">items  │ 100001 │ Yomari</text>
+          <text x="54" y="148">rest.  │ R15    │ Dabali Bhoj</text>
+        </g>
+        <path d="M150,170 C170,230 230,230 250,250" stroke="#00ed64" stroke-width="2.5" stroke-dasharray="6 7" class="flow-dash" fill="none"/>
+        <rect x="200" y="250" width="270" height="200" rx="14" fill="#0b1f1a" stroke="#00ed64" stroke-width="2"/>
+        <text class="te" x="335" y="274" text-anchor="middle" dominant-baseline="central" style="fill:#00ed64;font-size:15px">MongoDB · 1 document</text>
+        <g style="font-family:var(--mono);font-size:12px;fill:#d1fae5">
+          <text x="218" y="304">{ order_id: 100001,</text>
+          <text x="218" y="326">  city: "Dharan",</text>
+          <text x="218" y="348">  items: ["Bara", "Yomari"],</text>
+          <text x="218" y="370">  amount: 220,</text>
+          <text x="218" y="392">  restaurant_id: "R15",</text>
+          <text x="218" y="414">  is_veg: true }</text>
+        </g>
+        <path d="M95,330 c-30,-60 20,-120 60,-130 c10,50 -10,110 -60,130 z" fill="#00ed64" fill-opacity=".85"/>
+        <path d="M95,330 L118,250" stroke="#00684a" stroke-width="3"/>
+        <text class="mono" x="110" y="372" text-anchor="middle" style="font-size:12px;fill:#a7f3d0">humongous data</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section data-label="Roadmap">
+<div class="toprow"><span class="kicker">Today's plan</span><span class="tag min">4 parts · 5 games</span></div>
+  <h2>Where we are going today</h2>
+  <div class="split" style="grid-template-columns:1.15fr .85fr;gap:20px">
+    <ol class="flow">
+      <li><b>SQL vs NoSQL.</b> The same questions in <b>MySQL, PostgreSQL and MongoDB</b>, with real answers from all three. 🎮 <i>SQL or NoSQL?</i></li>
+      <li><b>Load real data.</b> <b>Khaja Express</b>, a made-up food-delivery app: import a 100,000-row CSV with Compass, look at it, clean it.</li>
+      <li><b>Ask questions.</b> More <span class="mono">find()</span>: dates, lists, missing values, many changes at once. 🎯 <i>Guess the count</i> · 🧠 <i>Quiz</i></li>
+      <li><b>Reports and speed.</b> GROUP BY and JOIN the MongoDB way, and indexes. 📊 <i>Class poll</i> · 🎉 <i>Myth or fact</i> · 🏆 <i>Final quiz</i></li>
+    </ol>
+    <div>
+      <div class="callout tip" style="font-size:15.5px;margin-top:0"><span class="lbl">🔙 Start with Class 1</span>New to JSON, or MongoDB is not installed yet? Do <a href="index.html" style="color:#6ee7b7;font-weight:700">Class 1</a> first. Then make sure Compass says <b>Connected</b>.</div>
+      <div class="icard pc mt1"><h4>📂 Files in this folder</h4><p style="line-height:1.7"><span class="mono">data/orders.csv</span> 100,000 orders<br><span class="mono">data/restaurants.json</span> 48 restaurants<br><span class="mono">khaja_queries.js</span> every command of today<br><span class="mono">sql/</span> the same data for MySQL and PostgreSQL</p></div>
+      <div class="icard pc mt1"><h4>👀 On the slides</h4><p style="line-height:1.7">🍃 what you type · 🟢 real output · 🔴 a real error<br><kbd>→</kbd> next step &nbsp; <kbd>A</kbd> show all &nbsp; 🔍 click a picture to enlarge it</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pdiv" data-part="1" data-label="Part 1 · SQL vs NoSQL" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,191,36,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">01</div>
+    <div>
+      <p class="kicker">Part 1</p>
+      <p class="big">SQL <span class="pg">vs</span> NoSQL ⚖️</p>
+      <p class="dsub">MySQL and PostgreSQL against MongoDB, on the same 100,000 orders</p>
+      <div class="pchips"><span>🔁 Row vs document</span><span>📊 Big differences</span><span>🔍 Same question ×3</span><span>🧱 Schema test</span><span>🧩 Embed or join?</span><span>🎮 SQL or NoSQL?</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="1" data-label="Part 1 · Row vs document" class="nosteps">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 1</span><span class="tag try">👆 click the buttons</span></div>
+  <h2>One food order, stored two ways</h2>
+  <div class="split" style="grid-template-columns:1.25fr 0.75fr;gap:18px">
+    <div class="tgl">
+      <div class="btns"><button class="on">🐬 MySQL / PostgreSQL: tables</button><button>🍃 MongoDB: one document</button></div>
+      <div class="pane on">
+        <div class="g2" style="gap:10px">
+          <div class="sqlwin res"><div class="rtab"><b>orders</b> · 1 row</div><table class="grid sm"><tr><th>order_id</th><th>customer</th><th>city</th><th>restaurant_id</th><th>amount</th></tr><tr><td>100001</td><td>Rohan Koirala</td><td>Dharan</td><td>R15</td><td>220</td></tr></table></div>
+          <div class="sqlwin res"><div class="rtab"><b>order_items</b> · 2 rows</div><table class="grid sm"><tr><th>order_id</th><th>item</th><th>price</th></tr><tr><td>100001</td><td>Bara</td><td>120</td></tr><tr><td>100001</td><td>Yomari</td><td>100</td></tr></table></div>
+        </div>
+        <div class="sqlwin res" style="max-width:62%"><div class="rtab"><b>restaurants</b> · 1 row</div><table class="grid sm"><tr><th>restaurant_id</th><th>name</th><th>city</th></tr><tr><td>R15</td><td>Dabali Bhoj</td><td>Dharan</td></tr></table></div>
+        <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>SQL: put it back together</span></div><pre><code class="language-sql">SELECT o.order_id, o.customer, i.item, r.name
+FROM orders o
+JOIN order_items i ON i.order_id = o.order_id
+JOIN restaurants r ON r.restaurant_id = o.restaurant_id
+WHERE o.order_id = 100001;</code></pre></div>
+      </div>
+      <div class="pane">
+<div class="doc">{
+  <span class="k">order_id</span>: <span class="n">100001</span>,
+  <span class="k">customer</span>: <span class="s">'Rohan Koirala'</span>,
+  <span class="k">city</span>: <span class="s">'Dharan'</span>,
+  <span class="k">restaurant_id</span>: <span class="s">'R15'</span>,        <span class="c">← points to the restaurants collection</span>
+  <span class="k">restaurant</span>: <span class="s">'Dabali Bhoj'</span>,    <span class="c">← a copy of the name, for fast reading</span>
+  <span class="hl"><span class="k">items</span>: [ <span class="s">'Bara'</span>, <span class="s">'Yomari'</span> ]</span>,   <span class="c">← the items live INSIDE the order</span>
+  <span class="k">amount</span>: <span class="n">220</span>
+}</div>
+        <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh: one read, no JOIN</span></div><pre><code class="language-javascript">db.orders.findOne({ order_id: 100001 })</code></pre></div>
+      </div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>🧠 The big idea</h4><p><b>SQL</b> splits data into many small tables so nothing is stored twice, then joins them back when you read.</p><p><b>MongoDB</b> stores data <b>the way your app reads it</b>: everything an order screen needs is in one document.</p></div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">⚖️ The trade-off</span>One read is fast and simple, but copied data (like the restaurant name) must be updated in more places if it changes.</div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🗣️ Ask the class</span>Your phone's food app shows one order. How many SQL tables does that screen need? How many MongoDB documents?</div>
+    </div>
+  </div>
+</section>
+
+<section data-part="1" data-label="Part 1 · SQL vs NoSQL">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 2</span><span class="tag th">📖 Theory</span></div>
+  <h2>The big differences</h2>
+  <table class="ctab tight">
+    <tr><th></th><th>🐬 🐘 SQL: MySQL, PostgreSQL</th><th>🍃 NoSQL: MongoDB</th></tr>
+    <tr><td><b>Stores data as</b></td><td>Rows in tables</td><td class="yes">Documents (BSON) in collections</td></tr>
+    <tr><td><b>Schema</b></td><td>Fixed: CREATE TABLE first, ALTER TABLE to change</td><td class="yes">Flexible: documents can differ; rules are optional (<span class="mono">$jsonSchema</span> validation)</td></tr>
+    <tr><td><b>Related data</b></td><td>Split into tables, put back with JOIN</td><td class="yes">Embedded in one document, or referenced and joined with <span class="mono">$lookup</span></td></tr>
+    <tr><td><b>Query language</b></td><td><span class="mono">SELECT … FROM orders WHERE city = 'Pokhara'</span></td><td class="yes"><span class="mono">db.orders.find({ city: "Pokhara" })</span></td></tr>
+    <tr><td><b>IDs</b></td><td><span class="mono">AUTO_INCREMENT</span> / <span class="mono">IDENTITY</span>: 1, 2, 3 …</td><td class="yes"><span class="mono">_id</span>: an ObjectId, made automatically</td></tr>
+    <tr><td><b>Transactions</b></td><td>ACID, their core strength</td><td class="yes">Every single-document write is atomic; multi-document ACID transactions since 4.0</td></tr>
+    <tr><td><b>Growing big</b></td><td>Usually a bigger server (scale <b>up</b>), plus read copies</td><td class="yes">Built-in <b>replica sets</b> (copies) and <b>sharding</b>: spread data over many servers (scale <b>out</b>)</td></tr>
+    <tr><td><b>Best at</b></td><td>Money, bookings, results, reports joining many tables</td><td class="yes">Catalogues, content, user profiles, logs, JSON APIs, fast-changing apps</td></tr>
+  </table>
+  <div class="g4 mt1" style="gap:9px">
+    <div class="icard pc"><h4>📄 Document</h4><p><b>MongoDB</b>, CouchDB: JSON-like documents</p></div>
+    <div class="icard pc"><h4>🔑 Key-value</h4><p><b>Redis</b>: one key → one value, very fast caches</p></div>
+    <div class="icard pc"><h4>🧱 Wide-column</h4><p><b>Cassandra</b>: huge tables spread over many servers</p></div>
+    <div class="icard pc"><h4>🕸️ Graph</h4><p><b>Neo4j</b>: people, friends and links</p></div>
+  </div>
+  <p class="note2">NoSQL means "not only SQL": four families of databases. Today is about the most popular one, the <b>document</b> database.</p>
+</section>
+
+<section data-part="1" data-label="Part 1 · Same question, 3 databases">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 3</span><span class="tag dql">read</span><span class="tag min">all three outputs are real</span></div>
+  <h2>Same question, three databases</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🏔️ Pokhara manager</span>Show the <b>5 biggest orders in Pokhara</b>: order number, restaurant and amount.</p></div>
+  <div class="db3">
+    <div>
+      <p class="hd my">🐬 MySQL</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL</span></div><pre><code class="language-sql">SELECT order_id, restaurant, amount
+FROM   orders
+WHERE  city = 'Pokhara'
+ORDER  BY amount DESC, order_id
+LIMIT  5;</code></pre></div>
+      <div class="sqlwin res"><div class="rtab"><b>5 rows</b> · MySQL 26.7</div><table class="grid sm"><tr><th class="n">order_id</th><th>restaurant</th><th class="n">amount</th></tr><tr><td class="n">104875</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">149997</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">164506</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">180822</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">114847</td><td>Crust Corner</td><td class="n">2390</td></tr></table></div>
+    </div>
+    <div>
+      <p class="hd pg">🐘 PostgreSQL</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">SELECT order_id, restaurant, amount
+FROM   orders
+WHERE  city = 'Pokhara'
+ORDER  BY amount DESC, order_id
+LIMIT  5;</code></pre></div>
+      <div class="sqlwin res"><div class="rtab"><b>5 rows</b> · PostgreSQL 17</div><table class="grid sm"><tr><th class="n">order_id</th><th>restaurant</th><th class="n">amount</th></tr><tr><td class="n">104875</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">149997</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">164506</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">180822</td><td>Crust Corner</td><td class="n">2450</td></tr><tr><td class="n">114847</td><td>Crust Corner</td><td class="n">2390</td></tr></table></div>
+    </div>
+    <div>
+      <p class="hd mo">🍃 MongoDB</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.find(
+  { city: "Pokhara" },
+  { _id: 0, order_id: 1, restaurant: 1, amount: 1 }
+).sort({ amount: -1, order_id: 1 })
+ .limit(5)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>5 documents</b> · MongoDB 9.0</div><pre><code class="nohighlight plain" style="font-size:10.5px">[
+  { order_id: 104875, restaurant: &#x27;Crust Corner&#x27;, amount: 2450 },
+  { order_id: 149997, restaurant: &#x27;Crust Corner&#x27;, amount: 2450 },
+  { order_id: 164506, restaurant: &#x27;Crust Corner&#x27;, amount: 2450 },
+  { order_id: 180822, restaurant: &#x27;Crust Corner&#x27;, amount: 2450 },
+  { order_id: 114847, restaurant: &#x27;Crust Corner&#x27;, amount: 2390 }
+]</code></pre></div>
+    </div>
+  </div>
+  <p class="alab">How it works</p>
+  <ol class="how">
+    <li>MySQL and PostgreSQL run <b>the exact same SQL</b>. MongoDB says the same thing with objects: <span class="k">{ city: "Pokhara" }</span> is the WHERE, the second object picks the fields, <span class="k">-1</span> means descending.</li>
+    <li>Same 100,000 orders loaded into all three, <b>same five answers</b>. Four orders tie at Rs 2,450, so all three sort ties by order number.</li>
+  </ol>
+</section>
+
+<section data-part="1" data-label="Part 1 · Schema test">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 4</span><span class="tag ddl">schema</span><span class="tag min">real errors and real success</span></div>
+  <h2>The schema test: add a field nobody planned</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🌶️ New feature</span>Customers want to write a <b>note</b> ("extra achar please"). The tables have no <span class="mono">note</span> column. What happens if we just save it?</p></div>
+  <div class="db3">
+    <div>
+      <p class="hd my">🐬 MySQL</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL</span></div><pre><code class="language-sql">INSERT INTO orders
+  (order_id, customer, amount, note)
+VALUES
+  (200001, 'Your Name', 260,
+   'extra achar please');</code></pre></div>
+      <div class="sqlwin res err"><div class="rtab"><b>error</b> · MySQL 26.7</div><pre><code class="nohighlight plain" style="white-space:pre-wrap">ERROR 1054 (42S22) at line 1: Unknown column 'note' in 'field list'</code></pre></div>
+    </div>
+    <div>
+      <p class="hd pg">🐘 PostgreSQL</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>PostgreSQL</span></div><pre><code class="language-sql">INSERT INTO orders
+  (order_id, customer, amount, note)
+VALUES
+  (200001, 'Your Name', 260,
+   'extra achar please');</code></pre></div>
+      <div class="sqlwin res err"><div class="rtab"><b>error</b> · PostgreSQL 17</div><pre><code class="nohighlight plain" style="white-space:pre-wrap">ERROR:  column "note" of relation "orders" does not exist</code></pre></div>
+    </div>
+    <div>
+      <p class="hd mo">🍃 MongoDB</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.insertOne({
+  order_id: 200001,
+  customer: "Your Name",
+  amount: 260,
+  note: "extra achar please"
+})</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>saved</b> · MongoDB 9.0</div><pre><code class="nohighlight plain">{
+  acknowledged: true,
+  insertedId: ObjectId(&#x27;6b26493a75438634f126e5ab&#x27;)
+}</code></pre></div>
+    </div>
+  </div>
+  <p class="alab">How it works</p>
+  <ol class="how">
+    <li><b>SQL protects the shape:</b> first <span class="k">ALTER TABLE orders ADD COLUMN note …</span>, then every row gets the column. Safe, but slower to change.</li>
+    <li><b>MongoDB accepts it:</b> only this document gets a <span class="k">note</span>. Fast to change, so <b>you</b> must keep the data tidy. MongoDB can enforce rules with <span class="k">$jsonSchema</span> validation (Compass → Validation tab) when you want them.</li>
+  </ol>
+</section>
+
+<section data-part="1" data-label="Part 1 · Embed or reference">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 5</span><span class="tag th">📖 Design</span></div>
+  <h2>Designing data: normalise, embed or reference?</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div>
+      <p class="h3s">🐬 🐘 SQL design: normalised tables</p>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL / PostgreSQL</span></div><pre><code class="language-sql">CREATE TABLE restaurants (
+  restaurant_id CHAR(3) PRIMARY KEY, name VARCHAR(40), city VARCHAR(20));
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY, customer VARCHAR(40), amount INT,
+  restaurant_id CHAR(3) REFERENCES restaurants (restaurant_id));
+CREATE TABLE order_items (
+  order_id INT REFERENCES orders (order_id),
+  item VARCHAR(40), price INT,
+  PRIMARY KEY (order_id, item));</code></pre></div>
+      <p class="h3s mt1">🍃 MongoDB design: shaped like the app</p>
+<div class="doc" style="font-size:13px">// orders: items EMBEDDED, restaurant REFERENCED
+{ <span class="k">order_id</span>: <span class="n">100001</span>, <span class="k">amount</span>: <span class="n">220</span>,
+  <span class="k">items</span>: [<span class="s">'Bara'</span>, <span class="s">'Yomari'</span>], <span class="k">restaurant_id</span>: <span class="s">'R15'</span> }
+// restaurants: nested address, arrays of tags and menu
+{ <span class="k">_id</span>: <span class="s">'R15'</span>, <span class="k">name</span>: <span class="s">'Dabali Bhoj'</span>,
+  <span class="k">address</span>: { <span class="k">area</span>: <span class="s">'Chata Chowk'</span>, <span class="k">city</span>: <span class="s">'Dharan'</span> },
+  <span class="k">menu</span>: [ { <span class="k">item</span>: <span class="s">'Bara'</span>, <span class="k">price</span>: <span class="n">120</span>, <span class="k">veg</span>: <span class="n">true</span> }, … ] }</div>
+    </div>
+    <div>
+      <div class="icard pc"><h4>✅ Embed (put it inside) when…</h4>
+        <ul class="chk"><li>it <b>belongs</b> to the parent only (an order's items)</li><li>you nearly always <b>read them together</b></li><li>the list stays <b>small</b> (an order has 1 to 5 items)</li></ul></div>
+      <div class="icard pc mt1"><h4>🔗 Reference (store the id) when…</h4>
+        <ul class="chk"><li>many documents <b>share</b> it (one restaurant, thousands of orders)</li><li>it <b>changes on its own</b> (the restaurant moves or renames)</li><li>the list could grow <b>without limit</b> (every review a restaurant ever gets)</li></ul></div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🧠 Rule of thumb</span><b>SQL:</b> design around the data, then write the queries. <b>MongoDB:</b> design around the queries your app runs most.</div>
+    </div>
+  </div>
+</section>
+
+<section data-part="1" data-label="Part 1 · Which one when">
+<div class="toprow"><span class="kicker">SQL vs NoSQL · 6</span><span class="tag th">📖 Decide</span></div>
+  <h2>Which one should I choose?</h2>
+  <div class="g2" style="gap:16px">
+    <div class="icard" style="border-color:rgba(96,165,250,.5)"><h4>🐬 🐘 Choose MySQL / PostgreSQL when…</h4>
+      <ul class="chk"><li><b>Money moves</b>: banks, wallets, accounting, payroll</li><li>The structure is <b>stable and well known</b>: students, subjects, marks</li><li>You need <b>many JOINs</b> and complex reports across tables</li><li><b>Strict rules</b> must never break: no double-booked airline seat</li><li>Your team and hosting already speak SQL</li></ul></div>
+    <div class="icard" style="border-color:rgba(0,237,100,.5)"><h4>🍃 Choose MongoDB when…</h4>
+      <ul class="chk"><li>Records have <b>different shapes</b>: product catalogues, forms, CMS content</li><li>The design is <b>changing fast</b>: a start-up's first app</li><li>Your app already speaks <b>JSON</b> (Node.js, React, mobile)</li><li><b>Huge volumes</b> of events, logs or sensor readings</li><li>You need to <b>spread data across many servers</b></li></ul></div>
+  </div>
+  <div class="split mt1" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🤝 Often both</span>A food-delivery company might keep <b>payments in PostgreSQL</b> and <b>menus, reviews and rider GPS logs in MongoDB</b>. Using several databases for different jobs is called <b>polyglot persistence</b>.</div>
+    <div class="callout warn mt0" style="font-size:14.5px"><span class="lbl">⚠️ Not about speed alone</span>"NoSQL is faster" is too simple. Both are fast when the data model fits the questions, and slow when it does not.</div>
+  </div>
+</section>
+
+<section data-part="1" data-label="Part 1 · 🎮 SQL or NoSQL?" class="nosteps">
+<div class="toprow"><span class="kicker">🎮 Game</span><span class="tag try">👆 pick one for each app</span><span class="tag min">score: <b data-sgscore>0 / 8</b></span></div>
+  <h2>SQL or NoSQL? You are the database architect</h2>
+  <div class="sg">
+    <div class="it" data-ans="sql"><p class="q">🏦 A bank app moving money between two accounts</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>SQL.</b> Money needs strict ACID transactions and fixed rules. MongoDB can do transactions too, but this is SQL's home ground.</p></div>
+    <div class="it" data-ans="nosql"><p class="q">🛍️ An online shop: phones have RAM, kurtas have sizes, books have pages</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>NoSQL.</b> Every product has different attributes; documents hold exactly what each needs.</p></div>
+    <div class="it" data-ans="sql"><p class="q">🎓 College results: students, subjects, marks, and reports by faculty</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>SQL.</b> A stable structure and many JOIN-based reports: textbook relational data.</p></div>
+    <div class="it" data-ans="nosql"><p class="q">💬 A chat app saving millions of messages with emojis, photos and replies</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>NoSQL.</b> Huge volume, varied message shapes, read as whole conversations.</p></div>
+    <div class="it" data-ans="sql"><p class="q">✈️ Airline seat booking: two people must never get seat 12A</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>SQL.</b> Strict constraints and transactions stop double booking.</p></div>
+    <div class="it" data-ans="nosql"><p class="q">📡 Smart electricity meters sending a reading every 10 seconds</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>NoSQL.</b> A firehose of small, append-only events that must scale across servers.</p></div>
+    <div class="it" data-ans="nosql"><p class="q">📰 A news site: articles with tags, images and comments</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>NoSQL.</b> One article document holds everything the page shows.</p></div>
+    <div class="it" data-ans="sql"><p class="q">🏥 Hospital billing with insurance claims and audits</p><div class="ch"><button data-v="sql">🐘 SQL</button><button data-v="nosql">🍃 NoSQL</button></div><p class="why"><b>SQL.</b> Money, legal audits and relations between patients, bills and insurers.</p></div>
+  </div>
+  <p class="note2">These are the <b>usual</b> best fits, not laws: a good team can build any of them on either kind of database.</p>
+</section>
+
+<section class="pdiv" data-part="2" data-label="Part 2 · Load the data" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">02</div>
+    <div>
+      <p class="kicker">Part 2</p>
+      <p class="big">Load <span class="pg">100,000 orders</span> 🛵</p>
+      <p class="dsub">Meet Khaja Express, import the CSV, then turn flat rows into real documents</p>
+      <div class="pchips"><span>🛵 The dataset</span><span>📥 Import</span><span>🔍 First look</span><span>🧹 Clean it</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="2" data-label="Part 2 · Khaja Express">
+<div class="toprow"><span class="kicker">Load · 1</span><span class="tag min">data/orders.csv · 16.7 MB</span><span class="tag labtag">🧪 Lab</span></div>
+  <h2>Meet Khaja Express 🛵</h2>
+  <div class="kpis">
+    <div><b><span data-to="100000">100,000</span></b><small>orders in <span class="mono">orders.csv</span></small></div>
+    <div><b>8</b><small>cities, Kathmandu to Dharan</small></div>
+    <div><b>48</b><small>restaurants in <span class="mono">restaurants.json</span></small></div>
+    <div><b>23</b><small>months: Jan 2025 → Nov 2026</small></div>
+  </div>
+  <div class="split" style="grid-template-columns:1.2fr 0.8fr;gap:16px">
+    <table class="ctab tight">
+      <tr><th>Column</th><th>Example</th><th>Column</th><th>Example</th></tr>
+      <tr><td class="mono">order_id</td><td class="mono">100001</td><td class="mono">amount</td><td class="mono">220 (rupees)</td></tr>
+      <tr><td class="mono">ordered_at</td><td class="mono">2025-01-01T00:46:00+05:45</td><td class="mono">delivery_fee</td><td class="mono">50</td></tr>
+      <tr><td class="mono">customer</td><td class="mono">Rohan Koirala</td><td class="mono">payment</td><td class="mono">eSewa · Khalti · Cash · FonePay · Card</td></tr>
+      <tr><td class="mono">city · area</td><td class="mono">Dharan · Bhanu Chowk</td><td class="mono">status</td><td class="mono">delivered · cancelled</td></tr>
+      <tr><td class="mono">restaurant_id</td><td class="mono">R15</td><td class="mono">delivery_min</td><td class="mono">22 (blank if cancelled)</td></tr>
+      <tr><td class="mono">restaurant · cuisine</td><td class="mono">Dabali Bhoj · Newari</td><td class="mono">rating</td><td class="mono">1–5 (often blank)</td></tr>
+      <tr><td class="mono">items</td><td class="mono">Bara|Yomari</td><td class="mono">coupon</td><td class="mono">MOMO10 (usually blank)</td></tr>
+      <tr><td class="mono">items_count</td><td class="mono">2</td><td class="mono">rider · is_veg</td><td class="mono">Deepa Rai · true</td></tr>
+    </table>
+    <div>
+      <div class="icard pc"><h4>🍜 Nine cuisines</h4><p>Momo · Newari · Thakali · Indian · Chinese · Pizza · Burger · Korean · Bakery</p></div>
+      <div class="icard pc mt1"><h4>🧩 restaurants.json is nested</h4><p>Each restaurant has an <b>address object</b>, a <b>tags array</b> and a <b>menu array</b> of objects. One has a field no other has.</p></div>
+      <div class="callout warn mt1" style="font-size:14px"><span class="lbl">🙂 Made-up data</span>Every customer, rider and restaurant name is invented. Lunch and dinner rushes, New Year's Eve and Valentine's Day are built in for you to discover.</div>
+    </div>
+  </div>
+</section>
+
+<section data-part="2" data-label="Part 2 · Import with Compass">
+<div class="toprow"><span class="kicker">Load · 2</span><span class="tag min">🅰️ click by click</span><span class="tag labtag">🧪 do it with me</span></div>
+  <h2>Import the big CSV file with Compass</h2>
+  <div class="split" style="grid-template-columns:.8fr 1.2fr;gap:20px">
+    <div>
+      <ol class="ns sm">
+        <li>Click <b>My Laptop</b> → <b>Create database</b>. Database <span class="mono">khaja_express</span>, collection <span class="mono">orders</span>.</li>
+        <li>Open <b>orders</b> → <b>ADD DATA</b> → <b>Import JSON or CSV file</b> → choose <span class="mono">orders.csv</span> in the <span class="mono">data</span> folder.</li>
+        <li>Keep <b>Ignore empty strings</b> ticked. Then an empty rating is simply left out.</li>
+        <li>Look at the <b>type</b> under each column. Compass guessed them: Int32, Date, Boolean…</li>
+        <li>Click <b>Import</b> and wait for the message.</li>
+      </ol>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>finished: 100,000 documents</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-import-done.webp" width="1300" height="815" alt="finished: 100,000 documents"><span class="bx p-r" style="left:1.07%;top:88.96%;width:37.13%;height:9.35%"><b>✓</b></span></div></figure>
+    </div>
+    <div>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>Import · choose the options</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-import.webp" width="1500" height="906" alt="Import · choose the options"><span class="bx p-r" style="left:3.00%;top:39.27%;width:16.01%;height:4.55%"><b>3</b></span><span class="bx p-r" style="left:25.95%;top:61.52%;width:15.67%;height:4.90%"><b>4</b></span><span class="bx p-t" style="left:89.11%;top:84.44%;width:7.48%;height:7.31%"><b>5</b></span></div></figure>
+      <div class="callout tip mt1" style="font-size:15px;margin-top:12px"><span class="lbl">🍽️ Then the restaurants</span>Click the <b>+</b> beside <b>khaja_express</b> → new collection <span class="mono">restaurants</span> → ADD DATA → Import → <span class="mono">data/restaurants.json</span>. You get <b>48</b> documents.</div>
+    </div>
+  </div>
+</section>
+
+<section data-part="2" data-label="Part 2 · Import by typing">
+<div class="toprow"><span class="kicker">Load · 3</span><span class="tag min">🅱️ optional: the same thing with one line</span></div>
+  <h2>The typing way: mongoimport</h2>
+  <div class="split" style="grid-template-columns:1.2fr .8fr;gap:20px">
+    <div>
+      <div class="sqlwin sm term"><div class="bar"><i></i><i></i><i></i><span>Terminal / PowerShell · inside the mongodb folder</span></div><pre><code class="nohighlight plain" style="white-space:pre-wrap">mongoimport --db khaja_express --collection orders --type csv --headerline --ignoreBlanks --file data/orders.csv
+
+mongoimport --db khaja_express --collection restaurants --jsonArray --file data/restaurants.json</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="white-space:pre-wrap;font-size:13px">100000 document(s) imported successfully. 0 document(s) failed to import.
+48 document(s) imported successfully. 0 document(s) failed to import.</code></pre></div>
+      <div class="sqlwin sm mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh · check, whichever way you used</span></div><pre><code class="language-javascript">use khaja_express
+show collections
+db.orders.countDocuments()
+db.restaurants.countDocuments()</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:13px">switched to db khaja_express
+orders
+restaurants
+100000
+48</code></pre></div>
+    </div>
+    <div>
+      <table class="ctab" style="font-size:15px">
+        <tr><th>Part</th><th>Meaning</th></tr>
+        <tr><td>--headerline</td><td>the first line of the CSV holds the field names</td></tr>
+        <tr><td>--ignoreBlanks</td><td>skip empty cells</td></tr>
+        <tr><td>--jsonArray</td><td>the file is one JSON list <span class="mono">[ … ]</span></td></tr>
+      </table>
+      <div class="callout warn mt1" style="font-size:15px"><span class="lbl">☝️ Use A or B, not both</span>Importing twice gives you every order twice. If that happens, drop the collection and import once more.</div>
+      <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🪟 Windows: command not found?</span>Use way 🅰️, or download the <b>Database Tools</b>: <span class="mono">mongodb.com/try/download/database-tools</span>. On a Mac, Homebrew already installed them.</div>
+      <div class="icard pc mt1"><h4>😮 No CREATE TABLE?</h4><p>Right. MongoDB creates the database and the collections when the first document arrives.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="2" data-label="Part 2 · First look and clean">
+<div class="toprow"><span class="kicker">Load · 4</span><span class="tag dml">update</span><span class="tag min">run this once after importing</span></div>
+  <h2>First look: CSV is flat text, so let's clean it</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🔍 Data detective</span>Look at order 100001 straight after <b>mongoimport</b>. <b>Which three fields have the wrong type?</b> Then fix all 100,000 documents with one command.</p></div>
+  <div class="split" style="grid-template-columns:0.82fr 1.18fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.findOne({ order_id: 100001 })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b> · your _id will differ</div><pre><code class="nohighlight plain" style="font-size:10.5px;line-height:1.36">{
+  _id: ObjectId(&#x27;6b2649357450b012e0ce7e7c&#x27;),
+  order_id: 100001,
+  ordered_at: &#x27;2025-01-01T00:46:00+05:45&#x27;,
+  customer: &#x27;Rohan Koirala&#x27;,
+  city: &#x27;Dharan&#x27;,
+  area: &#x27;Bhanu Chowk&#x27;,
+  restaurant_id: &#x27;R15&#x27;,
+  restaurant: &#x27;Dabali Bhoj&#x27;,
+  cuisine: &#x27;Newari&#x27;,
+  items: &#x27;Bara|Yomari&#x27;,
+  items_count: 2,
+  amount: 220,
+  delivery_fee: 50,
+  payment: &#x27;Khalti&#x27;,
+  status: &#x27;delivered&#x27;,
+  delivery_min: 22,
+  coupon: &#x27;NEWYEAR20&#x27;,
+  rider: &#x27;Deepa Rai&#x27;,
+  is_veg: &#x27;true&#x27;
+}</code></pre></div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🧭 Imported with Compass?</span>Then ① and ③ are already right and only <b>items</b> is text. Run the same command anyway: it is safe and gives the same result.</div>
+    </div>
+    <div>
+      <div class="probs">
+        <div><span>①</span><p style="margin:0"><b>ordered_at</b> is text <span class="mono">'2025-01-01T00:46…'</span>, so date maths will not work.</p></div>
+        <div><span>②</span><p style="margin:0"><b>items</b> is one string <span class="mono">'Bara|Yomari'</span>, not a list.</p></div>
+        <div><span>③</span><p style="margin:0"><b>is_veg</b> is the text <span class="mono">'true'</span>, not a real boolean.</p></div>
+      </div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh · fix all three at once</span></div><pre><code class="language-javascript">db.orders.updateMany({}, [ { $set: {
+  ordered_at: { $toDate: &quot;$ordered_at&quot; },
+  is_veg:     { $eq: [ { $toString: &quot;$is_veg&quot; }, &quot;true&quot; ] },
+  items:      { $cond: [ { $isArray: &quot;$items&quot; },
+                         &quot;$items&quot;,
+                         { $split: [&quot;$items&quot;, &quot;|&quot;] } ] }
+} } ])</code></pre></div>
+      <div class="g2" style="gap:8px">
+        <div class="sqlwin res out"><div class="rtab"><b>1st run</b></div><pre><code class="nohighlight plain" style="font-size:10.5px">{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 100000,
+  modifiedCount: 100000,
+  upsertedCount: 0
+}</code></pre></div>
+        <div class="sqlwin res out"><div class="rtab"><b>order 100001 now</b> · run again → modified 0</div><pre><code class="nohighlight plain" style="font-size:10.5px">{
+  ordered_at: ISODate(&#x27;2024-12-31T19:01:00.000Z&#x27;),
+  items: [ &#x27;Bara&#x27;, &#x27;Yomari&#x27; ],
+  is_veg: true
+}</code></pre></div>
+      </div>
+      <p class="alab">How it works</p>
+      <ol class="how">
+        <li><span class="k">updateMany({}, [ … ])</span>: the empty filter means every document; the <b>[ ]</b> lets a field use its own value with <span class="k">"$field"</span>.</li>
+        <li><span class="k">$toDate</span> makes a real Date · <span class="k">$split</span> cuts text at "|" into an <b>array</b> · <span class="k">$cond</span> = IF: if items is already an array, keep it. So it is <b>safe to run twice</b> (the 2nd run modifies 0).</li>
+        <li><b>Time zones:</b> Nepal is UTC+5:45 and MongoDB stores <b>UTC</b>. 00:46 on 1 Jan in Nepal is <span class="k">2024-12-31T19:01Z</span>. Same moment, different clock.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-part="2" data-label="Part 2 · Compass explores for you">
+<div class="toprow"><span class="kicker">Load · 5</span><span class="tag min">🧭 real Compass, real data</span><span class="tag try">🔍 click to enlarge</span></div>
+  <h2>Let Compass explore the data for you</h2>
+  <div class="split" style="grid-template-columns:1fr 1.06fr;gap:20px">
+    <div>
+      <p class="stepcap">📊 The Schema tab: what is inside?</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>orders · Schema</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-schema.webp" width="1300" height="1042" alt="orders · Schema"></div></figure>
+      <p class="under" style="font-size:15px">Click <b>Analyze</b>. Compass looks at a <b>sample of 1,000 documents</b> and draws every field: its type and its usual values.</p>
+    </div>
+    <div>
+      <p class="stepcap">🧮 The Aggregations tab: build a report</p>
+      <figure class="shot"><div class="sbar"><i></i><i></i><i></i><span>orders · Aggregations</span><em>🔍</em></div><div class="im"><img src="assets/img/compass-pipeline.webp" width="1400" height="845" alt="orders · Aggregations"></div></figure>
+      <p class="under" style="font-size:15px">Delivered orders per cuisine: <b>Momo wins with 26,759</b>. The result shows while you type. We write these reports ourselves in Part 4.</p>
+      <div class="callout tip mt1" style="font-size:15px"><span class="lbl">🗣️ Ask the class</span>Which would you use first on a file you have never seen: Schema, or find()?</div>
+    </div>
+  </div>
+</section>
+
+<section class="pdiv" data-part="3" data-label="Part 3 · CRUD" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(244,114,182,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">03</div>
+    <div>
+      <p class="kicker">Part 3</p>
+      <p class="big">Ask questions: <span class="pg">CRUD</span> 🔍</p>
+      <p class="dsub">Create, Read, Update, Delete on 100,000 real-looking orders</p>
+      <div class="pchips"><span>🃏 SQL → MongoDB cards</span><span>🔍 find()</span><span>🎯 Guess the count</span><span>📅 Dates &amp; arrays</span><span>🧠 Quiz break</span><span>✏️ Insert, update, delete</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="3" data-label="Part 3 · SQL → MongoDB cards" class="nosteps">
+<div class="toprow"><span class="kicker">CRUD · 1</span><span class="tag try">👆 guess, then click to flip</span></div>
+  <h2>Translate SQL into MongoDB: flip the cards</h2>
+  <div class="flipgrid">
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>SELECT * FROM orders;</code></div><div class="b"><small>MongoDB</small><code>db.orders.find()</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>… WHERE city = 'Pokhara'</code></div><div class="b"><small>MongoDB</small><code>find({ city: "Pokhara" })</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>SELECT order_id, amount …</code></div><div class="b"><small>MongoDB</small><code>find({}, { _id: 0, order_id: 1, amount: 1 })</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>ORDER BY amount DESC LIMIT 5</code></div><div class="b"><small>MongoDB</small><code>.sort({ amount: -1 }).limit(5)</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>SELECT COUNT(*) FROM orders;</code></div><div class="b"><small>MongoDB</small><code>db.orders.countDocuments()</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>amount BETWEEN 500 AND 1000</code></div><div class="b"><small>MongoDB</small><code>{ amount: { $gte: 500, $lte: 1000 } }</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>cuisine IN ('Momo', 'Newari')</code></div><div class="b"><small>MongoDB</small><code>{ cuisine: { $in: ["Momo", "Newari"] } }</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>rating = 1 OR delivery_min &gt; 60</code></div><div class="b"><small>MongoDB</small><code>{ $or: [ { rating: 1 }, { delivery_min: { $gt: 60 } } ] }</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>WHERE rating IS NULL</code></div><div class="b"><small>MongoDB</small><code>{ rating: { $exists: false } }</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>name LIKE '%momo%'</code></div><div class="b"><small>MongoDB</small><code>{ name: /momo/i }</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>SELECT DISTINCT payment …</code></div><div class="b"><small>MongoDB</small><code>db.orders.distinct("payment")</code></div></div></div>
+    <div class="flip"><div class="in"><div class="f"><small>SQL</small><code>UPDATE … SET refund = 'done' WHERE …</code></div><div class="b"><small>MongoDB</small><code>updateMany({ … }, { $set: { refund: "done" } })</code></div></div></div>
+  </div>
+  <div class="callout tip mt1" style="font-size:14px"><span class="lbl">🔣 Operators start with $</span><span class="mono">$eq $ne $gt $gte $lt $lte</span> compare · <span class="mono">$in $nin</span> lists · <span class="mono">$and $or $not</span> logic · <span class="mono">$exists</span> field present? · <span class="mono">$regex</span> or <span class="mono">/text/i</span> patterns · <span class="mono">$all $size</span> arrays</div>
+</section>
+
+<section data-part="3" data-label="Part 3 · find()">
+<div class="toprow"><span class="kicker">CRUD · 2</span><span class="tag dql">read</span></div>
+  <h2>The anatomy of find()</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🥟 Dharan momo shop</span>Show the <b>3 most recent Momo orders in Dharan</b>: order number, time, items and amount.</p></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.find(
+  { city: &quot;Dharan&quot;, cuisine: &quot;Momo&quot; },
+  { _id: 0, order_id: 1, ordered_at: 1, items: 1, amount: 1 }
+).sort({ ordered_at: -1 }).limit(3)</code></pre></div>
+      <div class="hier mt1" style="gap:5px">
+        <span>filter<small>WHERE city, cuisine</small></span><i>+</i>
+        <span>projection<small>which fields</small></span><i>+</i>
+        <span>sort<small>-1 = newest first</small></span><i>+</i>
+        <span>limit<small>only 3</small></span>
+      </div>
+    </div>
+    <div class="sqlwin res out"><div class="rtab"><b>3 documents</b> · real output</div><pre><code class="nohighlight plain" style="font-size:11.5px">[
+  {
+    order_id: 199972,
+    ordered_at: ISODate(&#x27;2026-11-30T14:32:00.000Z&#x27;),
+    items: [ &#x27;Veg Momo&#x27;, &#x27;Chicken Momo&#x27;, &#x27;Kothey Momo&#x27; ],
+    amount: 580
+  },
+  {
+    order_id: 199962,
+    ordered_at: ISODate(&#x27;2026-11-30T13:53:00.000Z&#x27;),
+    items: [ &#x27;Jhol Momo&#x27;, &#x27;Chicken Momo&#x27; ],
+    amount: 420
+  },
+  {
+    order_id: 199869,
+    ordered_at: ISODate(&#x27;2026-11-30T02:36:00.000Z&#x27;),
+    items: [ &#x27;Veg Momo&#x27;, &#x27;Chicken Momo&#x27;, &#x27;Coke&#x27; ],
+    amount: 430
+  }
+]</code></pre></div>
+  </div>
+  <p class="alab">How it works</p>
+  <ol class="how">
+    <li>Two fields in the filter means <b>AND</b>: city is Dharan <b>and</b> cuisine is Momo.</li>
+    <li>Projection: <span class="k">1</span> = show, <span class="k">0</span> = hide. <span class="k">_id</span> is shown unless you hide it.</li>
+    <li>The newest order is <span class="k">14:32Z</span> on 30 Nov 2026 = <b>20:17 in Nepal</b>. The data ends that day.</li>
+  </ol>
+</section>
+
+<section data-part="3" data-label="Part 3 · 🎯 Guess the count" class="nosteps">
+<div class="toprow"><span class="kicker">🎯 Game</span><span class="tag try">shout a number, then reveal</span><span class="tag min">closest guess wins</span></div>
+  <h2>Guess the count: out of 100,000 orders…</h2>
+  <div class="guess">
+    <div class="gq"><h4>💰 How many orders cost Rs 500 to 1,000?</h4>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.countDocuments({ amount: { $gte: 500, $lte: 1000 } })</code></pre></div>
+      <p class="hint">$gte = "greater than or equal", $lte = "less than or equal": the same as BETWEEN.</p>
+      <button>Reveal the real answer</button><p class="big"><span data-to="33317">0</span><small>one order in three</small></p></div>
+    <div class="gq"><h4>🥟 Lalitpur, Momo or Newari, paid with eSewa?</h4>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.countDocuments({
+  city: &quot;Lalitpur&quot;,
+  cuisine: { $in: [&quot;Momo&quot;, &quot;Newari&quot;] },
+  payment: &quot;eSewa&quot;
+})</code></pre></div>
+      <p class="hint">Three conditions joined by AND; $in is SQL's IN.</p>
+      <button>Reveal the real answer</button><p class="big"><span data-to="4035">0</span><small>eSewa loves momo</small></p></div>
+    <div class="gq"><h4>😡 Angry customers: 1 star OR over 60 minutes?</h4>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.countDocuments({
+  $or: [ { rating: 1 }, { delivery_min: { $gt: 60 } } ]
+})</code></pre></div>
+      <p class="hint">$or takes a list of conditions; any one being true is enough.</p>
+      <button>Reveal the real answer</button><p class="big"><span data-to="359">0</span><small>luckily only 0.36%</small></p></div>
+  </div>
+</section>
+
+<section data-part="3" data-label="Part 3 · Dates and missing fields">
+<div class="toprow"><span class="kicker">CRUD · 3</span><span class="tag dql">read</span></div>
+  <h2>Dates, missing fields and distinct values</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🎆 Owner</span>Were we <b>busier on New Year's Eve 2025</b> than on a normal December day? How many orders used a <b>coupon</b>, and how many have <b>no rating</b>? Which <b>payment methods and cities</b> exist?</p></div>
+  <div class="g3 wrapcode" style="gap:12px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">dates · a range on one day</span></div><pre><code class="language-javascript">db.orders.countDocuments({
+  ordered_at: { $gte: ISODate(&quot;2025-12-31T00:00:00+05:45&quot;),
+                $lt:  ISODate(&quot;2026-01-01T00:00:00+05:45&quot;) }
+})
+db.orders.countDocuments({
+  ordered_at: { $gte: ISODate(&quot;2025-12-10T00:00:00+05:45&quot;),
+                $lt:  ISODate(&quot;2025-12-11T00:00:00+05:45&quot;) }
+})</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain">409   ← 31 Dec 2025
+119   ← 10 Dec 2025</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">$exists · is the field there?</span></div><pre><code class="language-javascript">db.orders.countDocuments({ coupon: { $exists: true } })
+db.orders.countDocuments({ rating: { $exists: false } })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain">13082   ← have a coupon
+32568   ← no rating field</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">distinct · unique values</span></div><pre><code class="language-javascript">db.orders.distinct(&quot;payment&quot;)
+db.orders.distinct(&quot;city&quot;)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:11px">[ &#x27;Card&#x27;, &#x27;Cash&#x27;, &#x27;FonePay&#x27;, &#x27;Khalti&#x27;, &#x27;eSewa&#x27; ]
+[
+  &#x27;Bhaktapur&#x27;,
+  &#x27;Biratnagar&#x27;,
+  &#x27;Butwal&#x27;,
+  &#x27;Chitwan&#x27;,
+  &#x27;Dharan&#x27;,
+  &#x27;Kathmandu&#x27;,
+  &#x27;Lalitpur&#x27;,
+  &#x27;Pokhara&#x27;
+]</code></pre></div>
+    </div>
+  </div>
+  <p class="alab">How it works</p>
+  <ol class="how">
+    <li><b>New Year's Eve had 409 orders, 3.4 times</b> an ordinary December day (119). <span class="k">ISODate("…+05:45")</span> lets you write Nepal time; MongoDB turns it into UTC for you.</li>
+    <li>Blank CSV cells were skipped, so the field is <b>missing</b>, not empty: <span class="k">$exists: false</span> is MongoDB's "IS NULL" here.</li>
+    <li><span class="k">distinct()</span> returns a sorted array; capital letters sort before small ones, so <b>eSewa</b> comes last.</li>
+  </ol>
+</section>
+
+<section data-part="3" data-label="Part 3 · Nested documents and arrays">
+<div class="toprow"><span class="kicker">CRUD · 4</span><span class="tag dql">read</span><span class="tag min">things SQL tables cannot hold</span></div>
+  <h2>Nested documents and arrays</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🧭 Explorer</span>Find restaurants with <b>"momo" in the name</b> and their city · count <b>Pokhara</b> restaurants · list <b>"Veg friendly"</b> ones · find the one with a field nobody else has · and count orders containing <b>Yomari</b>, <b>Buff Momo and Coke together</b>, or exactly <b>4 items</b>.</p></div>
+  <div class="split wrapcode" style="grid-template-columns:1fr 1fr;gap:14px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">regex + dot notation</span></div><pre><code class="language-javascript">db.restaurants.find(
+  { name: /momo/i },
+  { _id: 0, name: 1, &quot;address.city&quot;: 1 }
+)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>5 documents</b></div><pre><code class="nohighlight plain" style="font-size:11px">[
+  { name: &#x27;Momo Mandir&#x27;, address: { city: &#x27;Kathmandu&#x27; } },
+  { name: &#x27;Momo Ghar&#x27;, address: { city: &#x27;Lalitpur&#x27; } },
+  { name: &#x27;Momo Bari&#x27;, address: { city: &#x27;Lalitpur&#x27; } },
+  { name: &#x27;Momo Express&#x27;, address: { city: &#x27;Dharan&#x27; } },
+  { name: &#x27;Momo Mitra&#x27;, address: { city: &#x27;Biratnagar&#x27; } }
+]</code></pre></div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">arrays in orders</span></div><pre><code class="language-javascript">db.orders.countDocuments({ items: &quot;Yomari&quot; })
+db.orders.countDocuments({ items: { $all: [&quot;Buff Momo&quot;, &quot;Coke&quot;] } })
+db.orders.countDocuments({ items: { $size: 4 } })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain">2896   ← orders with Yomari
+1728   ← Buff Momo AND Coke
+6478   ← exactly 4 items</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">nested field · array value · flexible schema</span></div><pre><code class="language-javascript">db.restaurants.countDocuments({ &quot;address.city&quot;: &quot;Pokhara&quot; })
+db.restaurants.find({ tags: &quot;Veg friendly&quot; }, { _id: 0, name: 1, tags: 1 })
+db.restaurants.find({ jain_food: { $exists: true } }, { _id: 0, name: 1, pure_veg: 1, jain_food: 1 })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:11px">5
+[
+  { name: &#x27;Dosa Dhaba&#x27;, tags: [ &#x27;Indian&#x27;, &#x27;Veg friendly&#x27; ] },
+  { name: &#x27;Mithai and More&#x27;, tags: [ &#x27;Bakery&#x27;, &#x27;Veg friendly&#x27; ] },
+  { name: &#x27;Bake Bazaar&#x27;, tags: [ &#x27;Bakery&#x27;, &#x27;Chinese&#x27;, &#x27;Veg friendly&#x27; ] },
+  {
+    name: &#x27;Sel Roti Pasal&#x27;,
+    tags: [ &#x27;Bakery&#x27;, &#x27;Indian&#x27;, &#x27;Veg friendly&#x27; ]
+  },
+  { name: &#x27;Crumbs Cafe&#x27;, tags: [ &#x27;Bakery&#x27;, &#x27;Veg friendly&#x27; ] }
+]
+[ { name: &#x27;Dosa Dhaba&#x27;, pure_veg: true, jain_food: true } ]</code></pre></div>
+      <p class="alab">How it works</p>
+      <ol class="how">
+        <li><span class="k">"address.city"</span>: a dot reaches <b>inside</b> a nested object. The quotes are required.</li>
+        <li><span class="k">{ tags: "Veg friendly" }</span> matches if the array <b>contains</b> that value. No JOIN table needed.</li>
+        <li><span class="k">$all</span> = contains every value listed · <span class="k">$size</span> = exact length · <span class="k">/momo/i</span> = contains "momo", any case.</li>
+        <li>Only <b>Dosa Dhaba</b> has <span class="k">jain_food</span>: flexible schema in action.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-part="3" data-label="Part 3 · 🧠 Quiz break" class="nosteps">
+<div class="toprow"><span class="kicker">🧠 Quiz break</span><span class="tag try">🎯 click an answer</span><span class="tag min">score: <b data-score>0 / 5</b></span></div>
+  <h2>Five quick ones: are you speaking MongoDB yet?</h2>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="2"><p class="qn">Question 1 of 5</p><p class="qt">Which filter means "amount greater than 2,000"?</p><div class="opts"><button><i>A</i>{ amount &gt; 2000 }</button><button><i>B</i>{ amount: "&gt;2000" }</button><button><i>C</i>{ amount: { $gt: 2000 } }</button><button><i>D</i>{ $amount: 2000 }</button></div><p class="why"><b>C.</b> Operators go inside an object: field → { $operator: value }.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 2 of 5</p><p class="qt">In <span class="mono">find({ city: "Pokhara" }, { _id: 0, amount: 1 })</span>, what is the second object?</p><div class="opts"><button><i>A</i>A second filter</button><button><i>B</i>The projection: which fields to show</button><button><i>C</i>The sort order</button><button><i>D</i>An update</button></div><p class="why"><b>B.</b> 1 = show, 0 = hide. It is the column list of a SELECT.</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 3 of 5</p><p class="qt">How do you reach the <b>city inside address</b> of a restaurant?</p><div class="opts"><button><i>A</i>address-&gt;city</button><button><i>B</i>address[city]</button><button><i>C</i>JOIN address</button><button><i>D</i>"address.city"</button></div><p class="why"><b>D.</b> Dot notation, inside quotes: { "address.city": "Pokhara" } found 5 restaurants.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 4 of 5</p><p class="qt">Which finds orders where the <span class="mono">items</span> array contains "Yomari"?</p><div class="opts"><button><i>A</i>{ items: "Yomari" }</button><button><i>B</i>{ items: ["Yomari"] }</button><button><i>C</i>{ items: { $size: "Yomari" } }</button><button><i>D</i>{ "items.Yomari": 1 }</button></div><p class="why"><b>A.</b> Matching one value against an array checks every element: 2,896 orders. B would need the array to be exactly ["Yomari"].</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 5 of 5</p><p class="qt">CSV blank cells were skipped. How do you find orders <b>without a rating</b>?</p><div class="opts"><button><i>A</i>{ rating: "" }</button><button><i>B</i>{ rating: 0 }</button><button><i>C</i>{ rating: { $exists: false } }</button><button><i>D</i>{ rating: NULL }</button></div><p class="why"><b>C.</b> The field is missing, not empty: 32,568 orders.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+</section>
+
+<section data-part="3" data-label="Part 3 · Insert, update, delete">
+<div class="toprow"><span class="kicker">CRUD · 5</span><span class="tag dml">create</span><span class="tag dml">update</span><span class="tag dml">delete</span></div>
+  <h2>Insert, update and delete</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🛵 Your own order</span><b>Insert</b> it with a note · deliver it and add <b>French Fries</b> · <b>refund</b> every cancelled order · <b>delete</b> the test data.</p></div>
+  <div class="g2 wrapcode" style="gap:12px">
+    <div>
+      <div class="sqlwin xxs"><div class="bar"><i></i><i></i><i></i><span class="mg">① insertOne</span></div><pre><code class="language-javascript">db.orders.insertOne({
+  order_id: 200001,
+  ordered_at: ISODate(&quot;2026-12-20T12:30:00+05:45&quot;),
+  customer: &quot;Your Name&quot;,
+  city: &quot;Kathmandu&quot;,
+  restaurant: &quot;Momo Mandir&quot;,
+  items: [&quot;Buff Momo&quot;, &quot;Coke&quot;],
+  amount: 260,
+  status: &quot;on_the_way&quot;,
+  note: &quot;extra achar please&quot;      // no other order has this field
+})</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:10.5px">{
+  acknowledged: true,
+  insertedId: ObjectId(&#x27;6b26493875438634f126e5a8&#x27;)
+}</code></pre></div>
+      <div class="sqlwin xxs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">③ updateMany</span></div><pre><code class="language-javascript">db.orders.updateMany(
+  { status: &quot;cancelled&quot; },
+  { $set: { refund: &quot;done&quot; } }
+)</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b> · 6,458 cancelled orders</div><pre><code class="nohighlight plain" style="font-size:10.5px">{ acknowledged: true, insertedId: null, matchedCount: 6458, modifiedCount: 6458, upsertedCount: 0 }</code></pre></div>
+      <div class="callout warn mt1" style="font-size:13px"><span class="lbl">⚠️ Safety first</span><span class="mono">updateMany({}, …)</span> changes every document and <span class="mono">deleteMany({})</span> deletes them all: <b>no undo</b>. Count with the same filter first.</div>
+    </div>
+    <div>
+      <div class="sqlwin xxs"><div class="bar"><i></i><i></i><i></i><span class="mg">② updateOne: $set · $push · $inc</span></div><pre><code class="language-javascript">db.orders.updateOne(
+  { order_id: 200001 },
+  { $set:  { status: &quot;delivered&quot;, delivery_min: 22 },
+    $push: { items: &quot;French Fries&quot; },
+    $inc:  { amount: 180 } }
+)
+db.orders.findOne({ order_id: 200001 }, { _id: 0, status: 1, items: 1, amount: 1, delivery_min: 1 })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:10.5px">{ acknowledged: true, insertedId: null, matchedCount: 1, modifiedCount: 1, upsertedCount: 0 }
+{
+  items: [ &#x27;Buff Momo&#x27;, &#x27;Coke&#x27;, &#x27;French Fries&#x27; ],
+  amount: 440,
+  status: &#x27;delivered&#x27;,
+  delivery_min: 22
+}</code></pre></div>
+      <div class="sqlwin xxs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">④ insertMany, deleteMany, deleteOne</span></div><pre><code class="language-javascript">db.orders.insertMany([
+  { order_id: 900001, customer: &quot;Test User&quot;, amount: 1 },
+  { order_id: 900002, customer: &quot;Test User&quot;, amount: 2 }
+])
+db.orders.deleteMany({ customer: &quot;Test User&quot; })
+db.orders.deleteOne({ order_id: 200001 })
+db.orders.countDocuments()</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain" style="font-size:10.5px">insertMany → acknowledged: true, 2 insertedIds
+{ acknowledged: true, deletedCount: 2 }
+{ acknowledged: true, deletedCount: 1 }
+100000</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="pdiv" data-part="4" data-label="Part 4 · Aggregation" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,146,60,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">04</div>
+    <div>
+      <p class="kicker">Part 4</p>
+      <p class="big">Aggregation <span class="pg">and indexes</span> 📊</p>
+      <p class="dsub">GROUP BY, JOIN and speed, the MongoDB way</p>
+      <div class="pchips"><span>🏭 The pipeline</span><span>🕗 Dinner rush</span><span>📊 Class poll</span><span>🔗 $lookup = JOIN</span><span>⚡ Indexes</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="4" data-label="Part 4 · Pipeline vs GROUP BY">
+<div class="toprow"><span class="kicker">Aggregation · 1</span><span class="tag dql">aggregate</span><span class="tag min">all three outputs are real</span></div>
+  <h2>The pipeline: a factory belt for documents</h2>
+  <div class="pipe2">
+    <div class="st"><b>db.orders</b><span>100,000</span><small>all orders</small></div><i>→</i>
+    <div class="st"><b>$match</b><span>93,542</span><small>only delivered · WHERE</small></div><i>→</i>
+    <div class="st"><b>$group</b><span>8</span><small>one per city · GROUP BY</small></div><i>→</i>
+    <div class="st"><b>$sort</b><span>8</span><small>richest first · ORDER BY</small></div>
+  </div>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">📈 Owner</span>For delivered orders only: how many orders and how much <b>revenue per city</b>, highest first?</p></div>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:14px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.aggregate([
+  { $match: { status: &quot;delivered&quot; } },
+  { $group: { _id: &quot;$city&quot;,
+              orders:  { $sum: 1 },
+              revenue: { $sum: &quot;$amount&quot; } } },
+  { $sort: { revenue: -1 } }
+])</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>8 documents</b> · MongoDB</div><pre><code class="nohighlight plain" style="font-size:11px">[
+  { _id: &#x27;Kathmandu&#x27;, orders: 31864, revenue: 18671940 },
+  { _id: &#x27;Pokhara&#x27;, orders: 13080, revenue: 7672930 },
+  { _id: &#x27;Lalitpur&#x27;, orders: 15096, revenue: 5826600 },
+  { _id: &#x27;Bhaktapur&#x27;, orders: 7446, revenue: 4713620 },
+  { _id: &#x27;Butwal&#x27;, orders: 6613, revenue: 3977490 },
+  { _id: &#x27;Biratnagar&#x27;, orders: 6491, revenue: 3742980 },
+  { _id: &#x27;Chitwan&#x27;, orders: 6397, revenue: 3398000 },
+  { _id: &#x27;Dharan&#x27;, orders: 6555, revenue: 2638510 }
+]</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL and PostgreSQL: identical SQL</span></div><pre><code class="language-sql">SELECT city, COUNT(*) AS orders, SUM(amount) AS revenue
+FROM   orders
+WHERE  status = 'delivered'
+GROUP  BY city
+ORDER  BY revenue DESC;</code></pre></div>
+      <div class="sqlwin res"><div class="rtab"><b>8 rows</b> · MySQL 26.7 and PostgreSQL 17 printed the same</div><table class="grid sm"><tr><th>city</th><th class="n">orders</th><th class="n">revenue</th></tr><tr><td>Kathmandu</td><td class="n">31864</td><td class="n">18671940</td></tr><tr><td>Pokhara</td><td class="n">13080</td><td class="n">7672930</td></tr><tr><td>Lalitpur</td><td class="n">15096</td><td class="n">5826600</td></tr><tr><td>Bhaktapur</td><td class="n">7446</td><td class="n">4713620</td></tr><tr><td>Butwal</td><td class="n">6613</td><td class="n">3977490</td></tr><tr><td>Biratnagar</td><td class="n">6491</td><td class="n">3742980</td></tr><tr><td>Chitwan</td><td class="n">6397</td><td class="n">3398000</td></tr><tr><td>Dharan</td><td class="n">6555</td><td class="n">2638510</td></tr></table></div>
+      <p class="alab">How it works</p>
+      <ol class="how">
+        <li><span class="k">$match</span> first, so fewer documents go down the belt. <span class="k">_id</span> in <span class="k">$group</span> is the GROUP BY key.</li>
+        <li><span class="k">{ $sum: 1 }</span> = COUNT(*) · <span class="k">{ $sum: "$amount" }</span> = SUM(amount). The <b>$</b> in <span class="k">"$amount"</span> means "the value of the field".</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-part="4" data-label="Part 4 · Dinner rush">
+<div class="toprow"><span class="kicker">Aggregation · 2</span><span class="tag dql">aggregate</span><span class="tag min">dates and time zones</span></div>
+  <h2>When is the dinner rush? 🕗</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🛵 Rider manager</span>At which <b>hours of the day (Nepal time)</b> do most orders arrive? We need more riders then.</p></div>
+  <div class="split" style="grid-template-columns:0.95fr 1.05fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.aggregate([
+  { $group: {
+      _id: { $hour: { date: &quot;$ordered_at&quot;, timezone: &quot;Asia/Kathmandu&quot; } },
+      orders: { $sum: 1 } } },
+  { $sort: { orders: -1 } },
+  { $limit: 5 }
+])</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>5 documents</b> · _id = hour</div><pre><code class="nohighlight plain" style="font-size:11px">[
+  { _id: 20, orders: 11889 },
+  { _id: 19, orders: 11049 },
+  { _id: 13, orders: 9634 },
+  { _id: 18, orders: 8313 },
+  { _id: 12, orders: 7849 }
+]</code></pre></div>
+    </div>
+    <div>
+      <div class="stepfig">
+        <p class="h3s">📊 All 24 hours (same pipeline, sorted by hour, no limit)</p>
+        <div class="cols24"><div class="c" style="--v:3.3"><i></i><b>389</b></div><div class="c" style="--v:1.6"><i></i><b>192</b></div><div class="c" style="--v:1.0"><i></i><b>116</b></div><div class="c" style="--v:0.5"><i></i><b>61</b></div><div class="c" style="--v:0.4"><i></i><b>51</b></div><div class="c" style="--v:1.1"><i></i><b>136</b></div><div class="c" style="--v:4.2"><i></i><b>499</b></div><div class="c" style="--v:13.1"><i></i><b>1,561</b></div><div class="c" style="--v:21.2"><i></i><b>2,520</b></div><div class="c" style="--v:23.4"><i></i><b>2,785</b></div><div class="c" style="--v:21.5"><i></i><b>2,558</b></div><div class="c" style="--v:38.5"><i></i><b>4,574</b></div><div class="c" style="--v:66.0"><i></i><b>7,849</b></div><div class="c em" style="--v:81.0"><i></i><b>9,634</b></div><div class="c" style="--v:54.0"><i></i><b>6,424</b></div><div class="c" style="--v:36.6"><i></i><b>4,347</b></div><div class="c" style="--v:49.0"><i></i><b>5,825</b></div><div class="c" style="--v:51.3"><i></i><b>6,101</b></div><div class="c" style="--v:69.9"><i></i><b>8,313</b></div><div class="c" style="--v:92.9"><i></i><b>11,049</b></div><div class="c em" style="--v:100.0"><i></i><b>11,889</b></div><div class="c" style="--v:64.6"><i></i><b>7,686</b></div><div class="c" style="--v:32.7"><i></i><b>3,887</b></div><div class="c" style="--v:13.1"><i></i><b>1,554</b></div></div><div class="hrs"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+        <p class="note2">Two peaks: <b>lunch at 13:00</b> and <b>dinner at 20:00</b>. Quietest: 04:00, with 51 orders in 23 months.</p>
+      </div>
+      <div class="callout danger mt1" style="font-size:13.5px"><span class="lbl">🕐 The time-zone trap</span>Forget <span class="mono">timezone</span> and MongoDB groups by <b>UTC</b> hour:<br><span class="mono">[ { _id: 14, orders: 11596 } ]</span> → the "busiest hour" becomes 14:00, which is really 19:45 to 20:44 in Nepal. Always pass <span class="mono">"Asia/Kathmandu"</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section data-part="4" data-label="Part 4 · 📊 Class poll" class="nosteps">
+<div class="toprow"><span class="kicker">📊 Class poll</span><span class="tag try">click a button for each vote, then reveal</span></div>
+  <h2>What is Khaja Express's most-ordered item?</h2>
+  <div class="poll">
+    <div class="opts2">
+      <button><span class="em">🥟</span>Buff Momo</button>
+      <button><span class="em">🍗</span>Chicken Momo</button>
+      <button><span class="em">🍜</span>Chicken Chowmein</button>
+      <button data-win="1"><span class="em">🥤</span>Coke</button>
+    </div>
+    <button class="go-btn">🥁 Reveal with $unwind</button>
+    <div class="result">
+      <div class="split" style="grid-template-columns:0.95fr 1.05fr;gap:16px">
+        <div>
+          <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.aggregate([
+  { $unwind: &quot;$items&quot; },
+  { $group: { _id: &quot;$items&quot;, times_ordered: { $sum: 1 } } },
+  { $sort: { times_ordered: -1 } },
+  { $limit: 5 }
+])</code></pre></div>
+          <div class="sqlwin res out"><div class="rtab"><b>5 documents</b> · real output</div><pre><code class="nohighlight plain" style="font-size:11px">[
+  { _id: &#x27;Coke&#x27;, times_ordered: 13639 },
+  { _id: &#x27;Buff Momo&#x27;, times_ordered: 12889 },
+  { _id: &#x27;Chicken Momo&#x27;, times_ordered: 10646 },
+  { _id: &#x27;Masala Tea&#x27;, times_ordered: 10485 },
+  { _id: &#x27;Lassi&#x27;, times_ordered: 6942 }
+]</code></pre></div>
+        </div>
+        <div>
+          <p class="h3s">🏆 Top 10 items</p>
+          <div class="hbars"><span class="nm em">Coke</span><div class="tr"><div class="br em" style="--v:80.0"></div><span class="vl" style="--v:80.0">13,639</span></div><span class="nm">Buff Momo</span><div class="tr"><div class="br" style="--v:75.6"></div><span class="vl" style="--v:75.6">12,889</span></div><span class="nm">Chicken Momo</span><div class="tr"><div class="br" style="--v:62.4"></div><span class="vl" style="--v:62.4">10,646</span></div><span class="nm">Masala Tea</span><div class="tr"><div class="br" style="--v:61.5"></div><span class="vl" style="--v:61.5">10,485</span></div><span class="nm">Lassi</span><div class="tr"><div class="br" style="--v:40.7"></div><span class="vl" style="--v:40.7">6,942</span></div><span class="nm">Veg Momo</span><div class="tr"><div class="br" style="--v:33.7"></div><span class="vl" style="--v:33.7">5,752</span></div><span class="nm">Jhol Momo</span><div class="tr"><div class="br" style="--v:33.2"></div><span class="vl" style="--v:33.2">5,662</span></div><span class="nm">Kothey Momo</span><div class="tr"><div class="br" style="--v:26.0"></div><span class="vl" style="--v:26.0">4,434</span></div><span class="nm">C-Momo</span><div class="tr"><div class="br" style="--v:25.0"></div><span class="vl" style="--v:25.0">4,263</span></div><span class="nm">Mutton Thakali Set</span><div class="tr"><div class="br" style="--v:24.2"></div><span class="vl" style="--v:24.2">4,120</span></div></div>
+          <p class="note2"><b>Coke wins</b> because many orders add a drink, whatever the cuisine. The top <b>food</b> is Buff Momo; Momo dishes take 6 of the top 10. <span class="mono">$unwind</span> turns one order with 3 items into 3 documents, so every item can be counted.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-part="4" data-label="Part 4 · $lookup = JOIN">
+<div class="toprow"><span class="kicker">Aggregation · 3</span><span class="tag dql">join</span><span class="tag min">all three outputs are real</span></div>
+  <h2>$lookup: MongoDB's JOIN</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">🏆 Awards night</span>Which <b>5 restaurants earned the most</b> from delivered orders? Show the name and city from the <b>restaurants</b> collection.</p></div>
+  <div class="split" style="grid-template-columns:1.05fr 0.95fr;gap:14px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh</span></div><pre><code class="language-javascript">db.orders.aggregate([
+  { $match: { status: &quot;delivered&quot; } },
+  { $group: { _id: &quot;$restaurant_id&quot;, revenue: { $sum: &quot;$amount&quot; } } },
+  { $sort: { revenue: -1 } },
+  { $limit: 5 },
+  { $lookup: { from: &quot;restaurants&quot;, localField: &quot;_id&quot;,
+               foreignField: &quot;_id&quot;, as: &quot;r&quot; } },
+  { $unwind: &quot;$r&quot; },
+  { $project: { _id: 0, restaurant: &quot;$r.name&quot;,
+                city: &quot;$r.address.city&quot;, revenue: 1 } }
+])</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>5 documents</b> · MongoDB</div><pre><code class="nohighlight plain" style="font-size:10.5px">[
+  { revenue: 2738800, restaurant: &#x27;Crust Corner&#x27;, city: &#x27;Pokhara&#x27; },
+  { revenue: 1868010, restaurant: &#x27;Grill Gully&#x27;, city: &#x27;Chitwan&#x27; },
+  { revenue: 1778600, restaurant: &#x27;Oven Story Nepal&#x27;, city: &#x27;Bhaktapur&#x27; },
+  { revenue: 1748930, restaurant: &#x27;Pizza Pahad&#x27;, city: &#x27;Kathmandu&#x27; },
+  {
+    revenue: 1731860,
+    restaurant: &#x27;Slice of Himalaya&#x27;,
+    city: &#x27;Kathmandu&#x27;
+  }
+]</code></pre></div>
+    </div>
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL and PostgreSQL: identical SQL</span></div><pre><code class="language-sql">SELECT r.name AS restaurant, r.city,
+       SUM(o.amount) AS revenue
+FROM   orders o
+JOIN   restaurants r ON r.restaurant_id = o.restaurant_id
+WHERE  o.status = 'delivered'
+GROUP  BY r.restaurant_id, r.name, r.city
+ORDER  BY revenue DESC
+LIMIT  5;</code></pre></div>
+      <div class="sqlwin res"><div class="rtab"><b>5 rows</b> · MySQL 26.7 and PostgreSQL 17 printed the same</div><table class="grid sm"><tr><th>restaurant</th><th>city</th><th class="n">revenue</th></tr><tr><td>Crust Corner</td><td>Pokhara</td><td class="n">2738800</td></tr><tr><td>Grill Gully</td><td>Chitwan</td><td class="n">1868010</td></tr><tr><td>Oven Story Nepal</td><td>Bhaktapur</td><td class="n">1778600</td></tr><tr><td>Pizza Pahad</td><td>Kathmandu</td><td class="n">1748930</td></tr><tr><td>Slice of Himalaya</td><td>Kathmandu</td><td class="n">1731860</td></tr></table></div>
+      <p class="alab">How it works</p>
+      <ol class="how">
+        <li>Group first (48 restaurants), <b>then</b> <span class="k">$lookup</span> only the top 5: far less work than joining 93,542 orders.</li>
+        <li><span class="k">$lookup</span> puts the matches in an array <span class="k">r</span>; <span class="k">$unwind</span> opens it; <span class="k">$project</span> picks and renames fields.</li>
+        <li>Pizza places win on money: fewer orders, but much bigger bills.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-part="4" data-label="Part 4 · Indexes">
+<div class="toprow"><span class="kicker">Aggregation · 4</span><span class="tag ddl">index</span><span class="tag min">your milliseconds will differ</span></div>
+  <h2>Indexes: from 100,000 checks to 49</h2>
+  <div class="qa"><span class="ql">❓ Question</span><p><span class="qw">☎️ Support desk</span>A customer, <b>Kiran Limbu</b>, phones every day. How much work is it to find these orders, and can an index help?</p></div>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:16px">
+    <div>
+      <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">before: no index</span></div><pre><code class="language-javascript">let q = { customer: &quot;Kiran Limbu&quot; }
+let before = db.orders.find(q).explain(&quot;executionStats&quot;).executionStats
+({ returned: before.nReturned, keysExamined: before.totalKeysExamined,
+   docsExamined: before.totalDocsExamined, ms: before.executionTimeMillis })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain">{ returned: 49, keysExamined: 0, docsExamined: 100000, ms: 21 }</code></pre></div>
+      <div class="sqlwin xs mt1"><div class="bar"><i></i><i></i><i></i><span class="mg">after: create an index, ask again</span></div><pre><code class="language-javascript">db.orders.createIndex({ customer: 1 })
+let after = db.orders.find(q).explain(&quot;executionStats&quot;).executionStats
+({ returned: after.nReturned, keysExamined: after.totalKeysExamined,
+   docsExamined: after.totalDocsExamined, ms: after.executionTimeMillis })</code></pre></div>
+      <div class="sqlwin res out"><div class="rtab"><b>real output</b></div><pre><code class="nohighlight plain">customer_1
+{ returned: 49, keysExamined: 49, docsExamined: 49, ms: 1 }</code></pre></div>
+    </div>
+    <div>
+      <div class="stepfig">
+        <p class="h3s">📉 Documents examined</p>
+        <div class="hbars">
+          <span class="nm">no index (COLLSCAN)</span><div class="tr"><div class="br" style="--v:80"></div><span class="vl" style="--v:80">100,000</span></div>
+          <span class="nm em">customer_1 (IXSCAN)</span><div class="tr"><div class="br em" style="--v:0.5"></div><span class="vl" style="--v:0.5">49</span></div>
+        </div>
+      </div>
+      <ol class="how mt1">
+        <li>Without an index MongoDB reads <b>every</b> document (a collection scan). With one it jumps straight to the 49 matches, like a book's index.</li>
+        <li><span class="k">createIndex({ customer: 1 })</span>: 1 = ascending. MongoDB names it <span class="k">customer_1</span>. Every collection already has an index on <span class="k">_id</span>.</li>
+        <li>Indexes cost disk space and slow writes a little: add them for fields you <b>search or sort by often</b>. Compass shows them in the <b>Indexes</b> tab.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-part="lab" data-label="🎉 Myth or fact" class="nosteps">
+<div class="toprow"><span class="kicker">🎉 Fun break</span><span class="tag try">👆 vote, then click a card</span></div>
+  <h2>Myth or fact? Hands up before you flip!</h2>
+  <div class="flipgrid c3">
+    <div class="flip myth" style="min-height:120px"><div class="in"><div class="f"><small>Statement 1</small><p>"MongoDB cannot do transactions."</p></div><div class="b"><p class="verdict myth">❌ Myth</p><p>Single-document writes were always all-or-nothing, and <b>multi-document ACID transactions</b> arrived in version 4.0 (2018).</p></div></div></div>
+    <div class="flip" style="min-height:120px"><div class="in"><div class="f"><small>Statement 2</small><p>"Mongo" comes from the word <b>humongous</b>.</p></div><div class="b"><p class="verdict fact">✅ Fact</p><p>It was built to hold humongous amounts of data across many servers.</p></div></div></div>
+    <div class="flip myth" style="min-height:120px"><div class="in"><div class="f"><small>Statement 3</small><p>"You can never JOIN in MongoDB."</p></div><div class="b"><p class="verdict myth">❌ Myth</p><p>The <b>$lookup</b> stage joins two collections. You ran one in Part 4.</p></div></div></div>
+    <div class="flip myth" style="min-height:120px"><div class="in"><div class="f"><small>Statement 4</small><p>"Every document in a collection must have the same fields."</p></div><div class="b"><p class="verdict myth">❌ Myth</p><p>Fields can differ. In our data only <b>one</b> restaurant has a <span class="mono">jain_food</span> field, and that is fine.</p></div></div></div>
+    <div class="flip" style="min-height:120px"><div class="in"><div class="f"><small>Statement 5</small><p>"If you insert a document without <span class="mono">_id</span>, MongoDB adds one."</p></div><div class="b"><p class="verdict fact">✅ Fact</p><p>It creates an <b>ObjectId</b>. The first 4 of its 12 bytes are the time it was made, so <span class="mono">ObjectId().getTimestamp()</span> works.</p></div></div></div>
+    <div class="flip myth" style="min-height:120px"><div class="in"><div class="f"><small>Statement 6</small><p>"MongoDB saves your data as plain JSON text files."</p></div><div class="b"><p class="verdict myth">❌ Myth</p><p>It saves <b>BSON</b>, a binary format with extra types such as Date and Decimal128, inside its own storage engine (WiredTiger).</p></div></div></div>
+  </div>
+  <p class="fliphint">Score yourself: 6 / 6 = MongoDB master 🍃 · 4–5 = nearly there · 0–3 = perfect, that is why we have this class 😄</p>
+</section>
+
+<section data-part="lab" data-label="Practice">
+<div class="toprow"><span class="kicker">Your turn</span><span class="tag labtag">🧪 Lab</span><span class="tag min">write it first, then press → to see each answer</span></div>
+  <h2>Eight practice questions, with real answers</h2>
+  <div class="ansgrid p8">
+    <div class="ans"><h5>1 · How many orders were cancelled?</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.countDocuments({ status: &quot;cancelled&quot; })</code></pre></div><div class="sqlwin res out"><pre><code class="nohighlight plain">6458</code></pre></div></div>
+    <div class="ans"><h5>2 · The 3 latest 1-star orders in Bhaktapur</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.find(
+  { city: &quot;Bhaktapur&quot;, rating: 1 },
+  { _id: 0, order_id: 1, restaurant: 1, delivery_min: 1, ordered_at: 1 }
+).sort({ ordered_at: -1 }).limit(3)</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th class="n">order_id</th><th>ordered_at</th><th>restaurant</th><th class="n">delivery_min</th></tr><tr><td class="n">191286</td><td>2026-10-09T14:10Z</td><td>Oven Story Nepal</td><td class="n">50</td></tr><tr><td class="n">183207</td><td>2026-08-21T13:35Z</td><td>Newa Swad</td><td class="n">48</td></tr><tr><td class="n">176907</td><td>2026-07-13T15:08Z</td><td>Oven Story Nepal</td><td class="n">50</td></tr></table></div></div>
+    <div class="ans"><h5>3 · The 3 oldest restaurants (opened before 2015)</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.restaurants.find(
+  { opened: { $lt: 2015 } },
+  { _id: 0, name: 1, opened: 1, &quot;address.city&quot;: 1 }
+).sort({ opened: 1, name: 1 }).limit(3)</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>name</th><th>address.city</th><th class="n">opened</th></tr><tr><td>Jhol Junction</td><td>Kathmandu</td><td class="n">2012</td></tr><tr><td>Mithai and More</td><td>Kathmandu</td><td class="n">2012</td></tr><tr><td>Newa Swad</td><td>Bhaktapur</td><td class="n">2012</td></tr></table></div></div>
+    <div class="ans"><h5>4 · Top 3 riders by number of orders</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.aggregate([
+  { $group: { _id: &quot;$rider&quot;, deliveries: { $sum: 1 } } },
+  { $sort: { deliveries: -1 } },
+  { $limit: 3 }
+])</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>_id</th><th class="n">deliveries</th></tr><tr><td>Deepa Chaudhary</td><td class="n">1453</td></tr><tr><td>Aasha Karki</td><td class="n">1405</td></tr><tr><td>Yogesh Yadav</td><td class="n">1402</td></tr></table></div></div>
+    <div class="ans"><h5>5 · Average delivery time per city, fastest first</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.aggregate([
+  { $match: { status: &quot;delivered&quot; } },
+  { $group: { _id: &quot;$city&quot;, avg_min: { $avg: &quot;$delivery_min&quot; } } },
+  { $project: { avg_min: { $round: [&quot;$avg_min&quot;, 1] } } },
+  { $sort: { avg_min: 1 } }
+])</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>_id</th><th class="n">avg_min</th></tr><tr><td>Dharan</td><td class="n">25.1</td></tr><tr><td>Biratnagar</td><td class="n">26.1</td></tr><tr><td>Butwal</td><td class="n">26.1</td></tr><tr><td>Pokhara</td><td class="n">26.9</td></tr><tr><td>Chitwan</td><td class="n">27.9</td></tr><tr><td>Bhaktapur</td><td class="n">29.1</td></tr><tr><td>Lalitpur</td><td class="n">30.9</td></tr><tr><td>Kathmandu</td><td class="n">32.9</td></tr></table></div></div>
+    <div class="ans"><h5>6 · How often was each coupon used?</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.aggregate([
+  { $match: { coupon: { $exists: true } } },
+  { $group: { _id: &quot;$coupon&quot;, used: { $sum: 1 } } },
+  { $sort: { used: -1 } }
+])</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>_id</th><th class="n">used</th></tr><tr><td>KHAJA50</td><td class="n">4368</td></tr><tr><td>MOMO10</td><td class="n">4279</td></tr><tr><td>FIRSTORDER</td><td class="n">3532</td></tr><tr><td>DASHAIN25</td><td class="n">806</td></tr><tr><td>NEWYEAR20</td><td class="n">97</td></tr></table></div></div>
+    <div class="ans"><h5>7 · The 3 busiest days (Nepal date)</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.aggregate([
+  { $group: {
+      _id: { $dateToString: { format: &quot;%Y-%m-%d&quot;, date: &quot;$ordered_at&quot;,
+                              timezone: &quot;Asia/Kathmandu&quot; } },
+      orders: { $sum: 1 } } },
+  { $sort: { orders: -1 } },
+  { $limit: 3 }
+])</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>_id</th><th class="n">orders</th></tr><tr><td>2025-12-31</td><td class="n">409</td></tr><tr><td>2026-02-14</td><td class="n">387</td></tr><tr><td>2025-02-14</td><td class="n">305</td></tr></table></div></div>
+    <div class="ans"><h5>8 · The 3 best-rated cuisines</h5><div class="sqlwin xs"><pre><code class="language-javascript">db.orders.aggregate([
+  { $match: { rating: { $exists: true } } },
+  { $group: { _id: &quot;$cuisine&quot;, ratings: { $sum: 1 }, avg_rating: { $avg: &quot;$rating&quot; } } },
+  { $project: { ratings: 1, avg_rating: { $round: [&quot;$avg_rating&quot;, 2] } } },
+  { $sort: { avg_rating: -1 } },
+  { $limit: 3 }
+])</code></pre></div><div class="sqlwin res out"><table class="grid sm"><tr><th>_id</th><th class="n">ratings</th><th class="n">avg_rating</th></tr><tr><td>Korean</td><td class="n">2888</td><td class="n">4.18</td></tr><tr><td>Bakery</td><td class="n">3574</td><td class="n">4.16</td></tr><tr><td>Thakali</td><td class="n">7529</td><td class="n">4.15</td></tr></table></div></div>
+  </div>
+</section>
+
+<section data-part="lab" data-label="🏆 Final quiz" class="nosteps">
+<div class="toprow"><span class="kicker">🏆 Final quiz</span><span class="tag try">🎯 click an answer</span><span class="tag min">score: <b data-score>0 / 10</b></span></div>
+  <h2>Ten questions: MongoDB champion?</h2>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="1"><p class="qn">Question 1 of 10</p><p class="qt">In MongoDB, what is a <b>collection</b>?</p><div class="opts"><button><i>A</i>A backup file</button><button><i>B</i>A group of documents, like a table</button><button><i>C</i>One field of a document</button><button><i>D</i>A list of indexes</button></div><p class="why"><b>B.</b> Database → collection → document → field, like database → table → row → column.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 2 of 10</p><p class="qt"><span class="mono">db.orders.find()</span> matches 100,000 documents. How many does the shell show at first?</p><div class="opts"><button><i>A</i>All 100,000</button><button><i>B</i>20, then type <b>it</b> for more</button><button><i>C</i>Only 1</button><button><i>D</i>None, it is too many</button></div><p class="why"><b>B.</b> It shows 20 at a time. Use a filter or limit() to see what you really want.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 3 of 10</p><p class="qt">You add a <span class="mono">note</span> field to one order. What does MongoDB do?</p><div class="opts"><button><i>A</i>Saves it in that document only</button><button><i>B</i>Error: unknown column</button><button><i>C</i>Adds note to all 100,000 documents</button><button><i>D</i>Asks you to ALTER the collection</button></div><p class="why"><b>A.</b> Flexible schema. MySQL said "Unknown column", PostgreSQL said "does not exist".</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 4 of 10</p><p class="qt">Which stage is the SQL <b>GROUP BY</b>?</p><div class="opts"><button><i>A</i>$match</button><button><i>B</i>$project</button><button><i>C</i>$group</button><button><i>D</i>$unwind</button></div><p class="why"><b>C.</b> $match = WHERE, $group = GROUP BY, $project = choosing SELECT columns, $sort = ORDER BY.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 5 of 10</p><p class="qt">Which stage joins <span class="mono">orders</span> with <span class="mono">restaurants</span>?</p><div class="opts"><button><i>A</i>$join</button><button><i>B</i>$lookup</button><button><i>C</i>$merge</button><button><i>D</i>$link</button></div><p class="why"><b>B.</b> $lookup with from, localField, foreignField and as.</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 6 of 10</p><p class="qt">Why did grouping by <span class="mono">$hour</span> without a time zone give the wrong busiest hour?</p><div class="opts"><button><i>A</i>The CSV was broken</button><button><i>B</i>$hour only works on strings</button><button><i>C</i>Compass rounds hours</button><button><i>D</i>Dates are stored in UTC; Nepal is UTC+5:45</button></div><p class="why"><b>D.</b> Pass timezone: "Asia/Kathmandu" to get Nepal hours: the real peak is 20:00.</p></div>
+    <div class="qcard" data-answer="0"><p class="qn">Question 7 of 10</p><p class="qt">What did <span class="mono">createIndex({ customer: 1 })</span> change for Kiran Limbu's orders?</p><div class="opts"><button><i>A</i>Documents examined: 100,000 → 49</button><button><i>B</i>The orders were sorted on disk</button><button><i>C</i>Duplicate names were deleted</button><button><i>D</i>Nothing until a restart</button></div><p class="why"><b>A.</b> A collection scan became an index scan (IXSCAN).</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 8 of 10</p><p class="qt">Orders delivered in under 20 minutes averaged <b>4.75 stars</b>. Orders taking 50 to 60 minutes averaged…?</p><div class="opts"><button><i>A</i>4.6</button><button><i>B</i>3.9</button><button><i>C</i>2.0</button><button><i>D</i>Exactly the same</button></div><p class="why"><b>C.</b> A <span class="mono">$bucket</span> on delivery_min gave 1.96 stars for 50 to 60 minutes. Late food = angry reviews.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 9 of 10</p><p class="qt">Best default for an <b>airline seat booking</b> system?</p><div class="opts"><button><i>A</i>MongoDB, because it is NoSQL</button><button><i>B</i>A SQL database with strict constraints and transactions</button><button><i>C</i>A CSV file</button><button><i>D</i>Redis only</button></div><p class="why"><b>B.</b> No seat may be sold twice: relational constraints and ACID transactions are the natural fit.</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 10 of 10</p><p class="qt">An order's items should be…</p><div class="opts"><button><i>A</i>In a separate collection, always</button><button><i>B</i>In a text field separated by "|"</button><button><i>C</i>Copied into the restaurant document</button><button><i>D</i>Embedded as an array inside the order</button></div><p class="why"><b>D.</b> They belong to that order, are read with it and the list is small: embed.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+</section>
+
+<section data-part="lab" data-label="Cheat sheet" class="nosteps">
+<div class="toprow"><span class="kicker">Take-away</span><span class="tag th">📌 keep this slide</span></div>
+  <h2>MongoDB on one slide</h2>
+  <div class="split" style="grid-template-columns:1.1fr 0.9fr;gap:18px">
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span class="mg">mongosh cheat sheet</span></div><pre><code class="language-javascript">use khaja_express                       // switch database
+show collections
+db.orders.find({ city: "Pokhara" }, { _id: 0, amount: 1 })
+         .sort({ amount: -1 }).limit(5)
+db.orders.countDocuments({ amount: { $gte: 500 } })
+db.orders.insertOne({ order_id: 1, items: ["Bara"] })
+db.orders.updateMany({ status: "cancelled" }, { $set: { refund: "done" } })
+db.orders.deleteMany({ customer: "Test User" })
+db.orders.aggregate([
+  { $match: { status: "delivered" } },
+  { $group: { _id: "$city", revenue: { $sum: "$amount" } } },
+  { $sort: { revenue: -1 } }
+])
+db.orders.createIndex({ customer: 1 })</code></pre></div>
+    <div>
+      <div class="icard pc"><h4>🧠 Remember</h4><p>① Document database: collections of BSON documents, flexible fields, <span class="mono">_id</span> on every one.<br>② Embed what belongs together; reference what is shared.<br>③ find(filter, projection).sort().limit() for questions; aggregate([ … ]) for reports.<br>④ Dates are stored in UTC: pass <span class="mono">"Asia/Kathmandu"</span>.<br>⑤ SQL for strict, related, money data; MongoDB for flexible, fast-changing, JSON-shaped data. Often both.</p></div>
+      <div class="callout tip mt1" style="font-size:14px"><span class="lbl">📚 Free practice</span>MongoDB documentation: <span class="mono">mongodb.com/docs</span> · free courses at <b>MongoDB University</b> (<span class="mono">learn.mongodb.com</span>) · a free cloud cluster on <b>MongoDB Atlas</b>.</div>
+      <p class="big" style="font-size:40px;font-family:var(--display);font-weight:800;margin:16px 0 4px">Thank you! <span class="grad mg">Dhanyabad</span> 🍃</p>
+      <p style="font-size:16px;color:var(--ink-dim)">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em> · <kbd>Esc</kbd> overview · <kbd>F</kbd> fullscreen</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">MongoDB · Class 2 · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/steps.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+<script src="assets/mongo.js"></script>
+</body>
+</html>
