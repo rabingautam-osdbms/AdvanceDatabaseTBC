@@ -1,0 +1,3215 @@
+dish_id,restaurant_id,name,category,price,type,spicy,available
+1,1,Mushroom Pizza,Pizza,750,veg,0,false
+2,1,Margherita Pizza,Pizza,650,veg,0,true
+3,1,Paneer Tikka Pizza,Pizza,800,veg,2,true
+4,1,Chicken Pizza,Pizza,850,non-veg,1,true
+5,1,Lassi,Drinks,150,veg,0,true
+6,2,Buff Burger,Burger,320,non-veg,1,true
+7,2,Veg Burger,Burger,280,veg,0,true
+8,2,Cheese Burger,Burger,390,non-veg,0,true
+9,2,Chicken Burger,Burger,350,non-veg,1,true
+10,2,Mineral Water,Drinks,40,veg,0,true
+11,3,Veg Thakali Set,Thakali,430,veg,1,true
+12,3,Aloo Achar,Thakali,120,veg,2,true
+13,3,Dhido Set,Thakali,500,veg,1,true
+14,3,Gundruk Soup,Thakali,150,veg,1,true
+15,3,Timur Chicken Chilli,Thakali,470,non-veg,3,true
+16,3,Coke,Drinks,100,veg,0,true
+17,3,Mineral Water,Drinks,50,veg,0,true
+18,3,Lassi,Drinks,190,veg,0,true
+19,4,Egg Bara,Newari,140,non-veg,1,true
+20,4,Chatamari,Newari,190,non-veg,1,true
+21,4,Aalu Tama,Newari,160,veg,2,true
+22,4,Choila,Newari,290,non-veg,3,true
+23,4,Kachila,Newari,310,non-veg,2,true
+24,4,Samay Baji,Newari,360,non-veg,2,true
+25,4,Juju Dhau,Newari,120,veg,0,true
+26,4,Bara,Newari,100,veg,1,false
+27,4,Yomari,Newari,100,veg,0,true
+28,4,Lassi,Drinks,160,veg,0,true
+29,4,Milk Tea,Drinks,60,veg,0,true
+30,4,Mineral Water,Drinks,40,veg,0,true
+31,5,Chilli Chicken,Chinese,410,non-veg,3,false
+32,5,Spring Roll,Chinese,240,veg,1,true
+33,5,Fried Rice,Chinese,280,non-veg,1,true
+34,5,Thukpa,Chinese,300,non-veg,2,true
+35,5,Chicken Chowmein,Chinese,260,non-veg,1,true
+36,5,Veg Chowmein,Chinese,210,veg,1,true
+37,5,Coke,Drinks,90,veg,0,true
+38,6,Chicken Pizza,Pizza,970,non-veg,1,true
+39,6,Mushroom Pizza,Pizza,860,veg,0,true
+40,6,Paneer Tikka Pizza,Pizza,920,veg,2,true
+41,6,Garlic Bread,Pizza,290,veg,0,true
+42,6,Pepperoni Pizza,Pizza,1090,non-veg,1,true
+43,6,Milk Tea,Drinks,70,veg,0,true
+44,6,Coke,Drinks,90,veg,0,true
+45,7,Paneer Momo,Momo,250,veg,1,true
+46,7,Chocolate Momo,Momo,230,veg,0,true
+47,7,Veg Momo,Momo,180,veg,1,true
+48,7,Mineral Water,Drinks,50,veg,0,true
+49,8,Buff Momo,Momo,240,non-veg,1,true
+50,8,Paneer Momo,Momo,270,veg,1,true
+51,8,Chocolate Momo,Momo,250,veg,0,true
+52,8,Sadeko Momo,Momo,310,non-veg,3,true
+53,8,C-Momo,Momo,330,non-veg,3,true
+54,8,Veg Momo,Momo,200,veg,1,true
+55,8,Chicken Momo,Momo,260,non-veg,1,true
+56,8,Fried Momo,Momo,270,non-veg,1,true
+57,8,Lassi,Drinks,200,veg,0,true
+58,8,Milk Tea,Drinks,80,veg,0,true
+59,8,Coke,Drinks,100,veg,0,true
+60,9,Gundruk Soup,Thakali,120,veg,1,true
+61,9,Dhido Set,Thakali,390,veg,1,true
+62,9,Chicken Thakali Set,Thakali,440,non-veg,1,true
+63,9,Timur Chicken Chilli,Thakali,370,non-veg,3,true
+64,9,Mutton Thakali Set,Thakali,540,non-veg,2,true
+65,9,Veg Thakali Set,Thakali,350,veg,1,true
+66,9,Mineral Water,Drinks,40,veg,0,true
+67,10,Margherita Pizza,Pizza,710,veg,0,true
+68,10,Chicken Pizza,Pizza,920,non-veg,1,true
+69,10,Garlic Bread,Pizza,270,veg,0,true
+70,10,Paneer Tikka Pizza,Pizza,870,veg,2,true
+71,10,Coke,Drinks,90,veg,0,true
+72,10,Mineral Water,Drinks,40,veg,0,true
+73,10,Milk Tea,Drinks,70,veg,0,true
+74,11,Veg Burger,Burger,430,veg,0,true
+75,11,Buff Burger,Burger,500,non-veg,1,true
+76,11,French Fries,Burger,260,veg,0,true
+77,11,Cheese Burger,Burger,600,non-veg,0,true
+78,11,Chicken Burger,Burger,540,non-veg,1,true
+79,11,Mineral Water,Drinks,60,veg,0,true
+80,11,Coke,Drinks,110,veg,0,true
+81,11,Lassi,Drinks,210,veg,0,true
+82,12,Timur Chicken Chilli,Thakali,450,non-veg,3,true
+83,12,Gundruk Soup,Thakali,140,veg,1,true
+84,12,Chicken Thakali Set,Thakali,530,non-veg,1,true
+85,12,Dhido Set,Thakali,470,veg,1,true
+86,12,Veg Thakali Set,Thakali,410,veg,1,true
+87,12,Aloo Achar,Thakali,120,veg,2,true
+88,12,Mutton Thakali Set,Thakali,650,non-veg,2,true
+89,12,Coke,Drinks,90,veg,0,true
+90,12,Mineral Water,Drinks,50,veg,0,true
+91,13,Buff Burger,Burger,430,non-veg,1,true
+92,13,Veg Burger,Burger,370,veg,0,true
+93,13,Cheese Burger,Burger,520,non-veg,0,true
+94,13,French Fries,Burger,220,veg,0,true
+95,13,Milk Tea,Drinks,70,veg,0,true
+96,14,Cheese Sandwich,Bakery,220,veg,0,true
+97,14,Chocolate Croissant,Bakery,200,veg,0,true
+98,14,Sel Roti,Bakery,40,veg,0,true
+99,14,Donut,Bakery,110,veg,0,true
+100,14,Black Forest Cake,Bakery,800,veg,0,true
+101,14,Mineral Water,Drinks,40,veg,0,true
+102,14,Milk Tea,Drinks,50,veg,0,true
+103,14,Coke,Drinks,70,veg,0,true
+104,15,Paneer Momo,Momo,200,veg,1,true
+105,15,C-Momo,Momo,240,non-veg,3,true
+106,15,Jhol Momo,Momo,210,non-veg,2,true
+107,15,Fried Momo,Momo,200,non-veg,1,true
+108,15,Sadeko Momo,Momo,230,non-veg,3,true
+109,15,Veg Momo,Momo,140,veg,1,true
+110,15,Buff Momo,Momo,170,non-veg,1,true
+111,15,Chocolate Momo,Momo,180,veg,0,true
+112,15,Chicken Momo,Momo,190,non-veg,1,true
+113,15,Kothey Momo,Momo,220,non-veg,1,true
+114,15,Mineral Water,Drinks,40,veg,0,true
+115,15,Milk Tea,Drinks,60,veg,0,true
+116,16,Sadeko Momo,Momo,290,non-veg,3,true
+117,16,Jhol Momo,Momo,260,non-veg,2,true
+118,16,Chocolate Momo,Momo,230,veg,0,true
+119,16,Paneer Momo,Momo,250,veg,1,true
+120,16,Kothey Momo,Momo,270,non-veg,1,true
+121,16,Fried Momo,Momo,250,non-veg,1,true
+122,16,Chicken Momo,Momo,240,non-veg,1,true
+123,16,Buff Momo,Momo,210,non-veg,1,true
+124,16,C-Momo,Momo,300,non-veg,3,true
+125,16,Veg Momo,Momo,180,veg,1,true
+126,16,Coke,Drinks,100,veg,0,true
+127,16,Milk Tea,Drinks,70,veg,0,true
+128,17,Butter Chicken,Indian,530,non-veg,1,true
+129,17,Veg Biryani,Indian,360,veg,2,true
+130,17,Naan,Indian,80,veg,0,true
+131,17,Dal Makhani,Indian,320,veg,1,true
+132,17,Paneer Masala,Indian,430,veg,2,true
+133,17,Milk Tea,Drinks,60,veg,0,true
+134,18,Chocolate Croissant,Bakery,220,veg,0,true
+135,18,Cheese Sandwich,Bakery,250,veg,0,true
+136,18,Black Forest Cake,Bakery,900,veg,0,true
+137,18,Donut,Bakery,120,veg,0,true
+138,18,Coke,Drinks,80,veg,0,true
+139,18,Milk Tea,Drinks,60,veg,0,true
+140,19,Veg Momo,Momo,130,veg,1,true
+141,19,Fried Momo,Momo,190,non-veg,1,true
+142,19,Buff Momo,Momo,160,non-veg,1,true
+143,19,Jhol Momo,Momo,200,non-veg,2,true
+144,19,Kothey Momo,Momo,210,non-veg,1,true
+145,19,Sadeko Momo,Momo,220,non-veg,3,true
+146,19,C-Momo,Momo,220,non-veg,3,true
+147,19,Paneer Momo,Momo,190,veg,1,true
+148,19,Chicken Momo,Momo,180,non-veg,1,true
+149,19,Coke,Drinks,70,veg,0,true
+150,19,Milk Tea,Drinks,50,veg,0,true
+151,20,Naan,Indian,90,veg,0,true
+152,20,Paneer Masala,Indian,460,veg,2,true
+153,20,Veg Biryani,Indian,380,veg,2,true
+154,20,Chicken Biryani,Indian,490,non-veg,2,true
+155,20,Dal Makhani,Indian,350,veg,1,true
+156,20,Mineral Water,Drinks,40,veg,0,true
+157,21,Paneer Tikka Pizza,Pizza,980,veg,2,true
+158,21,Margherita Pizza,Pizza,800,veg,0,true
+159,21,Pepperoni Pizza,Pizza,1160,non-veg,1,true
+160,21,Mushroom Pizza,Pizza,920,veg,0,true
+161,21,Chicken Pizza,Pizza,1040,non-veg,1,true
+162,21,Mineral Water,Drinks,50,veg,0,true
+163,21,Milk Tea,Drinks,70,veg,0,true
+164,21,Coke,Drinks,100,veg,0,true
+165,22,Mushroom Pizza,Pizza,740,veg,0,true
+166,22,Garlic Bread,Pizza,250,veg,0,true
+167,22,Paneer Tikka Pizza,Pizza,790,veg,2,true
+168,22,Pepperoni Pizza,Pizza,930,non-veg,1,true
+169,22,Margherita Pizza,Pizza,640,veg,0,true
+170,22,Coke,Drinks,80,veg,0,true
+171,22,Milk Tea,Drinks,60,veg,0,true
+172,23,Veg Thakali Set,Thakali,420,veg,1,true
+173,23,Dhido Set,Thakali,480,veg,1,true
+174,23,Aloo Achar,Thakali,120,veg,2,true
+175,23,Gundruk Soup,Thakali,140,veg,1,true
+176,23,Chicken Thakali Set,Thakali,540,non-veg,1,true
+177,23,Milk Tea,Drinks,70,veg,0,true
+178,23,Mineral Water,Drinks,50,veg,0,true
+179,23,Lassi,Drinks,180,veg,0,true
+180,24,Gundruk Soup,Thakali,130,veg,1,true
+181,24,Dhido Set,Thakali,450,veg,1,true
+182,24,Mutton Thakali Set,Thakali,620,non-veg,2,true
+183,24,Aloo Achar,Thakali,110,veg,2,true
+184,24,Chicken Thakali Set,Thakali,500,non-veg,1,true
+185,24,Lassi,Drinks,170,veg,0,true
+186,25,Gundruk Soup,Thakali,170,veg,1,true
+187,25,Veg Thakali Set,Thakali,500,veg,1,true
+188,25,Aloo Achar,Thakali,140,veg,2,true
+189,25,Dhido Set,Thakali,570,veg,1,true
+190,25,Milk Tea,Drinks,90,veg,0,false
+191,25,Lassi,Drinks,210,veg,0,true
+192,26,Kachila,Newari,290,non-veg,2,true
+193,26,Juju Dhau,Newari,120,veg,0,true
+194,26,Bara,Newari,100,veg,1,true
+195,26,Chatamari,Newari,170,non-veg,1,true
+196,26,Choila,Newari,270,non-veg,3,true
+197,26,Aalu Tama,Newari,140,veg,2,true
+198,26,Egg Bara,Newari,120,non-veg,1,true
+199,26,Yomari,Newari,100,veg,0,true
+200,26,Samay Baji,Newari,340,non-veg,2,true
+201,26,Milk Tea,Drinks,60,veg,0,true
+202,26,Coke,Drinks,80,veg,0,true
+203,27,Chicken Chowmein,Chinese,290,non-veg,1,true
+204,27,Thukpa,Chinese,330,non-veg,2,true
+205,27,Veg Chowmein,Chinese,240,veg,1,true
+206,27,Spring Roll,Chinese,270,veg,1,true
+207,27,Chilli Chicken,Chinese,470,non-veg,3,true
+208,27,Fried Rice,Chinese,320,non-veg,1,true
+209,27,Coke,Drinks,110,veg,0,true
+210,27,Lassi,Drinks,200,veg,0,true
+211,28,Veg Burger,Burger,300,veg,0,true
+212,28,Chicken Burger,Burger,380,non-veg,1,true
+213,28,French Fries,Burger,180,veg,0,true
+214,28,Cheese Burger,Burger,420,non-veg,0,true
+215,28,Buff Burger,Burger,350,non-veg,1,true
+216,28,Milk Tea,Drinks,60,veg,0,true
+217,28,Mineral Water,Drinks,40,veg,0,true
+218,29,Spring Roll,Chinese,230,veg,1,true
+219,29,Veg Chowmein,Chinese,210,veg,1,true
+220,29,Fried Rice,Chinese,280,non-veg,1,true
+221,29,Chicken Chowmein,Chinese,260,non-veg,1,true
+222,29,Chilli Chicken,Chinese,410,non-veg,3,true
+223,29,Thukpa,Chinese,290,non-veg,2,true
+224,29,Coke,Drinks,90,veg,0,true
+225,30,Aloo Achar,Thakali,120,veg,2,true
+226,30,Dhido Set,Thakali,470,veg,1,true
+227,30,Veg Thakali Set,Thakali,410,veg,1,true
+228,30,Gundruk Soup,Thakali,140,veg,1,true
+229,30,Coke,Drinks,90,veg,0,true
+230,30,Milk Tea,Drinks,70,veg,0,true
+231,30,Lassi,Drinks,180,veg,0,true
+232,31,Mushroom Pizza,Pizza,1010,veg,0,true
+233,31,Pepperoni Pizza,Pizza,1280,non-veg,1,true
+234,31,Margherita Pizza,Pizza,880,veg,0,true
+235,31,Garlic Bread,Pizza,340,veg,0,true
+236,31,Mineral Water,Drinks,50,veg,0,true
+237,32,Veg Momo,Momo,170,veg,1,true
+238,32,Jhol Momo,Momo,250,non-veg,2,true
+239,32,C-Momo,Momo,280,non-veg,3,true
+240,32,Fried Momo,Momo,240,non-veg,1,true
+241,32,Kothey Momo,Momo,260,non-veg,1,true
+242,32,Sadeko Momo,Momo,270,non-veg,3,true
+243,32,Chicken Momo,Momo,220,non-veg,1,true
+244,32,Buff Momo,Momo,200,non-veg,1,true
+245,32,Chocolate Momo,Momo,210,veg,0,true
+246,32,Paneer Momo,Momo,240,veg,1,true
+247,32,Coke,Drinks,90,veg,0,true
+248,32,Mineral Water,Drinks,40,veg,0,true
+249,32,Lassi,Drinks,170,veg,0,true
+250,33,Veg Momo,Momo,170,veg,1,true
+251,33,Fried Momo,Momo,240,non-veg,1,true
+252,33,Buff Momo,Momo,210,non-veg,1,true
+253,33,Jhol Momo,Momo,250,non-veg,2,true
+254,33,Paneer Momo,Momo,240,veg,1,true
+255,33,Kothey Momo,Momo,260,non-veg,1,true
+256,33,Chicken Momo,Momo,230,non-veg,1,true
+257,33,Chocolate Momo,Momo,220,veg,0,false
+258,33,C-Momo,Momo,290,non-veg,3,true
+259,33,Sadeko Momo,Momo,270,non-veg,3,true
+260,33,Coke,Drinks,90,veg,0,true
+261,33,Lassi,Drinks,170,veg,0,true
+262,33,Milk Tea,Drinks,70,veg,0,true
+263,34,Thukpa,Chinese,230,non-veg,2,true
+264,34,Chilli Chicken,Chinese,320,non-veg,3,true
+265,34,Spring Roll,Chinese,180,veg,1,true
+266,34,Fried Rice,Chinese,220,non-veg,1,true
+267,34,Lassi,Drinks,140,veg,0,true
+268,35,Garlic Bread,Pizza,290,veg,0,true
+269,35,Chicken Pizza,Pizza,970,non-veg,1,true
+270,35,Margherita Pizza,Pizza,740,veg,0,true
+271,35,Mushroom Pizza,Pizza,860,veg,0,true
+272,35,Pepperoni Pizza,Pizza,1090,non-veg,1,true
+273,35,Paneer Tikka Pizza,Pizza,920,veg,2,true
+274,35,Coke,Drinks,90,veg,0,true
+275,36,Egg Bara,Newari,170,non-veg,1,true
+276,36,Choila,Newari,360,non-veg,3,true
+277,36,Chatamari,Newari,230,non-veg,1,true
+278,36,Bara,Newari,130,veg,1,true
+279,36,Yomari,Newari,130,veg,0,true
+280,36,Aalu Tama,Newari,190,veg,2,true
+281,36,Kachila,Newari,380,non-veg,2,true
+282,36,Coke,Drinks,100,veg,0,true
+283,37,Tteokbokki,Korean,390,veg,3,true
+284,37,Korean Fried Chicken,Korean,610,non-veg,2,true
+285,37,Ramen,Korean,410,non-veg,2,true
+286,37,Bibimbap,Korean,490,non-veg,1,true
+287,37,Lassi,Drinks,150,veg,0,true
+288,37,Milk Tea,Drinks,60,veg,0,true
+289,38,Chicken Chowmein,Chinese,210,non-veg,1,true
+290,38,Fried Rice,Chinese,230,non-veg,1,true
+291,38,Thukpa,Chinese,240,non-veg,2,true
+292,38,Veg Chowmein,Chinese,170,veg,1,true
+293,38,Spring Roll,Chinese,190,veg,1,true
+294,38,Lassi,Drinks,140,veg,0,true
+295,38,Coke,Drinks,80,veg,0,true
+296,39,Egg Bara,Newari,120,non-veg,1,true
+297,39,Juju Dhau,Newari,110,veg,0,true
+298,39,Chatamari,Newari,160,non-veg,1,true
+299,39,Choila,Newari,250,non-veg,3,true
+300,39,Yomari,Newari,90,veg,0,true
+301,39,Bara,Newari,90,veg,1,true
+302,39,Aalu Tama,Newari,140,veg,2,false
+303,39,Kachila,Newari,270,non-veg,2,true
+304,39,Lassi,Drinks,140,veg,0,true
+305,40,Korean Fried Chicken,Korean,520,non-veg,2,true
+306,40,Tteokbokki,Korean,330,veg,3,true
+307,40,Bibimbap,Korean,410,non-veg,1,true
+308,40,Ramen,Korean,340,non-veg,2,true
+309,40,Coke,Drinks,70,veg,0,true
+310,40,Lassi,Drinks,130,veg,0,true
+311,41,Jhol Momo,Momo,210,non-veg,2,true
+312,41,Kothey Momo,Momo,220,non-veg,1,true
+313,41,Veg Momo,Momo,140,veg,1,true
+314,41,C-Momo,Momo,240,non-veg,3,true
+315,41,Fried Momo,Momo,200,non-veg,1,true
+316,41,Chocolate Momo,Momo,180,veg,0,true
+317,41,Buff Momo,Momo,170,non-veg,1,true
+318,41,Paneer Momo,Momo,200,veg,1,true
+319,41,Chicken Momo,Momo,190,non-veg,1,true
+320,41,Lassi,Drinks,140,veg,0,true
+321,41,Milk Tea,Drinks,60,veg,0,true
+322,42,Fried Rice,Chinese,220,non-veg,1,true
+323,42,Veg Chowmein,Chinese,160,veg,1,true
+324,42,Thukpa,Chinese,220,non-veg,2,true
+325,42,Spring Roll,Chinese,180,veg,1,true
+326,42,Chicken Chowmein,Chinese,200,non-veg,1,true
+327,42,Chilli Chicken,Chinese,310,non-veg,3,true
+328,42,Coke,Drinks,70,veg,0,true
+329,42,Mineral Water,Drinks,40,veg,0,true
+330,42,Milk Tea,Drinks,50,veg,0,true
+331,43,Veg Biryani,Indian,380,veg,2,true
+332,43,Paneer Masala,Indian,460,veg,2,true
+333,43,Butter Chicken,Indian,560,non-veg,1,true
+334,43,Dal Makhani,Indian,350,veg,1,true
+335,43,Milk Tea,Drinks,70,veg,0,true
+336,44,Dal Makhani,Indian,340,veg,1,true
+337,44,Paneer Masala,Indian,440,veg,2,true
+338,44,Naan,Indian,80,veg,0,true
+339,44,Butter Chicken,Indian,550,non-veg,1,false
+340,44,Veg Biryani,Indian,370,veg,2,true
+341,44,Chicken Biryani,Indian,480,non-veg,2,true
+342,44,Mineral Water,Drinks,40,veg,0,true
+343,45,Sadeko Momo,Momo,260,non-veg,3,true
+344,45,Chocolate Momo,Momo,200,veg,0,true
+345,45,Paneer Momo,Momo,230,veg,1,true
+346,45,Jhol Momo,Momo,240,non-veg,2,true
+347,45,Buff Momo,Momo,190,non-veg,1,true
+348,45,Chicken Momo,Momo,210,non-veg,1,true
+349,45,Fried Momo,Momo,230,non-veg,1,false
+350,45,Kothey Momo,Momo,250,non-veg,1,true
+351,45,Mineral Water,Drinks,40,veg,0,true
+352,45,Milk Tea,Drinks,60,veg,0,true
+353,45,Coke,Drinks,90,veg,0,true
+354,46,Chicken Momo,Momo,190,non-veg,1,true
+355,46,Buff Momo,Momo,170,non-veg,1,true
+356,46,Veg Momo,Momo,140,veg,1,true
+357,46,Paneer Momo,Momo,200,veg,1,false
+358,46,Chocolate Momo,Momo,180,veg,0,true
+359,46,Sadeko Momo,Momo,230,non-veg,3,true
+360,46,C-Momo,Momo,240,non-veg,3,true
+361,46,Jhol Momo,Momo,210,non-veg,2,true
+362,46,Milk Tea,Drinks,60,veg,0,true
+363,46,Mineral Water,Drinks,40,veg,0,true
+364,46,Lassi,Drinks,140,veg,0,true
+365,47,Veg Biryani,Indian,430,veg,2,true
+366,47,Paneer Masala,Indian,520,veg,2,true
+367,47,Butter Chicken,Indian,640,non-veg,1,true
+368,47,Chicken Biryani,Indian,550,non-veg,2,true
+369,47,Lassi,Drinks,180,veg,0,true
+370,47,Coke,Drinks,100,veg,0,true
+371,47,Mineral Water,Drinks,50,veg,0,false
+372,48,Buff Momo,Momo,180,non-veg,1,true
+373,48,C-Momo,Momo,260,non-veg,3,true
+374,48,Sadeko Momo,Momo,250,non-veg,3,true
+375,48,Paneer Momo,Momo,210,veg,1,true
+376,48,Fried Momo,Momo,210,non-veg,1,true
+377,48,Chicken Momo,Momo,200,non-veg,1,true
+378,48,Kothey Momo,Momo,240,non-veg,1,true
+379,48,Chocolate Momo,Momo,190,veg,0,true
+380,48,Jhol Momo,Momo,230,non-veg,2,true
+381,48,Veg Momo,Momo,150,veg,1,true
+382,48,Lassi,Drinks,150,veg,0,true
+383,48,Milk Tea,Drinks,60,veg,0,true
+384,49,French Fries,Burger,220,veg,0,true
+385,49,Chicken Burger,Burger,460,non-veg,1,true
+386,49,Veg Burger,Burger,370,veg,0,true
+387,49,Buff Burger,Burger,430,non-veg,1,true
+388,49,Coke,Drinks,100,veg,0,true
+389,49,Lassi,Drinks,180,veg,0,true
+390,50,Naan,Indian,90,veg,0,true
+391,50,Chicken Biryani,Indian,520,non-veg,2,true
+392,50,Veg Biryani,Indian,400,veg,2,true
+393,50,Paneer Masala,Indian,480,veg,2,true
+394,50,Butter Chicken,Indian,600,non-veg,1,true
+395,50,Dal Makhani,Indian,370,veg,1,true
+396,50,Mineral Water,Drinks,50,veg,0,true
+397,50,Coke,Drinks,90,veg,0,true
+398,51,Jhol Momo,Momo,250,non-veg,2,true
+399,51,Paneer Momo,Momo,240,veg,1,true
+400,51,Fried Momo,Momo,240,non-veg,1,true
+401,51,Chicken Momo,Momo,230,non-veg,1,true
+402,51,Sadeko Momo,Momo,280,non-veg,3,true
+403,51,Buff Momo,Momo,210,non-veg,1,true
+404,51,C-Momo,Momo,290,non-veg,3,true
+405,51,Chocolate Momo,Momo,220,veg,0,true
+406,51,Mineral Water,Drinks,50,veg,0,false
+407,51,Lassi,Drinks,170,veg,0,true
+408,51,Coke,Drinks,90,veg,0,true
+409,52,Spring Roll,Chinese,200,veg,1,true
+410,52,Chicken Chowmein,Chinese,220,non-veg,1,true
+411,52,Chilli Chicken,Chinese,350,non-veg,3,true
+412,52,Fried Rice,Chinese,240,non-veg,1,true
+413,52,Thukpa,Chinese,250,non-veg,2,true
+414,52,Coke,Drinks,80,veg,0,true
+415,52,Milk Tea,Drinks,60,veg,0,true
+416,52,Lassi,Drinks,150,veg,0,true
+417,53,Dal Makhani,Indian,330,veg,1,true
+418,53,Paneer Masala,Indian,430,veg,2,true
+419,53,Veg Biryani,Indian,360,veg,2,true
+420,53,Chicken Biryani,Indian,460,non-veg,2,true
+421,53,Butter Chicken,Indian,530,non-veg,1,true
+422,53,Milk Tea,Drinks,60,veg,0,true
+423,54,Fried Momo,Momo,210,non-veg,1,false
+424,54,Chicken Momo,Momo,200,non-veg,1,true
+425,54,C-Momo,Momo,250,non-veg,3,true
+426,54,Jhol Momo,Momo,220,non-veg,2,true
+427,54,Paneer Momo,Momo,210,veg,1,true
+428,54,Chocolate Momo,Momo,190,veg,0,true
+429,54,Veg Momo,Momo,150,veg,1,true
+430,54,Sadeko Momo,Momo,240,non-veg,3,false
+431,54,Kothey Momo,Momo,230,non-veg,1,true
+432,54,Lassi,Drinks,150,veg,0,true
+433,55,Kothey Momo,Momo,210,non-veg,1,true
+434,55,Chicken Momo,Momo,180,non-veg,1,true
+435,55,C-Momo,Momo,220,non-veg,3,true
+436,55,Paneer Momo,Momo,190,veg,1,true
+437,55,Fried Momo,Momo,190,non-veg,1,true
+438,55,Chocolate Momo,Momo,170,veg,0,true
+439,55,Buff Momo,Momo,160,non-veg,1,true
+440,55,Sadeko Momo,Momo,210,non-veg,3,true
+441,55,Jhol Momo,Momo,200,non-veg,2,true
+442,55,Veg Momo,Momo,130,veg,1,true
+443,55,Coke,Drinks,70,veg,0,true
+444,55,Lassi,Drinks,130,veg,0,true
+445,56,Chilli Chicken,Chinese,310,non-veg,3,true
+446,56,Veg Chowmein,Chinese,160,veg,1,true
+447,56,Chicken Chowmein,Chinese,200,non-veg,1,true
+448,56,Thukpa,Chinese,220,non-veg,2,true
+449,56,Spring Roll,Chinese,180,veg,1,true
+450,56,Lassi,Drinks,130,veg,0,true
+451,56,Coke,Drinks,70,veg,0,true
+452,57,Chocolate Momo,Momo,230,veg,0,true
+453,57,Fried Momo,Momo,250,non-veg,1,true
+454,57,Jhol Momo,Momo,270,non-veg,2,true
+455,57,Sadeko Momo,Momo,290,non-veg,3,true
+456,57,Veg Momo,Momo,180,veg,1,true
+457,57,Buff Momo,Momo,220,non-veg,1,true
+458,57,Kothey Momo,Momo,280,non-veg,1,true
+459,57,C-Momo,Momo,300,non-veg,3,true
+460,57,Coke,Drinks,100,veg,0,true
+461,57,Milk Tea,Drinks,70,veg,0,true
+462,57,Lassi,Drinks,180,veg,0,true
+463,58,Paneer Masala,Indian,440,veg,2,true
+464,58,Butter Chicken,Indian,550,non-veg,1,true
+465,58,Chicken Biryani,Indian,470,non-veg,2,false
+466,58,Naan,Indian,80,veg,0,true
+467,58,Dal Makhani,Indian,340,veg,1,true
+468,58,Veg Biryani,Indian,370,veg,2,true
+469,58,Mineral Water,Drinks,40,veg,0,true
+470,58,Coke,Drinks,80,veg,0,true
+471,58,Milk Tea,Drinks,60,veg,0,true
+472,59,Bara,Newari,110,veg,1,true
+473,59,Kachila,Newari,340,non-veg,2,true
+474,59,Egg Bara,Newari,150,non-veg,1,true
+475,59,Chatamari,Newari,200,non-veg,1,true
+476,59,Choila,Newari,320,non-veg,3,true
+477,59,Yomari,Newari,110,veg,0,true
+478,59,Aalu Tama,Newari,170,veg,2,true
+479,59,Samay Baji,Newari,400,non-veg,2,true
+480,59,Lassi,Drinks,170,veg,0,true
+481,59,Milk Tea,Drinks,70,veg,0,true
+482,60,C-Momo,Momo,250,non-veg,3,true
+483,60,Fried Momo,Momo,210,non-veg,1,true
+484,60,Veg Momo,Momo,150,veg,1,true
+485,60,Chocolate Momo,Momo,190,veg,0,true
+486,60,Kothey Momo,Momo,230,non-veg,1,true
+487,60,Paneer Momo,Momo,210,veg,1,true
+488,60,Sadeko Momo,Momo,240,non-veg,3,true
+489,60,Jhol Momo,Momo,220,non-veg,2,true
+490,60,Buff Momo,Momo,180,non-veg,1,true
+491,60,Chicken Momo,Momo,200,non-veg,1,true
+492,60,Coke,Drinks,80,veg,0,true
+493,60,Mineral Water,Drinks,40,veg,0,true
+494,60,Milk Tea,Drinks,60,veg,0,false
+495,61,C-Momo,Momo,290,non-veg,3,true
+496,61,Fried Momo,Momo,240,non-veg,1,true
+497,61,Paneer Momo,Momo,240,veg,1,true
+498,61,Jhol Momo,Momo,250,non-veg,2,false
+499,61,Buff Momo,Momo,210,non-veg,1,true
+500,61,Veg Momo,Momo,170,veg,1,true
+501,61,Kothey Momo,Momo,270,non-veg,1,true
+502,61,Sadeko Momo,Momo,280,non-veg,3,true
+503,61,Chicken Momo,Momo,230,non-veg,1,true
+504,61,Lassi,Drinks,170,veg,0,true
+505,62,Tteokbokki,Korean,410,veg,3,true
+506,62,Milk Tea,Drinks,70,veg,0,true
+507,62,Mineral Water,Drinks,40,veg,0,true
+508,62,Lassi,Drinks,160,veg,0,false
+509,63,Chicken Thakali Set,Thakali,580,non-veg,1,true
+510,63,Timur Chicken Chilli,Thakali,490,non-veg,3,true
+511,63,Gundruk Soup,Thakali,150,veg,1,true
+512,63,Veg Thakali Set,Thakali,450,veg,1,true
+513,63,Dhido Set,Thakali,510,veg,1,true
+514,63,Aloo Achar,Thakali,130,veg,2,true
+515,63,Mutton Thakali Set,Thakali,700,non-veg,2,true
+516,63,Lassi,Drinks,190,veg,0,true
+517,64,Bara,Newari,100,veg,1,true
+518,64,Aalu Tama,Newari,150,veg,2,true
+519,64,Yomari,Newari,100,veg,0,true
+520,64,Samay Baji,Newari,340,non-veg,2,false
+521,64,Egg Bara,Newari,130,non-veg,1,true
+522,64,Chatamari,Newari,180,non-veg,1,true
+523,64,Juju Dhau,Newari,120,veg,0,true
+524,64,Mineral Water,Drinks,40,veg,0,true
+525,64,Lassi,Drinks,150,veg,0,true
+526,65,Fried Rice,Chinese,230,non-veg,1,true
+527,65,Chilli Chicken,Chinese,330,non-veg,3,true
+528,65,Spring Roll,Chinese,190,veg,1,true
+529,65,Chicken Chowmein,Chinese,210,non-veg,1,true
+530,65,Thukpa,Chinese,240,non-veg,2,true
+531,65,Veg Chowmein,Chinese,170,veg,1,true
+532,65,Lassi,Drinks,140,veg,0,true
+533,66,Chicken Pizza,Pizza,920,non-veg,1,true
+534,66,Paneer Tikka Pizza,Pizza,870,veg,2,true
+535,66,Mushroom Pizza,Pizza,820,veg,0,true
+536,66,Pepperoni Pizza,Pizza,1030,non-veg,1,true
+537,66,Margherita Pizza,Pizza,710,veg,0,true
+538,66,Lassi,Drinks,160,veg,0,true
+539,67,Yomari,Newari,90,veg,0,true
+540,67,Aalu Tama,Newari,130,veg,2,true
+541,67,Samay Baji,Newari,310,non-veg,2,true
+542,67,Chatamari,Newari,160,non-veg,1,true
+543,67,Kachila,Newari,260,non-veg,2,true
+544,67,Choila,Newari,240,non-veg,3,true
+545,67,Bara,Newari,90,veg,1,true
+546,67,Juju Dhau,Newari,100,veg,0,true
+547,67,Mineral Water,Drinks,30,veg,0,false
+548,67,Lassi,Drinks,130,veg,0,true
+549,68,Chicken Burger,Burger,430,non-veg,1,true
+550,68,Buff Burger,Burger,400,non-veg,1,true
+551,68,Veg Burger,Burger,340,veg,0,true
+552,68,Cheese Burger,Burger,480,non-veg,0,true
+553,68,Mineral Water,Drinks,50,veg,0,true
+554,69,Chicken Burger,Burger,360,non-veg,1,true
+555,69,Veg Burger,Burger,280,veg,0,true
+556,69,Cheese Burger,Burger,400,non-veg,0,true
+557,69,French Fries,Burger,170,veg,0,true
+558,69,Milk Tea,Drinks,60,veg,0,false
+559,69,Coke,Drinks,80,veg,0,true
+560,69,Mineral Water,Drinks,40,veg,0,true
+561,70,Dhido Set,Thakali,450,veg,1,true
+562,70,Aloo Achar,Thakali,110,veg,2,true
+563,70,Veg Thakali Set,Thakali,400,veg,1,true
+564,70,Gundruk Soup,Thakali,140,veg,1,true
+565,70,Coke,Drinks,90,veg,0,true
+566,70,Mineral Water,Drinks,50,veg,0,true
+567,71,Black Forest Cake,Bakery,1070,veg,0,true
+568,71,Donut,Bakery,140,veg,0,true
+569,71,Cheese Sandwich,Bakery,300,veg,0,true
+570,71,Sel Roti,Bakery,60,veg,0,true
+571,71,Chocolate Croissant,Bakery,260,veg,0,true
+572,71,Mineral Water,Drinks,50,veg,0,true
+573,71,Lassi,Drinks,180,veg,0,true
+574,71,Milk Tea,Drinks,70,veg,0,true
+575,72,Veg Momo,Momo,200,veg,1,true
+576,72,Chocolate Momo,Momo,250,veg,0,true
+577,72,Paneer Momo,Momo,270,veg,1,true
+578,72,Sadeko Momo,Momo,310,non-veg,3,true
+579,72,Fried Momo,Momo,270,non-veg,1,true
+580,72,Jhol Momo,Momo,290,non-veg,2,true
+581,72,C-Momo,Momo,330,non-veg,3,true
+582,72,Kothey Momo,Momo,300,non-veg,1,true
+583,72,Buff Momo,Momo,230,non-veg,1,true
+584,72,Chicken Momo,Momo,260,non-veg,1,true
+585,72,Lassi,Drinks,200,veg,0,true
+586,72,Mineral Water,Drinks,50,veg,0,true
+587,73,Chicken Chowmein,Chinese,260,non-veg,1,true
+588,73,Veg Chowmein,Chinese,210,veg,1,true
+589,73,Spring Roll,Chinese,230,veg,1,true
+590,73,Chilli Chicken,Chinese,410,non-veg,3,true
+591,73,Thukpa,Chinese,290,non-veg,2,true
+592,73,Fried Rice,Chinese,280,non-veg,1,true
+593,73,Lassi,Drinks,170,veg,0,true
+594,74,Timur Chicken Chilli,Thakali,360,non-veg,3,true
+595,74,Chicken Thakali Set,Thakali,430,non-veg,1,true
+596,74,Dhido Set,Thakali,380,veg,1,true
+597,74,Veg Thakali Set,Thakali,330,veg,1,true
+598,74,Gundruk Soup,Thakali,110,veg,1,true
+599,74,Mutton Thakali Set,Thakali,520,non-veg,2,true
+600,74,Aloo Achar,Thakali,90,veg,2,true
+601,74,Coke,Drinks,80,veg,0,true
+602,74,Milk Tea,Drinks,60,veg,0,true
+603,75,Buff Momo,Momo,170,non-veg,1,true
+604,75,Jhol Momo,Momo,200,non-veg,2,true
+605,75,Chicken Momo,Momo,190,non-veg,1,true
+606,75,Paneer Momo,Momo,200,veg,1,true
+607,75,Fried Momo,Momo,200,non-veg,1,true
+608,75,Kothey Momo,Momo,210,non-veg,1,true
+609,75,Chocolate Momo,Momo,180,veg,0,true
+610,75,Veg Momo,Momo,140,veg,1,true
+611,75,Sadeko Momo,Momo,220,non-veg,3,true
+612,75,C-Momo,Momo,230,non-veg,3,true
+613,75,Lassi,Drinks,140,veg,0,true
+614,76,Sel Roti,Bakery,40,veg,0,true
+615,76,Cheese Sandwich,Bakery,220,veg,0,true
+616,76,Black Forest Cake,Bakery,780,veg,0,true
+617,76,Donut,Bakery,100,veg,0,true
+618,76,Chocolate Croissant,Bakery,190,veg,0,true
+619,76,Coke,Drinks,70,veg,0,true
+620,76,Mineral Water,Drinks,30,veg,0,true
+621,76,Milk Tea,Drinks,50,veg,0,true
+622,77,Samay Baji,Newari,410,non-veg,2,true
+623,77,Juju Dhau,Newari,140,veg,0,true
+624,77,Yomari,Newari,120,veg,0,true
+625,77,Chatamari,Newari,210,non-veg,1,true
+626,77,Choila,Newari,320,non-veg,3,true
+627,77,Kachila,Newari,350,non-veg,2,true
+628,77,Bara,Newari,120,veg,1,true
+629,77,Milk Tea,Drinks,70,veg,0,true
+630,77,Coke,Drinks,90,veg,0,true
+631,77,Lassi,Drinks,170,veg,0,true
+632,78,Chicken Momo,Momo,230,non-veg,1,true
+633,78,Kothey Momo,Momo,270,non-veg,1,true
+634,78,Jhol Momo,Momo,260,non-veg,2,true
+635,78,Paneer Momo,Momo,240,veg,1,true
+636,78,Veg Momo,Momo,170,veg,1,true
+637,78,Chocolate Momo,Momo,220,veg,0,true
+638,78,Fried Momo,Momo,240,non-veg,1,true
+639,78,C-Momo,Momo,290,non-veg,3,true
+640,78,Buff Momo,Momo,210,non-veg,1,false
+641,78,Lassi,Drinks,170,veg,0,true
+642,78,Milk Tea,Drinks,70,veg,0,true
+643,79,Bibimbap,Korean,660,non-veg,1,true
+644,79,Ramen,Korean,550,non-veg,2,true
+645,79,Korean Fried Chicken,Korean,820,non-veg,2,true
+646,79,Kimchi Fried Rice,Korean,580,non-veg,2,true
+647,79,Lassi,Drinks,210,veg,0,true
+648,80,Thukpa,Chinese,300,non-veg,2,true
+649,80,Chicken Chowmein,Chinese,260,non-veg,1,true
+650,80,Veg Chowmein,Chinese,210,veg,1,true
+651,80,Fried Rice,Chinese,290,non-veg,1,true
+652,80,Spring Roll,Chinese,240,veg,1,true
+653,80,Lassi,Drinks,180,veg,0,true
+654,80,Coke,Drinks,100,veg,0,true
+655,81,Veg Momo,Momo,130,veg,1,true
+656,81,Chicken Momo,Momo,180,non-veg,1,true
+657,81,Sadeko Momo,Momo,210,non-veg,3,true
+658,81,Kothey Momo,Momo,200,non-veg,1,false
+659,81,C-Momo,Momo,220,non-veg,3,false
+660,81,Paneer Momo,Momo,190,veg,1,true
+661,81,Chocolate Momo,Momo,170,veg,0,true
+662,81,Jhol Momo,Momo,200,non-veg,2,true
+663,81,Fried Momo,Momo,190,non-veg,1,true
+664,81,Mineral Water,Drinks,40,veg,0,true
+665,82,Black Forest Cake,Bakery,910,veg,0,true
+666,82,Cheese Sandwich,Bakery,250,veg,0,true
+667,82,Donut,Bakery,120,veg,0,true
+668,82,Sel Roti,Bakery,50,veg,0,true
+669,82,Chocolate Croissant,Bakery,220,veg,0,true
+670,82,Coke,Drinks,80,veg,0,true
+671,82,Milk Tea,Drinks,60,veg,0,true
+672,82,Mineral Water,Drinks,40,veg,0,true
+673,83,C-Momo,Momo,240,non-veg,3,true
+674,83,Sadeko Momo,Momo,230,non-veg,3,true
+675,83,Kothey Momo,Momo,220,non-veg,1,true
+676,83,Fried Momo,Momo,200,non-veg,1,true
+677,83,Buff Momo,Momo,170,non-veg,1,true
+678,83,Chocolate Momo,Momo,180,veg,0,true
+679,83,Jhol Momo,Momo,210,non-veg,2,true
+680,83,Paneer Momo,Momo,200,veg,1,false
+681,83,Chicken Momo,Momo,190,non-veg,1,true
+682,83,Veg Momo,Momo,150,veg,1,true
+683,83,Milk Tea,Drinks,60,veg,0,true
+684,83,Mineral Water,Drinks,40,veg,0,true
+685,84,Paneer Momo,Momo,220,veg,1,true
+686,84,Veg Momo,Momo,160,veg,1,true
+687,84,Chocolate Momo,Momo,200,veg,0,true
+688,84,Coke,Drinks,80,veg,0,false
+689,84,Milk Tea,Drinks,60,veg,0,true
+690,84,Mineral Water,Drinks,40,veg,0,true
+691,85,Paneer Momo,Momo,180,veg,1,true
+692,85,Buff Momo,Momo,160,non-veg,1,true
+693,85,Fried Momo,Momo,180,non-veg,1,true
+694,85,Veg Momo,Momo,130,veg,1,true
+695,85,Kothey Momo,Momo,200,non-veg,1,true
+696,85,C-Momo,Momo,220,non-veg,3,true
+697,85,Chocolate Momo,Momo,170,veg,0,true
+698,85,Jhol Momo,Momo,190,non-veg,2,true
+699,85,Lassi,Drinks,130,veg,0,true
+700,85,Mineral Water,Drinks,40,veg,0,true
+701,85,Milk Tea,Drinks,50,veg,0,true
+702,86,Chicken Burger,Burger,340,non-veg,1,true
+703,86,Veg Burger,Burger,270,veg,0,true
+704,86,Cheese Burger,Burger,380,non-veg,0,false
+705,86,Buff Burger,Burger,310,non-veg,1,true
+706,86,Mineral Water,Drinks,40,veg,0,true
+707,86,Milk Tea,Drinks,50,veg,0,true
+708,86,Lassi,Drinks,130,veg,0,true
+709,87,Thukpa,Chinese,270,non-veg,2,true
+710,87,Chilli Chicken,Chinese,380,non-veg,3,true
+711,87,Chicken Chowmein,Chinese,240,non-veg,1,true
+712,87,Spring Roll,Chinese,220,veg,1,true
+713,87,Fried Rice,Chinese,260,non-veg,1,true
+714,87,Lassi,Drinks,160,veg,0,true
+715,87,Milk Tea,Drinks,60,veg,0,true
+716,87,Coke,Drinks,90,veg,0,true
+717,88,Chocolate Momo,Momo,190,veg,0,true
+718,88,Veg Momo,Momo,150,veg,1,true
+719,88,Sadeko Momo,Momo,240,non-veg,3,true
+720,88,Buff Momo,Momo,180,non-veg,1,true
+721,88,C-Momo,Momo,250,non-veg,3,true
+722,88,Jhol Momo,Momo,220,non-veg,2,true
+723,88,Fried Momo,Momo,210,non-veg,1,true
+724,88,Paneer Momo,Momo,210,veg,1,true
+725,88,Kothey Momo,Momo,230,non-veg,1,true
+726,88,Chicken Momo,Momo,200,non-veg,1,true
+727,88,Milk Tea,Drinks,60,veg,0,true
+728,89,Korean Fried Chicken,Korean,710,non-veg,2,true
+729,89,Bibimbap,Korean,570,non-veg,1,false
+730,89,Ramen,Korean,480,non-veg,2,true
+731,89,Tteokbokki,Korean,450,veg,3,true
+732,89,Mineral Water,Drinks,50,veg,0,true
+733,89,Milk Tea,Drinks,70,veg,0,true
+734,90,Chilli Chicken,Chinese,370,non-veg,3,true
+735,90,Fried Rice,Chinese,250,non-veg,1,true
+736,90,Thukpa,Chinese,270,non-veg,2,true
+737,90,Veg Chowmein,Chinese,190,veg,1,true
+738,90,Chicken Chowmein,Chinese,230,non-veg,1,true
+739,90,Spring Roll,Chinese,210,veg,1,true
+740,90,Lassi,Drinks,160,veg,0,true
+741,91,Naan,Indian,80,veg,0,true
+742,91,Chicken Biryani,Indian,470,non-veg,2,true
+743,91,Butter Chicken,Indian,550,non-veg,1,true
+744,91,Veg Biryani,Indian,370,veg,2,true
+745,91,Dal Makhani,Indian,340,veg,1,true
+746,91,Paneer Masala,Indian,440,veg,2,true
+747,91,Coke,Drinks,80,veg,0,true
+748,91,Lassi,Drinks,160,veg,0,true
+749,91,Mineral Water,Drinks,40,veg,0,true
+750,92,Chicken Pizza,Pizza,790,non-veg,1,true
+751,92,Garlic Bread,Pizza,230,veg,0,true
+752,92,Paneer Tikka Pizza,Pizza,740,veg,2,true
+753,92,Margherita Pizza,Pizza,600,veg,0,true
+754,92,Coke,Drinks,70,veg,0,true
+755,92,Milk Tea,Drinks,60,veg,0,true
+756,93,Veg Burger,Burger,350,veg,0,true
+757,93,French Fries,Burger,210,veg,0,true
+758,93,Coke,Drinks,90,veg,0,true
+759,93,Mineral Water,Drinks,50,veg,0,true
+760,94,C-Momo,Momo,270,non-veg,3,true
+761,94,Sadeko Momo,Momo,260,non-veg,3,true
+762,94,Paneer Momo,Momo,230,veg,1,true
+763,94,Chocolate Momo,Momo,200,veg,0,true
+764,94,Buff Momo,Momo,190,non-veg,1,true
+765,94,Chicken Momo,Momo,220,non-veg,1,true
+766,94,Fried Momo,Momo,230,non-veg,1,true
+767,94,Kothey Momo,Momo,250,non-veg,1,true
+768,94,Jhol Momo,Momo,240,non-veg,2,true
+769,94,Coke,Drinks,90,veg,0,true
+770,95,Kachila,Newari,280,non-veg,2,true
+771,95,Choila,Newari,260,non-veg,3,true
+772,95,Egg Bara,Newari,120,non-veg,1,true
+773,95,Samay Baji,Newari,330,non-veg,2,true
+774,95,Aalu Tama,Newari,140,veg,2,true
+775,95,Juju Dhau,Newari,110,veg,0,true
+776,95,Yomari,Newari,90,veg,0,true
+777,95,Coke,Drinks,70,veg,0,true
+778,96,Cheese Sandwich,Bakery,310,veg,0,true
+779,96,Chocolate Croissant,Bakery,270,veg,0,true
+780,96,Black Forest Cake,Bakery,1110,veg,0,true
+781,96,Donut,Bakery,150,veg,0,true
+782,96,Mineral Water,Drinks,50,veg,0,true
+783,97,Gundruk Soup,Thakali,120,veg,1,true
+784,97,Veg Thakali Set,Thakali,350,veg,1,false
+785,97,Chicken Thakali Set,Thakali,450,non-veg,1,true
+786,97,Mutton Thakali Set,Thakali,550,non-veg,2,false
+787,97,Timur Chicken Chilli,Thakali,380,non-veg,3,true
+788,97,Coke,Drinks,80,veg,0,true
+789,97,Lassi,Drinks,150,veg,0,true
+790,98,Black Forest Cake,Bakery,1020,veg,0,true
+791,98,Sel Roti,Bakery,60,veg,0,true
+792,98,Donut,Bakery,140,veg,0,true
+793,98,Cheese Sandwich,Bakery,280,veg,0,true
+794,98,Chocolate Croissant,Bakery,250,veg,0,true
+795,98,Coke,Drinks,90,veg,0,true
+796,99,Chocolate Momo,Momo,170,veg,0,true
+797,99,Paneer Momo,Momo,180,veg,1,true
+798,99,Veg Momo,Momo,130,veg,1,true
+799,99,Mineral Water,Drinks,40,veg,0,true
+800,99,Coke,Drinks,70,veg,0,true
+801,100,Buff Momo,Momo,170,non-veg,1,true
+802,100,Paneer Momo,Momo,200,veg,1,true
+803,100,Veg Momo,Momo,140,veg,1,true
+804,100,Jhol Momo,Momo,210,non-veg,2,true
+805,100,Chicken Momo,Momo,190,non-veg,1,true
+806,100,Fried Momo,Momo,200,non-veg,1,true
+807,100,Sadeko Momo,Momo,230,non-veg,3,true
+808,100,Kothey Momo,Momo,220,non-veg,1,true
+809,100,C-Momo,Momo,240,non-veg,3,true
+810,100,Chocolate Momo,Momo,180,veg,0,true
+811,100,Mineral Water,Drinks,40,veg,0,true
+812,101,Ramen,Korean,460,non-veg,2,true
+813,101,Tteokbokki,Korean,440,veg,3,true
+814,101,Korean Fried Chicken,Korean,690,non-veg,2,true
+815,101,Bibimbap,Korean,560,non-veg,1,true
+816,101,Kimchi Fried Rice,Korean,490,non-veg,2,true
+817,101,Lassi,Drinks,170,veg,0,true
+818,101,Coke,Drinks,90,veg,0,true
+819,102,Chocolate Momo,Momo,230,veg,0,true
+820,102,Veg Momo,Momo,180,veg,1,true
+821,102,Kothey Momo,Momo,280,non-veg,1,true
+822,102,Paneer Momo,Momo,250,veg,1,true
+823,102,Jhol Momo,Momo,270,non-veg,2,true
+824,102,Buff Momo,Momo,220,non-veg,1,true
+825,102,Fried Momo,Momo,250,non-veg,1,true
+826,102,C-Momo,Momo,300,non-veg,3,true
+827,102,Coke,Drinks,100,veg,0,true
+828,103,Aalu Tama,Newari,200,veg,2,true
+829,103,Kachila,Newari,390,non-veg,2,true
+830,103,Chatamari,Newari,240,non-veg,1,true
+831,103,Juju Dhau,Newari,160,veg,0,true
+832,103,Choila,Newari,370,non-veg,3,true
+833,103,Yomari,Newari,130,veg,0,true
+834,103,Samay Baji,Newari,460,non-veg,2,true
+835,103,Bara,Newari,130,veg,1,true
+836,103,Coke,Drinks,100,veg,0,true
+837,103,Milk Tea,Drinks,80,veg,0,true
+838,104,Chocolate Momo,Momo,210,veg,0,false
+839,104,Paneer Momo,Momo,240,veg,1,true
+840,104,Veg Momo,Momo,170,veg,1,true
+841,104,Lassi,Drinks,170,veg,0,true
+842,104,Coke,Drinks,90,veg,0,true
+843,105,Fried Momo,Momo,260,non-veg,1,true
+844,105,Buff Momo,Momo,220,non-veg,1,true
+845,105,C-Momo,Momo,310,non-veg,3,true
+846,105,Chicken Momo,Momo,250,non-veg,1,true
+847,105,Sadeko Momo,Momo,300,non-veg,3,true
+848,105,Jhol Momo,Momo,270,non-veg,2,true
+849,105,Chocolate Momo,Momo,230,veg,0,true
+850,105,Veg Momo,Momo,180,veg,1,true
+851,105,Paneer Momo,Momo,260,veg,1,true
+852,105,Mineral Water,Drinks,50,veg,0,true
+853,106,Mushroom Pizza,Pizza,770,veg,0,true
+854,106,Paneer Tikka Pizza,Pizza,830,veg,2,true
+855,106,Garlic Bread,Pizza,260,veg,0,true
+856,106,Margherita Pizza,Pizza,670,veg,0,true
+857,106,Coke,Drinks,80,veg,0,true
+858,107,Chicken Pizza,Pizza,880,non-veg,1,true
+859,107,Paneer Tikka Pizza,Pizza,830,veg,2,true
+860,107,Margherita Pizza,Pizza,670,veg,0,true
+861,107,Mushroom Pizza,Pizza,780,veg,0,true
+862,107,Lassi,Drinks,160,veg,0,true
+863,107,Coke,Drinks,80,veg,0,true
+864,107,Milk Tea,Drinks,60,veg,0,true
+865,108,Dhido Set,Thakali,480,veg,1,true
+866,108,Gundruk Soup,Thakali,150,veg,1,true
+867,108,Mutton Thakali Set,Thakali,660,non-veg,2,true
+868,108,Chicken Thakali Set,Thakali,540,non-veg,1,true
+869,108,Veg Thakali Set,Thakali,420,veg,1,true
+870,108,Lassi,Drinks,180,veg,0,true
+871,109,Naan,Indian,90,veg,0,true
+872,109,Dal Makhani,Indian,340,veg,1,true
+873,109,Butter Chicken,Indian,560,non-veg,1,true
+874,109,Chicken Biryani,Indian,480,non-veg,2,true
+875,109,Veg Biryani,Indian,370,veg,2,true
+876,109,Paneer Masala,Indian,450,veg,2,true
+877,109,Coke,Drinks,90,veg,0,true
+878,109,Lassi,Drinks,160,veg,0,true
+879,110,Paneer Tikka Pizza,Pizza,730,veg,2,true
+880,110,Pepperoni Pizza,Pizza,860,non-veg,1,true
+881,110,Margherita Pizza,Pizza,590,veg,0,true
+882,110,Chicken Pizza,Pizza,770,non-veg,1,true
+883,110,Coke,Drinks,70,veg,0,true
+884,111,Cheese Burger,Burger,390,non-veg,0,true
+885,111,French Fries,Burger,170,veg,0,true
+886,111,Buff Burger,Burger,320,non-veg,1,true
+887,111,Veg Burger,Burger,280,veg,0,true
+888,111,Lassi,Drinks,140,veg,0,true
+889,111,Coke,Drinks,70,veg,0,true
+890,111,Mineral Water,Drinks,40,veg,0,true
+891,112,Chocolate Momo,Momo,190,veg,0,true
+892,112,Kothey Momo,Momo,230,non-veg,1,false
+893,112,Veg Momo,Momo,150,veg,1,true
+894,112,Sadeko Momo,Momo,240,non-veg,3,true
+895,112,Chicken Momo,Momo,200,non-veg,1,true
+896,112,Fried Momo,Momo,210,non-veg,1,true
+897,112,Jhol Momo,Momo,220,non-veg,2,true
+898,112,Buff Momo,Momo,180,non-veg,1,true
+899,112,C-Momo,Momo,250,non-veg,3,true
+900,112,Paneer Momo,Momo,210,veg,1,true
+901,112,Milk Tea,Drinks,60,veg,0,true
+902,113,Fried Momo,Momo,240,non-veg,1,true
+903,113,C-Momo,Momo,280,non-veg,3,true
+904,113,Chicken Momo,Momo,230,non-veg,1,true
+905,113,Chocolate Momo,Momo,210,veg,0,true
+906,113,Kothey Momo,Momo,260,non-veg,1,true
+907,113,Jhol Momo,Momo,250,non-veg,2,true
+908,113,Veg Momo,Momo,170,veg,1,true
+909,113,Paneer Momo,Momo,240,veg,1,true
+910,113,Sadeko Momo,Momo,270,non-veg,3,true
+911,113,Milk Tea,Drinks,70,veg,0,true
+912,113,Mineral Water,Drinks,50,veg,0,true
+913,113,Coke,Drinks,90,veg,0,false
+914,114,Garlic Bread,Pizza,350,veg,0,true
+915,114,Margherita Pizza,Pizza,900,veg,0,true
+916,114,Mushroom Pizza,Pizza,1040,veg,0,true
+917,114,Paneer Tikka Pizza,Pizza,1110,veg,2,true
+918,114,Pepperoni Pizza,Pizza,1310,non-veg,1,true
+919,114,Chicken Pizza,Pizza,1170,non-veg,1,true
+920,114,Milk Tea,Drinks,80,veg,0,true
+921,114,Mineral Water,Drinks,60,veg,0,true
+922,114,Lassi,Drinks,210,veg,0,true
+923,115,Chilli Chicken,Chinese,320,non-veg,3,true
+924,115,Thukpa,Chinese,230,non-veg,2,true
+925,115,Veg Chowmein,Chinese,160,veg,1,true
+926,115,Fried Rice,Chinese,220,non-veg,1,true
+927,115,Spring Roll,Chinese,180,veg,1,true
+928,115,Chicken Chowmein,Chinese,200,non-veg,1,true
+929,115,Lassi,Drinks,140,veg,0,true
+930,116,Kachila,Newari,300,non-veg,2,true
+931,116,Yomari,Newari,100,veg,0,true
+932,116,Choila,Newari,280,non-veg,3,true
+933,116,Chatamari,Newari,180,non-veg,1,true
+934,116,Egg Bara,Newari,130,non-veg,1,true
+935,116,Juju Dhau,Newari,120,veg,0,true
+936,116,Aalu Tama,Newari,150,veg,2,true
+937,116,Coke,Drinks,80,veg,0,true
+938,116,Lassi,Drinks,150,veg,0,true
+939,116,Milk Tea,Drinks,60,veg,0,true
+940,117,Ramen,Korean,350,non-veg,2,true
+941,117,Korean Fried Chicken,Korean,530,non-veg,2,true
+942,117,Kimchi Fried Rice,Korean,370,non-veg,2,true
+943,117,Bibimbap,Korean,420,non-veg,1,true
+944,117,Tteokbokki,Korean,340,veg,3,true
+945,117,Lassi,Drinks,130,veg,0,true
+946,118,Butter Chicken,Indian,600,non-veg,1,true
+947,118,Naan,Indian,90,veg,0,true
+948,118,Chicken Biryani,Indian,520,non-veg,2,true
+949,118,Dal Makhani,Indian,370,veg,1,true
+950,118,Veg Biryani,Indian,400,veg,2,true
+951,118,Paneer Masala,Indian,480,veg,2,true
+952,118,Milk Tea,Drinks,70,veg,0,true
+953,118,Lassi,Drinks,170,veg,0,true
+954,118,Coke,Drinks,90,veg,0,true
+955,119,Chilli Chicken,Chinese,430,non-veg,3,true
+956,119,Fried Rice,Chinese,300,non-veg,1,true
+957,119,Veg Chowmein,Chinese,220,veg,1,true
+958,119,Spring Roll,Chinese,250,veg,1,true
+959,119,Chicken Chowmein,Chinese,270,non-veg,1,false
+960,119,Thukpa,Chinese,310,non-veg,2,true
+961,119,Lassi,Drinks,180,veg,0,true
+962,119,Milk Tea,Drinks,70,veg,0,true
+963,119,Mineral Water,Drinks,50,veg,0,true
+964,120,Bara,Newari,110,veg,1,true
+965,120,Juju Dhau,Newari,130,veg,0,true
+966,120,Yomari,Newari,110,veg,0,true
+967,120,Aalu Tama,Newari,160,veg,2,true
+968,120,Mineral Water,Drinks,40,veg,0,true
+969,120,Milk Tea,Drinks,60,veg,0,true
+970,121,Cheese Sandwich,Bakery,270,veg,0,true
+971,121,Donut,Bakery,130,veg,0,true
+972,121,Chocolate Croissant,Bakery,240,veg,0,true
+973,121,Black Forest Cake,Bakery,990,veg,0,true
+974,121,Milk Tea,Drinks,70,veg,0,true
+975,121,Coke,Drinks,90,veg,0,true
+976,122,Margherita Pizza,Pizza,660,veg,0,true
+977,122,Pepperoni Pizza,Pizza,970,non-veg,1,true
+978,122,Garlic Bread,Pizza,250,veg,0,true
+979,122,Paneer Tikka Pizza,Pizza,820,veg,2,true
+980,122,Chicken Pizza,Pizza,870,non-veg,1,true
+981,122,Mushroom Pizza,Pizza,760,veg,0,true
+982,122,Lassi,Drinks,150,veg,0,true
+983,122,Mineral Water,Drinks,40,veg,0,true
+984,122,Coke,Drinks,80,veg,0,true
+985,123,Kothey Momo,Momo,260,non-veg,1,true
+986,123,Fried Momo,Momo,230,non-veg,1,true
+987,123,Jhol Momo,Momo,250,non-veg,2,true
+988,123,Paneer Momo,Momo,230,veg,1,true
+989,123,Sadeko Momo,Momo,270,non-veg,3,true
+990,123,Veg Momo,Momo,170,veg,1,true
+991,123,Chocolate Momo,Momo,210,veg,0,true
+992,123,C-Momo,Momo,280,non-veg,3,false
+993,123,Chicken Momo,Momo,220,non-veg,1,true
+994,123,Coke,Drinks,90,veg,0,true
+995,123,Lassi,Drinks,170,veg,0,true
+996,124,Mushroom Pizza,Pizza,810,veg,0,true
+997,124,Chicken Pizza,Pizza,920,non-veg,1,true
+998,124,Margherita Pizza,Pizza,700,veg,0,true
+999,124,Paneer Tikka Pizza,Pizza,860,veg,2,true
+1000,124,Garlic Bread,Pizza,270,veg,0,true
+1001,124,Pepperoni Pizza,Pizza,1030,non-veg,1,true
+1002,124,Coke,Drinks,90,veg,0,true
+1003,124,Mineral Water,Drinks,40,veg,0,true
+1004,125,Paneer Masala,Indian,580,veg,2,true
+1005,125,Chicken Biryani,Indian,620,non-veg,2,true
+1006,125,Naan,Indian,110,veg,0,true
+1007,125,Dal Makhani,Indian,440,veg,1,true
+1008,125,Veg Biryani,Indian,490,veg,2,false
+1009,125,Butter Chicken,Indian,720,non-veg,1,true
+1010,125,Coke,Drinks,110,veg,0,true
+1011,126,Sadeko Momo,Momo,220,non-veg,3,true
+1012,126,Kothey Momo,Momo,210,non-veg,1,true
+1013,126,Chicken Momo,Momo,190,non-veg,1,true
+1014,126,Jhol Momo,Momo,200,non-veg,2,true
+1015,126,Chocolate Momo,Momo,180,veg,0,true
+1016,126,Buff Momo,Momo,170,non-veg,1,true
+1017,126,Paneer Momo,Momo,190,veg,1,true
+1018,126,Fried Momo,Momo,190,non-veg,1,true
+1019,126,Coke,Drinks,70,veg,0,true
+1020,127,Pepperoni Pizza,Pizza,820,non-veg,1,true
+1021,127,Garlic Bread,Pizza,220,veg,0,true
+1022,127,Paneer Tikka Pizza,Pizza,690,veg,2,true
+1023,127,Mushroom Pizza,Pizza,650,veg,0,true
+1024,127,Chicken Pizza,Pizza,730,non-veg,1,true
+1025,127,Margherita Pizza,Pizza,560,veg,0,true
+1026,127,Mineral Water,Drinks,30,veg,0,true
+1027,127,Lassi,Drinks,130,veg,0,true
+1028,127,Milk Tea,Drinks,50,veg,0,true
+1029,128,Timur Chicken Chilli,Thakali,460,non-veg,3,true
+1030,128,Mutton Thakali Set,Thakali,660,non-veg,2,true
+1031,128,Veg Thakali Set,Thakali,420,veg,1,true
+1032,128,Chicken Thakali Set,Thakali,540,non-veg,1,true
+1033,128,Aloo Achar,Thakali,120,veg,2,true
+1034,128,Dhido Set,Thakali,480,veg,1,true
+1035,128,Lassi,Drinks,180,veg,0,true
+1036,128,Coke,Drinks,100,veg,0,true
+1037,129,Paneer Tikka Pizza,Pizza,1150,veg,2,false
+1038,129,Mushroom Pizza,Pizza,1080,veg,0,true
+1039,129,Garlic Bread,Pizza,360,veg,0,true
+1040,129,Pepperoni Pizza,Pizza,1360,non-veg,1,true
+1041,129,Chicken Pizza,Pizza,1220,non-veg,1,true
+1042,129,Margherita Pizza,Pizza,930,veg,0,true
+1043,129,Mineral Water,Drinks,60,veg,0,true
+1044,130,Chicken Biryani,Indian,610,non-veg,2,true
+1045,130,Naan,Indian,110,veg,0,true
+1046,130,Dal Makhani,Indian,430,veg,1,true
+1047,130,Butter Chicken,Indian,700,non-veg,1,true
+1048,130,Coke,Drinks,110,veg,0,true
+1049,130,Milk Tea,Drinks,80,veg,0,true
+1050,131,Sadeko Momo,Momo,230,non-veg,3,false
+1051,131,Kothey Momo,Momo,220,non-veg,1,true
+1052,131,Fried Momo,Momo,200,non-veg,1,true
+1053,131,Buff Momo,Momo,180,non-veg,1,true
+1054,131,Veg Momo,Momo,150,veg,1,true
+1055,131,C-Momo,Momo,240,non-veg,3,true
+1056,131,Jhol Momo,Momo,210,non-veg,2,true
+1057,131,Chocolate Momo,Momo,190,veg,0,true
+1058,131,Lassi,Drinks,150,veg,0,true
+1059,131,Milk Tea,Drinks,60,veg,0,false
+1060,132,Timur Chicken Chilli,Thakali,380,non-veg,3,true
+1061,132,Gundruk Soup,Thakali,120,veg,1,true
+1062,132,Veg Thakali Set,Thakali,350,veg,1,true
+1063,132,Chicken Thakali Set,Thakali,450,non-veg,1,true
+1064,132,Mutton Thakali Set,Thakali,550,non-veg,2,true
+1065,132,Dhido Set,Thakali,400,veg,1,true
+1066,132,Aloo Achar,Thakali,100,veg,2,true
+1067,132,Milk Tea,Drinks,60,veg,0,true
+1068,132,Coke,Drinks,80,veg,0,true
+1069,132,Lassi,Drinks,150,veg,0,true
+1070,133,Bibimbap,Korean,580,non-veg,1,true
+1071,133,Korean Fried Chicken,Korean,720,non-veg,2,true
+1072,133,Ramen,Korean,480,non-veg,2,true
+1073,133,Tteokbokki,Korean,460,veg,3,true
+1074,133,Milk Tea,Drinks,70,veg,0,true
+1075,133,Coke,Drinks,100,veg,0,true
+1076,134,Paneer Masala,Indian,520,veg,2,true
+1077,134,Naan,Indian,100,veg,0,true
+1078,134,Butter Chicken,Indian,640,non-veg,1,true
+1079,134,Chicken Biryani,Indian,550,non-veg,2,true
+1080,134,Veg Biryani,Indian,430,veg,2,true
+1081,134,Coke,Drinks,100,veg,0,true
+1082,134,Lassi,Drinks,180,veg,0,true
+1083,134,Mineral Water,Drinks,50,veg,0,false
+1084,135,Black Forest Cake,Bakery,940,veg,0,true
+1085,135,Donut,Bakery,130,veg,0,true
+1086,135,Chocolate Croissant,Bakery,230,veg,0,true
+1087,135,Sel Roti,Bakery,50,veg,0,true
+1088,135,Milk Tea,Drinks,60,veg,0,true
+1089,136,Veg Thakali Set,Thakali,340,veg,1,true
+1090,136,Aloo Achar,Thakali,100,veg,2,true
+1091,136,Mutton Thakali Set,Thakali,540,non-veg,2,true
+1092,136,Dhido Set,Thakali,390,veg,1,true
+1093,136,Timur Chicken Chilli,Thakali,370,non-veg,3,true
+1094,136,Chicken Thakali Set,Thakali,440,non-veg,1,true
+1095,136,Gundruk Soup,Thakali,120,veg,1,true
+1096,136,Coke,Drinks,80,veg,0,true
+1097,137,Paneer Tikka Pizza,Pizza,700,veg,2,true
+1098,137,Garlic Bread,Pizza,220,veg,0,true
+1099,137,Margherita Pizza,Pizza,570,veg,0,true
+1100,137,Mushroom Pizza,Pizza,660,veg,0,true
+1101,137,Lassi,Drinks,130,veg,0,true
+1102,137,Coke,Drinks,70,veg,0,true
+1103,138,Mushroom Pizza,Pizza,850,veg,0,true
+1104,138,Paneer Tikka Pizza,Pizza,910,veg,2,true
+1105,138,Margherita Pizza,Pizza,740,veg,0,true
+1106,138,Garlic Bread,Pizza,280,veg,0,true
+1107,138,Pepperoni Pizza,Pizza,1080,non-veg,1,true
+1108,138,Lassi,Drinks,170,veg,0,true
+1109,139,Butter Chicken,Indian,640,non-veg,1,true
+1110,139,Dal Makhani,Indian,400,veg,1,true
+1111,139,Chicken Biryani,Indian,560,non-veg,2,false
+1112,139,Naan,Indian,100,veg,0,true
+1113,139,Paneer Masala,Indian,520,veg,2,true
+1114,139,Veg Biryani,Indian,430,veg,2,true
+1115,139,Mineral Water,Drinks,50,veg,0,true
+1116,140,Kachila,Newari,280,non-veg,2,true
+1117,140,Aalu Tama,Newari,140,veg,2,true
+1118,140,Egg Bara,Newari,120,non-veg,1,true
+1119,140,Chatamari,Newari,170,non-veg,1,true
+1120,140,Juju Dhau,Newari,110,veg,0,true
+1121,140,Yomari,Newari,90,veg,0,true
+1122,140,Bara,Newari,90,veg,1,false
+1123,140,Coke,Drinks,80,veg,0,true
+1124,141,Garlic Bread,Pizza,290,veg,0,true
+1125,141,Pepperoni Pizza,Pizza,1090,non-veg,1,true
+1126,141,Chicken Pizza,Pizza,980,non-veg,1,true
+1127,141,Mushroom Pizza,Pizza,860,veg,0,true
+1128,141,Margherita Pizza,Pizza,750,veg,0,true
+1129,141,Paneer Tikka Pizza,Pizza,920,veg,2,true
+1130,141,Milk Tea,Drinks,70,veg,0,true
+1131,141,Lassi,Drinks,170,veg,0,true
+1132,141,Mineral Water,Drinks,50,veg,0,true
+1133,142,Fried Rice,Chinese,260,non-veg,1,true
+1134,142,Veg Chowmein,Chinese,200,veg,1,true
+1135,142,Chicken Chowmein,Chinese,240,non-veg,1,true
+1136,142,Chilli Chicken,Chinese,380,non-veg,3,true
+1137,142,Thukpa,Chinese,270,non-veg,2,true
+1138,142,Spring Roll,Chinese,220,veg,1,true
+1139,142,Mineral Water,Drinks,40,veg,0,true
+1140,142,Lassi,Drinks,160,veg,0,true
+1141,143,Bara,Newari,100,veg,1,true
+1142,143,Aalu Tama,Newari,140,veg,2,true
+1143,143,Kachila,Newari,290,non-veg,2,true
+1144,143,Choila,Newari,270,non-veg,3,true
+1145,143,Juju Dhau,Newari,110,veg,0,true
+1146,143,Samay Baji,Newari,330,non-veg,2,true
+1147,143,Yomari,Newari,100,veg,0,true
+1148,143,Mineral Water,Drinks,40,veg,0,true
+1149,144,Dal Makhani,Indian,320,veg,1,true
+1150,144,Veg Biryani,Indian,360,veg,2,true
+1151,144,Paneer Masala,Indian,430,veg,2,true
+1152,144,Naan,Indian,80,veg,0,true
+1153,144,Coke,Drinks,80,veg,0,true
+1154,144,Lassi,Drinks,150,veg,0,true
+1155,144,Milk Tea,Drinks,60,veg,0,true
+1156,145,Timur Chicken Chilli,Thakali,490,non-veg,3,true
+1157,145,Gundruk Soup,Thakali,160,veg,1,true
+1158,145,Aloo Achar,Thakali,130,veg,2,true
+1159,145,Dhido Set,Thakali,520,veg,1,false
+1160,145,Chicken Thakali Set,Thakali,590,non-veg,1,true
+1161,145,Veg Thakali Set,Thakali,460,veg,1,true
+1162,145,Coke,Drinks,100,veg,0,false
+1163,146,Veg Burger,Burger,310,veg,0,true
+1164,146,French Fries,Burger,190,veg,0,true
+1165,146,Buff Burger,Burger,360,non-veg,1,true
+1166,146,Cheese Burger,Burger,440,non-veg,0,true
+1167,146,Milk Tea,Drinks,60,veg,0,false
+1168,146,Coke,Drinks,80,veg,0,true
+1169,146,Lassi,Drinks,160,veg,0,true
+1170,147,Sel Roti,Bakery,50,veg,0,true
+1171,147,Cheese Sandwich,Bakery,250,veg,0,true
+1172,147,Chocolate Croissant,Bakery,220,veg,0,true
+1173,147,Black Forest Cake,Bakery,890,veg,0,true
+1174,147,Milk Tea,Drinks,60,veg,0,true
+1175,147,Coke,Drinks,80,veg,0,true
+1176,147,Mineral Water,Drinks,40,veg,0,true
+1177,148,Veg Biryani,Indian,370,veg,2,true
+1178,148,Naan,Indian,90,veg,0,true
+1179,148,Paneer Masala,Indian,450,veg,2,true
+1180,148,Dal Makhani,Indian,340,veg,1,true
+1181,148,Milk Tea,Drinks,60,veg,0,true
+1182,148,Lassi,Drinks,160,veg,0,true
+1183,149,Aalu Tama,Newari,190,veg,2,true
+1184,149,Samay Baji,Newari,430,non-veg,2,true
+1185,149,Kachila,Newari,370,non-veg,2,true
+1186,149,Yomari,Newari,120,veg,0,true
+1187,149,Chatamari,Newari,220,non-veg,1,true
+1188,149,Juju Dhau,Newari,150,veg,0,true
+1189,149,Choila,Newari,350,non-veg,3,true
+1190,149,Coke,Drinks,100,veg,0,true
+1191,150,Sadeko Momo,Momo,210,non-veg,3,true
+1192,150,Chicken Momo,Momo,170,non-veg,1,true
+1193,150,Paneer Momo,Momo,180,veg,1,true
+1194,150,Veg Momo,Momo,130,veg,1,true
+1195,150,Buff Momo,Momo,150,non-veg,1,true
+1196,150,C-Momo,Momo,220,non-veg,3,true
+1197,150,Chocolate Momo,Momo,160,veg,0,true
+1198,150,Jhol Momo,Momo,190,non-veg,2,true
+1199,150,Lassi,Drinks,130,veg,0,true
+1200,150,Mineral Water,Drinks,30,veg,0,true
+1201,151,Aloo Achar,Thakali,100,veg,2,true
+1202,151,Timur Chicken Chilli,Thakali,400,non-veg,3,true
+1203,151,Dhido Set,Thakali,420,veg,1,true
+1204,151,Mutton Thakali Set,Thakali,580,non-veg,2,true
+1205,151,Gundruk Soup,Thakali,130,veg,1,true
+1206,151,Veg Thakali Set,Thakali,370,veg,1,true
+1207,151,Lassi,Drinks,160,veg,0,true
+1208,152,Cheese Sandwich,Bakery,220,veg,0,true
+1209,152,Chocolate Croissant,Bakery,190,veg,0,true
+1210,152,Sel Roti,Bakery,40,veg,0,true
+1211,152,Donut,Bakery,100,veg,0,true
+1212,152,Coke,Drinks,70,veg,0,true
+1213,152,Lassi,Drinks,130,veg,0,false
+1214,152,Milk Tea,Drinks,50,veg,0,false
+1215,153,Mutton Thakali Set,Thakali,500,non-veg,2,true
+1216,153,Timur Chicken Chilli,Thakali,350,non-veg,3,true
+1217,153,Chicken Thakali Set,Thakali,410,non-veg,1,true
+1218,153,Gundruk Soup,Thakali,110,veg,1,true
+1219,153,Dhido Set,Thakali,360,veg,1,true
+1220,153,Veg Thakali Set,Thakali,320,veg,1,true
+1221,153,Lassi,Drinks,140,veg,0,true
+1222,153,Mineral Water,Drinks,40,veg,0,false
+1223,153,Milk Tea,Drinks,50,veg,0,true
+1224,154,Chocolate Croissant,Bakery,250,veg,0,false
+1225,154,Donut,Bakery,140,veg,0,true
+1226,154,Sel Roti,Bakery,60,veg,0,true
+1227,154,Cheese Sandwich,Bakery,280,veg,0,true
+1228,154,Lassi,Drinks,170,veg,0,true
+1229,154,Mineral Water,Drinks,50,veg,0,true
+1230,155,Sadeko Momo,Momo,310,non-veg,3,true
+1231,155,Veg Momo,Momo,190,veg,1,true
+1232,155,Chicken Momo,Momo,260,non-veg,1,true
+1233,155,Jhol Momo,Momo,280,non-veg,2,true
+1234,155,Buff Momo,Momo,230,non-veg,1,true
+1235,155,Kothey Momo,Momo,300,non-veg,1,true
+1236,155,Paneer Momo,Momo,270,veg,1,true
+1237,155,Chocolate Momo,Momo,250,veg,0,true
+1238,155,Mineral Water,Drinks,50,veg,0,true
+1239,156,Veg Momo,Momo,130,veg,1,true
+1240,156,Buff Momo,Momo,150,non-veg,1,true
+1241,156,Sadeko Momo,Momo,200,non-veg,3,true
+1242,156,Paneer Momo,Momo,180,veg,1,true
+1243,156,Kothey Momo,Momo,200,non-veg,1,true
+1244,156,Jhol Momo,Momo,190,non-veg,2,true
+1245,156,Chocolate Momo,Momo,160,veg,0,true
+1246,156,Chicken Momo,Momo,170,non-veg,1,true
+1247,156,Lassi,Drinks,130,veg,0,true
+1248,157,Dhido Set,Thakali,410,veg,1,true
+1249,157,Chicken Thakali Set,Thakali,460,non-veg,1,true
+1250,157,Mutton Thakali Set,Thakali,560,non-veg,2,true
+1251,157,Veg Thakali Set,Thakali,360,veg,1,true
+1252,157,Gundruk Soup,Thakali,120,veg,1,true
+1253,157,Timur Chicken Chilli,Thakali,390,non-veg,3,true
+1254,157,Coke,Drinks,80,veg,0,true
+1255,158,Cheese Sandwich,Bakery,250,veg,0,true
+1256,158,Chocolate Croissant,Bakery,220,veg,0,true
+1257,158,Donut,Bakery,120,veg,0,true
+1258,158,Black Forest Cake,Bakery,910,veg,0,true
+1259,158,Milk Tea,Drinks,60,veg,0,true
+1260,159,Dhido Set,Thakali,450,veg,1,true
+1261,159,Mutton Thakali Set,Thakali,620,non-veg,2,true
+1262,159,Chicken Thakali Set,Thakali,510,non-veg,1,true
+1263,159,Veg Thakali Set,Thakali,390,veg,1,true
+1264,159,Timur Chicken Chilli,Thakali,430,non-veg,3,true
+1265,159,Aloo Achar,Thakali,110,veg,2,true
+1266,159,Gundruk Soup,Thakali,140,veg,1,false
+1267,159,Milk Tea,Drinks,70,veg,0,true
+1268,159,Lassi,Drinks,170,veg,0,false
+1269,160,Aloo Achar,Thakali,120,veg,2,true
+1270,160,Timur Chicken Chilli,Thakali,470,non-veg,3,true
+1271,160,Mutton Thakali Set,Thakali,680,non-veg,2,true
+1272,160,Veg Thakali Set,Thakali,430,veg,1,true
+1273,160,Chicken Thakali Set,Thakali,560,non-veg,1,true
+1274,160,Gundruk Soup,Thakali,150,veg,1,false
+1275,160,Mineral Water,Drinks,50,veg,0,true
+1276,161,Chocolate Croissant,Bakery,220,veg,0,true
+1277,161,Donut,Bakery,120,veg,0,true
+1278,161,Cheese Sandwich,Bakery,250,veg,0,true
+1279,161,Black Forest Cake,Bakery,910,veg,0,true
+1280,161,Milk Tea,Drinks,60,veg,0,true
+1281,161,Coke,Drinks,80,veg,0,true
+1282,162,Paneer Tikka Pizza,Pizza,910,veg,2,true
+1283,162,Mushroom Pizza,Pizza,850,veg,0,true
+1284,162,Pepperoni Pizza,Pizza,1080,non-veg,1,true
+1285,162,Garlic Bread,Pizza,280,veg,0,true
+1286,162,Lassi,Drinks,170,veg,0,true
+1287,163,Cheese Sandwich,Bakery,260,veg,0,true
+1288,163,Chocolate Croissant,Bakery,230,veg,0,true
+1289,163,Sel Roti,Bakery,50,veg,0,true
+1290,163,Black Forest Cake,Bakery,940,veg,0,true
+1291,163,Mineral Water,Drinks,40,veg,0,true
+1292,163,Coke,Drinks,80,veg,0,true
+1293,164,Jhol Momo,Momo,230,non-veg,2,false
+1294,164,Chocolate Momo,Momo,200,veg,0,true
+1295,164,C-Momo,Momo,270,non-veg,3,true
+1296,164,Paneer Momo,Momo,220,veg,1,true
+1297,164,Veg Momo,Momo,160,veg,1,true
+1298,164,Sadeko Momo,Momo,260,non-veg,3,false
+1299,164,Chicken Momo,Momo,210,non-veg,1,true
+1300,164,Fried Momo,Momo,220,non-veg,1,true
+1301,164,Buff Momo,Momo,190,non-veg,1,true
+1302,164,Mineral Water,Drinks,40,veg,0,true
+1303,164,Lassi,Drinks,160,veg,0,true
+1304,164,Milk Tea,Drinks,60,veg,0,true
+1305,165,French Fries,Burger,240,veg,0,true
+1306,165,Chicken Burger,Burger,500,non-veg,1,true
+1307,165,Cheese Burger,Burger,560,non-veg,0,true
+1308,165,Buff Burger,Burger,460,non-veg,1,true
+1309,165,Milk Tea,Drinks,80,veg,0,true
+1310,165,Coke,Drinks,110,veg,0,true
+1311,166,Spring Roll,Chinese,240,veg,1,true
+1312,166,Chicken Chowmein,Chinese,270,non-veg,1,true
+1313,166,Fried Rice,Chinese,290,non-veg,1,true
+1314,166,Chilli Chicken,Chinese,430,non-veg,3,true
+1315,166,Mineral Water,Drinks,50,veg,0,true
+1316,166,Milk Tea,Drinks,70,veg,0,true
+1317,167,Garlic Bread,Pizza,240,veg,0,true
+1318,167,Pepperoni Pizza,Pizza,920,non-veg,1,true
+1319,167,Chicken Pizza,Pizza,830,non-veg,1,true
+1320,167,Paneer Tikka Pizza,Pizza,780,veg,2,true
+1321,167,Margherita Pizza,Pizza,630,veg,0,true
+1322,167,Mineral Water,Drinks,40,veg,0,true
+1323,167,Milk Tea,Drinks,60,veg,0,true
+1324,167,Coke,Drinks,80,veg,0,true
+1325,168,Yomari,Newari,120,veg,0,true
+1326,168,Juju Dhau,Newari,140,veg,0,true
+1327,168,Kachila,Newari,350,non-veg,2,true
+1328,168,Bara,Newari,120,veg,1,true
+1329,168,Choila,Newari,330,non-veg,3,true
+1330,168,Chatamari,Newari,210,non-veg,1,false
+1331,168,Samay Baji,Newari,410,non-veg,2,true
+1332,168,Egg Bara,Newari,150,non-veg,1,true
+1333,168,Mineral Water,Drinks,50,veg,0,true
+1334,168,Lassi,Drinks,180,veg,0,true
+1335,169,Paneer Momo,Momo,190,veg,1,true
+1336,169,Kothey Momo,Momo,210,non-veg,1,false
+1337,169,Sadeko Momo,Momo,220,non-veg,3,true
+1338,169,C-Momo,Momo,230,non-veg,3,true
+1339,169,Fried Momo,Momo,190,non-veg,1,true
+1340,169,Veg Momo,Momo,140,veg,1,false
+1341,169,Chicken Momo,Momo,180,non-veg,1,true
+1342,169,Chocolate Momo,Momo,170,veg,0,true
+1343,169,Jhol Momo,Momo,200,non-veg,2,true
+1344,169,Lassi,Drinks,140,veg,0,true
+1345,169,Milk Tea,Drinks,50,veg,0,true
+1346,169,Mineral Water,Drinks,40,veg,0,true
+1347,170,Margherita Pizza,Pizza,560,veg,0,true
+1348,170,Chicken Pizza,Pizza,730,non-veg,1,true
+1349,170,Mushroom Pizza,Pizza,640,veg,0,true
+1350,170,Garlic Bread,Pizza,210,veg,0,true
+1351,170,Pepperoni Pizza,Pizza,810,non-veg,1,true
+1352,170,Paneer Tikka Pizza,Pizza,680,veg,2,true
+1353,170,Milk Tea,Drinks,50,veg,0,true
+1354,170,Lassi,Drinks,130,veg,0,true
+1355,171,Veg Momo,Momo,170,veg,1,true
+1356,171,Sadeko Momo,Momo,270,non-veg,3,true
+1357,171,Buff Momo,Momo,210,non-veg,1,true
+1358,171,Chocolate Momo,Momo,220,veg,0,true
+1359,171,Kothey Momo,Momo,260,non-veg,1,true
+1360,171,C-Momo,Momo,290,non-veg,3,true
+1361,171,Chicken Momo,Momo,230,non-veg,1,true
+1362,171,Jhol Momo,Momo,250,non-veg,2,true
+1363,171,Paneer Momo,Momo,240,veg,1,true
+1364,171,Fried Momo,Momo,240,non-veg,1,true
+1365,171,Mineral Water,Drinks,50,veg,0,true
+1366,171,Milk Tea,Drinks,70,veg,0,true
+1367,172,Veg Burger,Burger,280,veg,0,true
+1368,172,Chicken Burger,Burger,350,non-veg,1,true
+1369,172,Cheese Burger,Burger,390,non-veg,0,true
+1370,172,French Fries,Burger,170,veg,0,true
+1371,172,Mineral Water,Drinks,40,veg,0,true
+1372,173,Gundruk Soup,Thakali,120,veg,1,true
+1373,173,Aloo Achar,Thakali,100,veg,2,true
+1374,173,Chicken Thakali Set,Thakali,460,non-veg,1,true
+1375,173,Dhido Set,Thakali,410,veg,1,true
+1376,173,Timur Chicken Chilli,Thakali,390,non-veg,3,true
+1377,173,Mineral Water,Drinks,40,veg,0,true
+1378,173,Milk Tea,Drinks,60,veg,0,true
+1379,174,Butter Chicken,Indian,590,non-veg,1,true
+1380,174,Veg Biryani,Indian,400,veg,2,false
+1381,174,Chicken Biryani,Indian,510,non-veg,2,true
+1382,174,Naan,Indian,90,veg,0,true
+1383,174,Paneer Masala,Indian,480,veg,2,true
+1384,174,Dal Makhani,Indian,370,veg,1,true
+1385,174,Lassi,Drinks,170,veg,0,true
+1386,174,Milk Tea,Drinks,70,veg,0,true
+1387,174,Mineral Water,Drinks,50,veg,0,true
+1388,175,Chocolate Momo,Momo,170,veg,0,true
+1389,175,Paneer Momo,Momo,190,veg,1,true
+1390,175,Veg Momo,Momo,130,veg,1,true
+1391,175,C-Momo,Momo,220,non-veg,3,true
+1392,175,Fried Momo,Momo,190,non-veg,1,true
+1393,175,Buff Momo,Momo,160,non-veg,1,true
+1394,175,Sadeko Momo,Momo,210,non-veg,3,true
+1395,175,Kothey Momo,Momo,200,non-veg,1,true
+1396,175,Mineral Water,Drinks,40,veg,0,true
+1397,175,Coke,Drinks,70,veg,0,true
+1398,175,Milk Tea,Drinks,50,veg,0,true
+1399,176,Veg Burger,Burger,380,veg,0,true
+1400,176,French Fries,Burger,230,veg,0,true
+1401,176,Cheese Burger,Burger,540,non-veg,0,true
+1402,176,Chicken Burger,Burger,480,non-veg,1,true
+1403,176,Lassi,Drinks,190,veg,0,true
+1404,177,Naan,Indian,90,veg,0,true
+1405,177,Chicken Biryani,Indian,510,non-veg,2,false
+1406,177,Paneer Masala,Indian,480,veg,2,true
+1407,177,Veg Biryani,Indian,400,veg,2,true
+1408,177,Mineral Water,Drinks,50,veg,0,true
+1409,177,Coke,Drinks,90,veg,0,true
+1410,178,Mushroom Pizza,Pizza,850,veg,0,true
+1411,178,Paneer Tikka Pizza,Pizza,910,veg,2,true
+1412,178,Margherita Pizza,Pizza,740,veg,0,true
+1413,178,Garlic Bread,Pizza,280,veg,0,true
+1414,178,Milk Tea,Drinks,70,veg,0,true
+1415,179,Veg Chowmein,Chinese,190,veg,1,true
+1416,179,Chicken Chowmein,Chinese,240,non-veg,1,true
+1417,179,Spring Roll,Chinese,220,veg,1,true
+1418,179,Chilli Chicken,Chinese,380,non-veg,3,true
+1419,179,Lassi,Drinks,160,veg,0,true
+1420,180,Veg Thakali Set,Thakali,430,veg,1,true
+1421,180,Timur Chicken Chilli,Thakali,470,non-veg,3,true
+1422,180,Chicken Thakali Set,Thakali,550,non-veg,1,true
+1423,180,Dhido Set,Thakali,490,veg,1,true
+1424,180,Mutton Thakali Set,Thakali,680,non-veg,2,true
+1425,180,Coke,Drinks,100,veg,0,true
+1426,181,Chocolate Momo,Momo,180,veg,0,true
+1427,181,Veg Momo,Momo,140,veg,1,true
+1428,181,C-Momo,Momo,240,non-veg,3,true
+1429,181,Jhol Momo,Momo,210,non-veg,2,true
+1430,181,Paneer Momo,Momo,200,veg,1,true
+1431,181,Buff Momo,Momo,170,non-veg,1,true
+1432,181,Kothey Momo,Momo,220,non-veg,1,true
+1433,181,Sadeko Momo,Momo,230,non-veg,3,true
+1434,181,Chicken Momo,Momo,190,non-veg,1,true
+1435,181,Milk Tea,Drinks,60,veg,0,true
+1436,181,Mineral Water,Drinks,40,veg,0,true
+1437,182,Pepperoni Pizza,Pizza,1150,non-veg,1,true
+1438,182,Mushroom Pizza,Pizza,910,veg,0,true
+1439,182,Margherita Pizza,Pizza,790,veg,0,true
+1440,182,Chicken Pizza,Pizza,1030,non-veg,1,true
+1441,182,Garlic Bread,Pizza,300,veg,0,true
+1442,182,Milk Tea,Drinks,70,veg,0,false
+1443,182,Coke,Drinks,100,veg,0,true
+1444,182,Mineral Water,Drinks,50,veg,0,false
+1445,183,Chicken Momo,Momo,180,non-veg,1,true
+1446,183,Buff Momo,Momo,170,non-veg,1,true
+1447,183,Veg Momo,Momo,140,veg,1,true
+1448,183,Kothey Momo,Momo,210,non-veg,1,true
+1449,183,Paneer Momo,Momo,190,veg,1,true
+1450,183,Sadeko Momo,Momo,220,non-veg,3,true
+1451,183,Fried Momo,Momo,190,non-veg,1,false
+1452,183,C-Momo,Momo,230,non-veg,3,true
+1453,183,Chocolate Momo,Momo,170,veg,0,true
+1454,183,Milk Tea,Drinks,60,veg,0,true
+1455,183,Coke,Drinks,70,veg,0,true
+1456,183,Lassi,Drinks,140,veg,0,true
+1457,184,Fried Momo,Momo,190,non-veg,1,true
+1458,184,Sadeko Momo,Momo,220,non-veg,3,true
+1459,184,Kothey Momo,Momo,210,non-veg,1,true
+1460,184,Veg Momo,Momo,130,veg,1,true
+1461,184,Buff Momo,Momo,160,non-veg,1,true
+1462,184,C-Momo,Momo,220,non-veg,3,true
+1463,184,Chicken Momo,Momo,180,non-veg,1,true
+1464,184,Jhol Momo,Momo,200,non-veg,2,true
+1465,184,Coke,Drinks,70,veg,0,true
+1466,185,Pepperoni Pizza,Pizza,900,non-veg,1,true
+1467,185,Margherita Pizza,Pizza,610,veg,0,true
+1468,185,Paneer Tikka Pizza,Pizza,760,veg,2,true
+1469,185,Mushroom Pizza,Pizza,710,veg,0,true
+1470,185,Garlic Bread,Pizza,240,veg,0,true
+1471,185,Chicken Pizza,Pizza,800,non-veg,1,true
+1472,185,Coke,Drinks,80,veg,0,false
+1473,185,Lassi,Drinks,140,veg,0,true
+1474,186,Mutton Thakali Set,Thakali,590,non-veg,2,true
+1475,186,Chicken Thakali Set,Thakali,480,non-veg,1,true
+1476,186,Dhido Set,Thakali,430,veg,1,true
+1477,186,Aloo Achar,Thakali,110,veg,2,true
+1478,186,Gundruk Soup,Thakali,130,veg,1,true
+1479,186,Timur Chicken Chilli,Thakali,410,non-veg,3,true
+1480,186,Veg Thakali Set,Thakali,380,veg,1,true
+1481,186,Lassi,Drinks,160,veg,0,true
+1482,186,Mineral Water,Drinks,40,veg,0,true
+1483,186,Coke,Drinks,90,veg,0,true
+1484,187,Chocolate Croissant,Bakery,280,veg,0,true
+1485,187,Cheese Sandwich,Bakery,320,veg,0,true
+1486,187,Black Forest Cake,Bakery,1160,veg,0,true
+1487,187,Sel Roti,Bakery,60,veg,0,true
+1488,187,Coke,Drinks,100,veg,0,true
+1489,187,Milk Tea,Drinks,80,veg,0,true
+1490,187,Mineral Water,Drinks,50,veg,0,true
+1491,188,Thukpa,Chinese,310,non-veg,2,true
+1492,188,Fried Rice,Chinese,300,non-veg,1,true
+1493,188,Veg Chowmein,Chinese,220,veg,1,true
+1494,188,Chilli Chicken,Chinese,430,non-veg,3,true
+1495,188,Spring Roll,Chinese,250,veg,1,true
+1496,188,Chicken Chowmein,Chinese,270,non-veg,1,true
+1497,188,Milk Tea,Drinks,70,veg,0,true
+1498,188,Lassi,Drinks,180,veg,0,true
+1499,188,Coke,Drinks,100,veg,0,true
+1500,189,Garlic Bread,Pizza,210,veg,0,true
+1501,189,Mushroom Pizza,Pizza,640,veg,0,true
+1502,189,Paneer Tikka Pizza,Pizza,680,veg,2,true
+1503,189,Margherita Pizza,Pizza,550,veg,0,true
+1504,189,Lassi,Drinks,130,veg,0,false
+1505,190,C-Momo,Momo,210,non-veg,3,true
+1506,190,Chocolate Momo,Momo,160,veg,0,true
+1507,190,Sadeko Momo,Momo,210,non-veg,3,false
+1508,190,Buff Momo,Momo,150,non-veg,1,true
+1509,190,Veg Momo,Momo,130,veg,1,true
+1510,190,Paneer Momo,Momo,180,veg,1,true
+1511,190,Chicken Momo,Momo,170,non-veg,1,true
+1512,190,Kothey Momo,Momo,200,non-veg,1,true
+1513,190,Milk Tea,Drinks,50,veg,0,true
+1514,190,Mineral Water,Drinks,30,veg,0,true
+1515,190,Lassi,Drinks,130,veg,0,true
+1516,191,Tteokbokki,Korean,380,veg,3,true
+1517,191,Milk Tea,Drinks,60,veg,0,true
+1518,191,Lassi,Drinks,150,veg,0,true
+1519,191,Mineral Water,Drinks,40,veg,0,true
+1520,192,Jhol Momo,Momo,270,non-veg,2,true
+1521,192,C-Momo,Momo,310,non-veg,3,true
+1522,192,Fried Momo,Momo,260,non-veg,1,true
+1523,192,Kothey Momo,Momo,290,non-veg,1,true
+1524,192,Buff Momo,Momo,220,non-veg,1,true
+1525,192,Sadeko Momo,Momo,300,non-veg,3,true
+1526,192,Paneer Momo,Momo,260,veg,1,true
+1527,192,Chicken Momo,Momo,250,non-veg,1,true
+1528,192,Mineral Water,Drinks,50,veg,0,true
+1529,193,Chilli Chicken,Chinese,400,non-veg,3,true
+1530,193,Thukpa,Chinese,280,non-veg,2,false
+1531,193,Spring Roll,Chinese,230,veg,1,true
+1532,193,Fried Rice,Chinese,270,non-veg,1,true
+1533,193,Veg Chowmein,Chinese,210,veg,1,true
+1534,193,Chicken Chowmein,Chinese,250,non-veg,1,true
+1535,193,Coke,Drinks,90,veg,0,true
+1536,194,Chatamari,Newari,180,non-veg,1,true
+1537,194,Juju Dhau,Newari,120,veg,0,true
+1538,194,Bara,Newari,100,veg,1,true
+1539,194,Aalu Tama,Newari,150,veg,2,true
+1540,194,Kachila,Newari,290,non-veg,2,true
+1541,194,Samay Baji,Newari,340,non-veg,2,true
+1542,194,Yomari,Newari,100,veg,0,false
+1543,194,Choila,Newari,270,non-veg,3,true
+1544,194,Egg Bara,Newari,130,non-veg,1,true
+1545,194,Mineral Water,Drinks,40,veg,0,true
+1546,195,Chicken Chowmein,Chinese,200,non-veg,1,true
+1547,195,Thukpa,Chinese,230,non-veg,2,true
+1548,195,Fried Rice,Chinese,220,non-veg,1,true
+1549,195,Veg Chowmein,Chinese,160,veg,1,true
+1550,195,Spring Roll,Chinese,180,veg,1,true
+1551,195,Chilli Chicken,Chinese,320,non-veg,3,true
+1552,195,Milk Tea,Drinks,50,veg,0,true
+1553,195,Lassi,Drinks,140,veg,0,true
+1554,196,Spring Roll,Chinese,190,veg,1,false
+1555,196,Veg Chowmein,Chinese,170,veg,1,true
+1556,196,Chicken Chowmein,Chinese,210,non-veg,1,true
+1557,196,Chilli Chicken,Chinese,340,non-veg,3,true
+1558,196,Fried Rice,Chinese,230,non-veg,1,true
+1559,196,Lassi,Drinks,150,veg,0,true
+1560,196,Coke,Drinks,80,veg,0,true
+1561,196,Milk Tea,Drinks,60,veg,0,true
+1562,197,Veg Burger,Burger,360,veg,0,true
+1563,197,French Fries,Burger,210,veg,0,false
+1564,197,Chicken Burger,Burger,450,non-veg,1,true
+1565,197,Cheese Burger,Burger,500,non-veg,0,true
+1566,197,Buff Burger,Burger,420,non-veg,1,true
+1567,197,Lassi,Drinks,180,veg,0,true
+1568,197,Coke,Drinks,100,veg,0,true
+1569,197,Milk Tea,Drinks,70,veg,0,true
+1570,198,Spring Roll,Chinese,240,veg,1,true
+1571,198,Veg Chowmein,Chinese,220,veg,1,true
+1572,198,Chilli Chicken,Chinese,420,non-veg,3,true
+1573,198,Thukpa,Chinese,300,non-veg,2,true
+1574,198,Milk Tea,Drinks,70,veg,0,true
+1575,198,Lassi,Drinks,180,veg,0,true
+1576,199,Margherita Pizza,Pizza,870,veg,0,true
+1577,199,Paneer Tikka Pizza,Pizza,1070,veg,2,true
+1578,199,Pepperoni Pizza,Pizza,1270,non-veg,1,true
+1579,199,Mushroom Pizza,Pizza,1000,veg,0,true
+1580,199,Chicken Pizza,Pizza,1130,non-veg,1,true
+1581,199,Lassi,Drinks,200,veg,0,true
+1582,200,Egg Bara,Newari,120,non-veg,1,true
+1583,200,Kachila,Newari,280,non-veg,2,true
+1584,200,Aalu Tama,Newari,140,veg,2,true
+1585,200,Yomari,Newari,90,veg,0,true
+1586,200,Juju Dhau,Newari,110,veg,0,true
+1587,200,Samay Baji,Newari,320,non-veg,2,true
+1588,200,Choila,Newari,260,non-veg,3,true
+1589,200,Bara,Newari,90,veg,1,true
+1590,200,Mineral Water,Drinks,40,veg,0,true
+1591,200,Lassi,Drinks,140,veg,0,true
+1592,201,Chicken Burger,Burger,360,non-veg,1,true
+1593,201,French Fries,Burger,170,veg,0,true
+1594,201,Veg Burger,Burger,290,veg,0,true
+1595,201,Cheese Burger,Burger,400,non-veg,0,true
+1596,201,Coke,Drinks,80,veg,0,true
+1597,201,Milk Tea,Drinks,60,veg,0,true
+1598,202,Kimchi Fried Rice,Korean,470,non-veg,2,true
+1599,202,Ramen,Korean,450,non-veg,2,true
+1600,202,Korean Fried Chicken,Korean,670,non-veg,2,false
+1601,202,Tteokbokki,Korean,420,veg,3,true
+1602,202,Milk Tea,Drinks,70,veg,0,true
+1603,202,Mineral Water,Drinks,40,veg,0,true
+1604,202,Lassi,Drinks,170,veg,0,false
+1605,203,Chicken Momo,Momo,180,non-veg,1,true
+1606,203,Buff Momo,Momo,160,non-veg,1,true
+1607,203,Sadeko Momo,Momo,210,non-veg,3,true
+1608,203,Fried Momo,Momo,190,non-veg,1,true
+1609,203,Veg Momo,Momo,130,veg,1,true
+1610,203,Chocolate Momo,Momo,170,veg,0,true
+1611,203,Paneer Momo,Momo,190,veg,1,true
+1612,203,Jhol Momo,Momo,200,non-veg,2,true
+1613,203,C-Momo,Momo,220,non-veg,3,true
+1614,203,Mineral Water,Drinks,40,veg,0,true
+1615,203,Milk Tea,Drinks,50,veg,0,true
+1616,203,Lassi,Drinks,130,veg,0,true
+1617,204,Sadeko Momo,Momo,230,non-veg,3,true
+1618,204,C-Momo,Momo,240,non-veg,3,true
+1619,204,Kothey Momo,Momo,220,non-veg,1,true
+1620,204,Chicken Momo,Momo,190,non-veg,1,true
+1621,204,Chocolate Momo,Momo,180,veg,0,true
+1622,204,Veg Momo,Momo,140,veg,1,true
+1623,204,Jhol Momo,Momo,210,non-veg,2,true
+1624,204,Paneer Momo,Momo,200,veg,1,true
+1625,204,Mineral Water,Drinks,40,veg,0,true
+1626,204,Coke,Drinks,80,veg,0,true
+1627,205,Chicken Burger,Burger,400,non-veg,1,true
+1628,205,Buff Burger,Burger,370,non-veg,1,true
+1629,205,Veg Burger,Burger,310,veg,0,true
+1630,205,French Fries,Burger,190,veg,0,true
+1631,205,Coke,Drinks,80,veg,0,true
+1632,205,Milk Tea,Drinks,60,veg,0,true
+1633,205,Mineral Water,Drinks,40,veg,0,true
+1634,206,Paneer Momo,Momo,200,veg,1,true
+1635,206,Chicken Momo,Momo,190,non-veg,1,true
+1636,206,Jhol Momo,Momo,210,non-veg,2,true
+1637,206,C-Momo,Momo,240,non-veg,3,false
+1638,206,Kothey Momo,Momo,220,non-veg,1,false
+1639,206,Fried Momo,Momo,200,non-veg,1,true
+1640,206,Sadeko Momo,Momo,230,non-veg,3,true
+1641,206,Buff Momo,Momo,170,non-veg,1,true
+1642,206,Coke,Drinks,80,veg,0,false
+1643,206,Mineral Water,Drinks,40,veg,0,true
+1644,207,Bara,Newari,120,veg,1,true
+1645,207,Egg Bara,Newari,160,non-veg,1,true
+1646,207,Chatamari,Newari,220,non-veg,1,true
+1647,207,Aalu Tama,Newari,190,veg,2,true
+1648,207,Choila,Newari,350,non-veg,3,true
+1649,207,Kachila,Newari,370,non-veg,2,true
+1650,207,Juju Dhau,Newari,150,veg,0,false
+1651,207,Yomari,Newari,120,veg,0,true
+1652,207,Coke,Drinks,100,veg,0,false
+1653,207,Milk Tea,Drinks,70,veg,0,true
+1654,207,Mineral Water,Drinks,50,veg,0,true
+1655,208,Chicken Chowmein,Chinese,250,non-veg,1,true
+1656,208,Spring Roll,Chinese,220,veg,1,true
+1657,208,Thukpa,Chinese,280,non-veg,2,true
+1658,208,Chilli Chicken,Chinese,390,non-veg,3,true
+1659,208,Fried Rice,Chinese,270,non-veg,1,true
+1660,208,Coke,Drinks,90,veg,0,true
+1661,208,Mineral Water,Drinks,40,veg,0,true
+1662,208,Lassi,Drinks,170,veg,0,true
+1663,209,Sadeko Momo,Momo,270,non-veg,3,true
+1664,209,Chocolate Momo,Momo,210,veg,0,true
+1665,209,Kothey Momo,Momo,260,non-veg,1,true
+1666,209,Veg Momo,Momo,170,veg,1,true
+1667,209,Chicken Momo,Momo,220,non-veg,1,true
+1668,209,Paneer Momo,Momo,240,veg,1,true
+1669,209,Jhol Momo,Momo,250,non-veg,2,true
+1670,209,C-Momo,Momo,280,non-veg,3,true
+1671,209,Coke,Drinks,90,veg,0,false
+1672,209,Lassi,Drinks,170,veg,0,true
+1673,209,Mineral Water,Drinks,40,veg,0,true
+1674,210,Veg Biryani,Indian,430,veg,2,true
+1675,210,Dal Makhani,Indian,400,veg,1,true
+1676,210,Butter Chicken,Indian,640,non-veg,1,true
+1677,210,Naan,Indian,100,veg,0,true
+1678,210,Chicken Biryani,Indian,560,non-veg,2,true
+1679,210,Lassi,Drinks,190,veg,0,true
+1680,210,Mineral Water,Drinks,50,veg,0,true
+1681,210,Milk Tea,Drinks,70,veg,0,true
+1682,211,Mutton Thakali Set,Thakali,570,non-veg,2,true
+1683,211,Aloo Achar,Thakali,100,veg,2,true
+1684,211,Veg Thakali Set,Thakali,360,veg,1,true
+1685,211,Chicken Thakali Set,Thakali,470,non-veg,1,true
+1686,211,Dhido Set,Thakali,410,veg,1,true
+1687,211,Milk Tea,Drinks,60,veg,0,true
+1688,212,Spring Roll,Chinese,170,veg,1,true
+1689,212,Fried Rice,Chinese,200,non-veg,1,true
+1690,212,Chicken Chowmein,Chinese,190,non-veg,1,true
+1691,212,Chilli Chicken,Chinese,300,non-veg,3,true
+1692,212,Thukpa,Chinese,210,non-veg,2,true
+1693,212,Veg Chowmein,Chinese,150,veg,1,true
+1694,212,Mineral Water,Drinks,30,veg,0,true
+1695,212,Milk Tea,Drinks,50,veg,0,true
+1696,212,Lassi,Drinks,130,veg,0,true
+1697,213,Choila,Newari,250,non-veg,3,true
+1698,213,Chatamari,Newari,160,non-veg,1,true
+1699,213,Juju Dhau,Newari,110,veg,0,true
+1700,213,Aalu Tama,Newari,140,veg,2,true
+1701,213,Samay Baji,Newari,320,non-veg,2,true
+1702,213,Yomari,Newari,90,veg,0,true
+1703,213,Kachila,Newari,270,non-veg,2,true
+1704,213,Bara,Newari,90,veg,1,true
+1705,213,Mineral Water,Drinks,40,veg,0,true
+1706,213,Milk Tea,Drinks,50,veg,0,true
+1707,214,Chilli Chicken,Chinese,370,non-veg,3,true
+1708,214,Chicken Chowmein,Chinese,230,non-veg,1,true
+1709,214,Spring Roll,Chinese,210,veg,1,true
+1710,214,Thukpa,Chinese,260,non-veg,2,true
+1711,214,Veg Chowmein,Chinese,190,veg,1,true
+1712,214,Milk Tea,Drinks,60,veg,0,true
+1713,214,Lassi,Drinks,160,veg,0,true
+1714,214,Mineral Water,Drinks,40,veg,0,true
+1715,215,Fried Rice,Chinese,300,non-veg,1,true
+1716,215,Chicken Chowmein,Chinese,270,non-veg,1,true
+1717,215,Chilli Chicken,Chinese,430,non-veg,3,true
+1718,215,Veg Chowmein,Chinese,220,veg,1,true
+1719,215,Spring Roll,Chinese,250,veg,1,true
+1720,215,Thukpa,Chinese,310,non-veg,2,true
+1721,215,Mineral Water,Drinks,50,veg,0,true
+1722,215,Coke,Drinks,100,veg,0,true
+1723,216,Sadeko Momo,Momo,270,non-veg,3,true
+1724,216,Fried Momo,Momo,240,non-veg,1,true
+1725,216,Jhol Momo,Momo,250,non-veg,2,true
+1726,216,C-Momo,Momo,280,non-veg,3,true
+1727,216,Chicken Momo,Momo,220,non-veg,1,true
+1728,216,Paneer Momo,Momo,240,veg,1,false
+1729,216,Kothey Momo,Momo,260,non-veg,1,true
+1730,216,Buff Momo,Momo,200,non-veg,1,true
+1731,216,Veg Momo,Momo,170,veg,1,true
+1732,216,Chocolate Momo,Momo,210,veg,0,true
+1733,216,Mineral Water,Drinks,40,veg,0,true
+1734,216,Milk Tea,Drinks,70,veg,0,true
+1735,217,Sadeko Momo,Momo,300,non-veg,3,true
+1736,217,Chocolate Momo,Momo,240,veg,0,true
+1737,217,Jhol Momo,Momo,280,non-veg,2,true
+1738,217,Chicken Momo,Momo,250,non-veg,1,true
+1739,217,Kothey Momo,Momo,290,non-veg,1,true
+1740,217,Paneer Momo,Momo,270,veg,1,true
+1741,217,Fried Momo,Momo,270,non-veg,1,true
+1742,217,Veg Momo,Momo,190,veg,1,true
+1743,217,C-Momo,Momo,320,non-veg,3,true
+1744,217,Lassi,Drinks,190,veg,0,true
+1745,218,Chocolate Momo,Momo,170,veg,0,true
+1746,218,Kothey Momo,Momo,210,non-veg,1,true
+1747,218,Paneer Momo,Momo,190,veg,1,true
+1748,218,C-Momo,Momo,230,non-veg,3,true
+1749,218,Buff Momo,Momo,160,non-veg,1,true
+1750,218,Fried Momo,Momo,190,non-veg,1,true
+1751,218,Veg Momo,Momo,140,veg,1,true
+1752,218,Sadeko Momo,Momo,220,non-veg,3,true
+1753,218,Chicken Momo,Momo,180,non-veg,1,true
+1754,218,Mineral Water,Drinks,40,veg,0,true
+1755,218,Lassi,Drinks,140,veg,0,true
+1756,219,Mutton Thakali Set,Thakali,660,non-veg,2,true
+1757,219,Aloo Achar,Thakali,120,veg,2,true
+1758,219,Timur Chicken Chilli,Thakali,460,non-veg,3,true
+1759,219,Veg Thakali Set,Thakali,420,veg,1,true
+1760,219,Gundruk Soup,Thakali,140,veg,1,true
+1761,219,Mineral Water,Drinks,50,veg,0,true
+1762,219,Milk Tea,Drinks,70,veg,0,true
+1763,220,Sadeko Momo,Momo,260,non-veg,3,true
+1764,220,Kothey Momo,Momo,250,non-veg,1,true
+1765,220,Chocolate Momo,Momo,210,veg,0,true
+1766,220,Chicken Momo,Momo,220,non-veg,1,true
+1767,220,C-Momo,Momo,270,non-veg,3,true
+1768,220,Jhol Momo,Momo,240,non-veg,2,true
+1769,220,Veg Momo,Momo,160,veg,1,true
+1770,220,Buff Momo,Momo,200,non-veg,1,true
+1771,220,Coke,Drinks,90,veg,0,true
+1772,220,Milk Tea,Drinks,70,veg,0,true
+1773,220,Lassi,Drinks,160,veg,0,true
+1774,221,Paneer Momo,Momo,220,veg,1,true
+1775,221,Veg Momo,Momo,150,veg,1,true
+1776,221,Chicken Momo,Momo,210,non-veg,1,true
+1777,221,Sadeko Momo,Momo,250,non-veg,3,true
+1778,221,Chocolate Momo,Momo,200,veg,0,true
+1779,221,Kothey Momo,Momo,240,non-veg,1,true
+1780,221,Buff Momo,Momo,180,non-veg,1,true
+1781,221,Jhol Momo,Momo,230,non-veg,2,true
+1782,221,Lassi,Drinks,150,veg,0,true
+1783,221,Coke,Drinks,80,veg,0,true
+1784,221,Mineral Water,Drinks,40,veg,0,true
+1785,222,Sadeko Momo,Momo,340,non-veg,3,true
+1786,222,Chocolate Momo,Momo,270,veg,0,true
+1787,222,Veg Momo,Momo,210,veg,1,true
+1788,222,Fried Momo,Momo,300,non-veg,1,true
+1789,222,Chicken Momo,Momo,280,non-veg,1,true
+1790,222,Buff Momo,Momo,250,non-veg,1,true
+1791,222,Paneer Momo,Momo,300,veg,1,true
+1792,222,Kothey Momo,Momo,320,non-veg,1,true
+1793,222,Lassi,Drinks,210,veg,0,true
+1794,223,Veg Thakali Set,Thakali,340,veg,1,true
+1795,223,Chicken Thakali Set,Thakali,430,non-veg,1,true
+1796,223,Timur Chicken Chilli,Thakali,360,non-veg,3,true
+1797,223,Dhido Set,Thakali,380,veg,1,true
+1798,223,Gundruk Soup,Thakali,110,veg,1,true
+1799,223,Aloo Achar,Thakali,100,veg,2,true
+1800,223,Mineral Water,Drinks,40,veg,0,true
+1801,223,Milk Tea,Drinks,60,veg,0,true
+1802,223,Lassi,Drinks,140,veg,0,true
+1803,224,Kachila,Newari,330,non-veg,2,true
+1804,224,Choila,Newari,310,non-veg,3,true
+1805,224,Egg Bara,Newari,150,non-veg,1,true
+1806,224,Aalu Tama,Newari,170,veg,2,true
+1807,224,Chatamari,Newari,200,non-veg,1,true
+1808,224,Samay Baji,Newari,390,non-veg,2,true
+1809,224,Juju Dhau,Newari,130,veg,0,true
+1810,224,Bara,Newari,110,veg,1,true
+1811,224,Yomari,Newari,110,veg,0,true
+1812,224,Coke,Drinks,90,veg,0,true
+1813,224,Mineral Water,Drinks,40,veg,0,true
+1814,225,Black Forest Cake,Bakery,990,veg,0,true
+1815,225,Donut,Bakery,130,veg,0,true
+1816,225,Cheese Sandwich,Bakery,270,veg,0,true
+1817,225,Chocolate Croissant,Bakery,240,veg,0,true
+1818,225,Sel Roti,Bakery,50,veg,0,true
+1819,225,Lassi,Drinks,160,veg,0,true
+1820,226,Sel Roti,Bakery,50,veg,0,true
+1821,226,Black Forest Cake,Bakery,930,veg,0,true
+1822,226,Cheese Sandwich,Bakery,260,veg,0,true
+1823,226,Donut,Bakery,120,veg,0,true
+1824,226,Chocolate Croissant,Bakery,230,veg,0,true
+1825,226,Milk Tea,Drinks,60,veg,0,true
+1826,227,Tteokbokki,Korean,340,veg,3,true
+1827,227,Korean Fried Chicken,Korean,540,non-veg,2,true
+1828,227,Bibimbap,Korean,430,non-veg,1,true
+1829,227,Kimchi Fried Rice,Korean,380,non-veg,2,true
+1830,227,Lassi,Drinks,130,veg,0,true
+1831,228,Kothey Momo,Momo,210,non-veg,1,true
+1832,228,C-Momo,Momo,230,non-veg,3,true
+1833,228,Fried Momo,Momo,190,non-veg,1,true
+1834,228,Jhol Momo,Momo,200,non-veg,2,true
+1835,228,Buff Momo,Momo,160,non-veg,1,true
+1836,228,Chicken Momo,Momo,180,non-veg,1,false
+1837,228,Chocolate Momo,Momo,170,veg,0,true
+1838,228,Sadeko Momo,Momo,220,non-veg,3,true
+1839,228,Milk Tea,Drinks,50,veg,0,true
+1840,228,Coke,Drinks,70,veg,0,true
+1841,229,Chilli Chicken,Chinese,300,non-veg,3,true
+1842,229,Veg Chowmein,Chinese,150,veg,1,true
+1843,229,Chicken Chowmein,Chinese,190,non-veg,1,true
+1844,229,Spring Roll,Chinese,170,veg,1,true
+1845,229,Milk Tea,Drinks,50,veg,0,true
+1846,229,Lassi,Drinks,130,veg,0,true
+1847,230,Sadeko Momo,Momo,330,non-veg,3,true
+1848,230,Kothey Momo,Momo,320,non-veg,1,true
+1849,230,C-Momo,Momo,350,non-veg,3,true
+1850,230,Paneer Momo,Momo,290,veg,1,true
+1851,230,Veg Momo,Momo,210,veg,1,true
+1852,230,Buff Momo,Momo,250,non-veg,1,true
+1853,230,Chicken Momo,Momo,280,non-veg,1,true
+1854,230,Fried Momo,Momo,290,non-veg,1,true
+1855,230,Chocolate Momo,Momo,260,veg,0,true
+1856,230,Jhol Momo,Momo,310,non-veg,2,true
+1857,230,Coke,Drinks,110,veg,0,true
+1858,230,Lassi,Drinks,210,veg,0,true
+1859,230,Milk Tea,Drinks,80,veg,0,true
+1860,231,Chocolate Momo,Momo,210,veg,0,true
+1861,231,Kothey Momo,Momo,250,non-veg,1,true
+1862,231,Buff Momo,Momo,200,non-veg,1,true
+1863,231,Veg Momo,Momo,160,veg,1,true
+1864,231,Sadeko Momo,Momo,260,non-veg,3,true
+1865,231,Jhol Momo,Momo,240,non-veg,2,true
+1866,231,Fried Momo,Momo,230,non-veg,1,true
+1867,231,C-Momo,Momo,270,non-veg,3,true
+1868,231,Lassi,Drinks,160,veg,0,true
+1869,231,Mineral Water,Drinks,40,veg,0,true
+1870,232,Paneer Tikka Pizza,Pizza,700,veg,2,true
+1871,232,Margherita Pizza,Pizza,570,veg,0,true
+1872,232,Garlic Bread,Pizza,220,veg,0,true
+1873,232,Mushroom Pizza,Pizza,650,veg,0,true
+1874,232,Mineral Water,Drinks,30,veg,0,true
+1875,232,Milk Tea,Drinks,50,veg,0,true
+1876,232,Lassi,Drinks,130,veg,0,true
+1877,233,Chicken Burger,Burger,470,non-veg,1,true
+1878,233,Buff Burger,Burger,440,non-veg,1,true
+1879,233,French Fries,Burger,220,veg,0,true
+1880,233,Cheese Burger,Burger,520,non-veg,0,true
+1881,233,Milk Tea,Drinks,70,veg,0,true
+1882,233,Lassi,Drinks,190,veg,0,true
+1883,234,Thukpa,Chinese,290,non-veg,2,true
+1884,234,Veg Chowmein,Chinese,210,veg,1,true
+1885,234,Chilli Chicken,Chinese,410,non-veg,3,true
+1886,234,Chicken Chowmein,Chinese,260,non-veg,1,true
+1887,234,Coke,Drinks,90,veg,0,true
+1888,234,Lassi,Drinks,180,veg,0,true
+1889,234,Milk Tea,Drinks,70,veg,0,true
+1890,235,Spring Roll,Chinese,190,veg,1,true
+1891,235,Veg Chowmein,Chinese,170,veg,1,true
+1892,235,Chilli Chicken,Chinese,330,non-veg,3,true
+1893,235,Thukpa,Chinese,230,non-veg,2,true
+1894,235,Fried Rice,Chinese,220,non-veg,1,true
+1895,235,Coke,Drinks,70,veg,0,true
+1896,235,Lassi,Drinks,140,veg,0,true
+1897,236,Paneer Momo,Momo,250,veg,1,true
+1898,236,C-Momo,Momo,300,non-veg,3,true
+1899,236,Sadeko Momo,Momo,290,non-veg,3,true
+1900,236,Chicken Momo,Momo,240,non-veg,1,false
+1901,236,Fried Momo,Momo,250,non-veg,1,true
+1902,236,Chocolate Momo,Momo,230,veg,0,true
+1903,236,Kothey Momo,Momo,270,non-veg,1,true
+1904,236,Jhol Momo,Momo,260,non-veg,2,true
+1905,236,Lassi,Drinks,180,veg,0,true
+1906,236,Mineral Water,Drinks,50,veg,0,true
+1907,237,Sadeko Momo,Momo,260,non-veg,3,true
+1908,237,Paneer Momo,Momo,230,veg,1,true
+1909,237,Jhol Momo,Momo,240,non-veg,2,true
+1910,237,Fried Momo,Momo,230,non-veg,1,true
+1911,237,Chicken Momo,Momo,220,non-veg,1,true
+1912,237,C-Momo,Momo,270,non-veg,3,true
+1913,237,Kothey Momo,Momo,250,non-veg,1,true
+1914,237,Buff Momo,Momo,190,non-veg,1,true
+1915,237,Veg Momo,Momo,160,veg,1,true
+1916,237,Chocolate Momo,Momo,200,veg,0,false
+1917,237,Mineral Water,Drinks,40,veg,0,true
+1918,237,Coke,Drinks,90,veg,0,true
+1919,237,Milk Tea,Drinks,60,veg,0,true
+1920,238,Spring Roll,Chinese,280,veg,1,true
+1921,238,Thukpa,Chinese,350,non-veg,2,true
+1922,238,Chicken Chowmein,Chinese,310,non-veg,1,true
+1923,238,Veg Chowmein,Chinese,250,veg,1,true
+1924,238,Chilli Chicken,Chinese,490,non-veg,3,true
+1925,238,Mineral Water,Drinks,60,veg,0,true
+1926,238,Milk Tea,Drinks,80,veg,0,true
+1927,238,Coke,Drinks,110,veg,0,true
+1928,239,Aloo Achar,Thakali,120,veg,2,true
+1929,239,Dhido Set,Thakali,480,veg,1,true
+1930,239,Gundruk Soup,Thakali,140,veg,1,true
+1931,239,Veg Thakali Set,Thakali,420,veg,1,true
+1932,239,Milk Tea,Drinks,70,veg,0,true
+1933,239,Coke,Drinks,100,veg,0,true
+1934,240,Fried Rice,Chinese,290,non-veg,1,true
+1935,240,Spring Roll,Chinese,240,veg,1,true
+1936,240,Chicken Chowmein,Chinese,260,non-veg,1,true
+1937,240,Chilli Chicken,Chinese,420,non-veg,3,true
+1938,240,Milk Tea,Drinks,70,veg,0,true
+1939,240,Lassi,Drinks,180,veg,0,true
+1940,240,Mineral Water,Drinks,50,veg,0,true
+1941,241,Chatamari,Newari,220,non-veg,1,true
+1942,241,Samay Baji,Newari,430,non-veg,2,true
+1943,241,Yomari,Newari,120,veg,0,true
+1944,241,Kachila,Newari,370,non-veg,2,true
+1945,241,Juju Dhau,Newari,150,veg,0,true
+1946,241,Egg Bara,Newari,160,non-veg,1,true
+1947,241,Bara,Newari,120,veg,1,true
+1948,241,Milk Tea,Drinks,70,veg,0,true
+1949,241,Mineral Water,Drinks,50,veg,0,true
+1950,241,Lassi,Drinks,180,veg,0,true
+1951,242,Bibimbap,Korean,540,non-veg,1,true
+1952,242,Korean Fried Chicken,Korean,670,non-veg,2,true
+1953,242,Ramen,Korean,450,non-veg,2,true
+1954,242,Tteokbokki,Korean,430,veg,3,true
+1955,242,Lassi,Drinks,170,veg,0,true
+1956,242,Coke,Drinks,90,veg,0,true
+1957,242,Milk Tea,Drinks,70,veg,0,true
+1958,243,Sadeko Momo,Momo,210,non-veg,3,true
+1959,243,Chocolate Momo,Momo,170,veg,0,true
+1960,243,C-Momo,Momo,220,non-veg,3,true
+1961,243,Veg Momo,Momo,130,veg,1,true
+1962,243,Chicken Momo,Momo,180,non-veg,1,true
+1963,243,Buff Momo,Momo,160,non-veg,1,true
+1964,243,Fried Momo,Momo,190,non-veg,1,true
+1965,243,Kothey Momo,Momo,210,non-veg,1,true
+1966,243,Lassi,Drinks,130,veg,0,true
+1967,243,Coke,Drinks,70,veg,0,false
+1968,243,Milk Tea,Drinks,50,veg,0,true
+1969,244,Naan,Indian,100,veg,0,true
+1970,244,Dal Makhani,Indian,380,veg,1,true
+1971,244,Veg Biryani,Indian,420,veg,2,true
+1972,244,Butter Chicken,Indian,620,non-veg,1,true
+1973,244,Paneer Masala,Indian,500,veg,2,true
+1974,244,Milk Tea,Drinks,70,veg,0,true
+1975,244,Mineral Water,Drinks,50,veg,0,true
+1976,245,Cheese Burger,Burger,500,non-veg,0,true
+1977,245,Buff Burger,Burger,420,non-veg,1,true
+1978,245,Chicken Burger,Burger,450,non-veg,1,true
+1979,245,French Fries,Burger,210,veg,0,true
+1980,245,Veg Burger,Burger,360,veg,0,true
+1981,245,Coke,Drinks,100,veg,0,true
+1982,245,Milk Tea,Drinks,70,veg,0,true
+1983,245,Mineral Water,Drinks,50,veg,0,true
+1984,246,Butter Chicken,Indian,630,non-veg,1,true
+1985,246,Veg Biryani,Indian,420,veg,2,true
+1986,246,Naan,Indian,100,veg,0,true
+1987,246,Dal Makhani,Indian,380,veg,1,true
+1988,246,Chicken Biryani,Indian,540,non-veg,2,true
+1989,246,Mineral Water,Drinks,50,veg,0,false
+1990,247,Chicken Chowmein,Chinese,270,non-veg,1,true
+1991,247,Veg Chowmein,Chinese,220,veg,1,true
+1992,247,Chilli Chicken,Chinese,430,non-veg,3,true
+1993,247,Spring Roll,Chinese,240,veg,1,true
+1994,247,Coke,Drinks,100,veg,0,true
+1995,247,Lassi,Drinks,180,veg,0,true
+1996,248,Chatamari,Newari,210,non-veg,1,true
+1997,248,Juju Dhau,Newari,140,veg,0,false
+1998,248,Aalu Tama,Newari,180,veg,2,true
+1999,248,Samay Baji,Newari,420,non-veg,2,true
+2000,248,Egg Bara,Newari,150,non-veg,1,true
+2001,248,Yomari,Newari,120,veg,0,true
+2002,248,Bara,Newari,120,veg,1,true
+2003,248,Kachila,Newari,360,non-veg,2,true
+2004,248,Choila,Newari,330,non-veg,3,true
+2005,248,Coke,Drinks,100,veg,0,true
+2006,248,Milk Tea,Drinks,70,veg,0,true
+2007,249,C-Momo,Momo,360,non-veg,3,true
+2008,249,Fried Momo,Momo,300,non-veg,1,true
+2009,249,Paneer Momo,Momo,300,veg,1,true
+2010,249,Buff Momo,Momo,260,non-veg,1,false
+2011,249,Jhol Momo,Momo,310,non-veg,2,true
+2012,249,Kothey Momo,Momo,330,non-veg,1,true
+2013,249,Chocolate Momo,Momo,270,veg,0,false
+2014,249,Veg Momo,Momo,210,veg,1,true
+2015,249,Chicken Momo,Momo,290,non-veg,1,true
+2016,249,Sadeko Momo,Momo,340,non-veg,3,true
+2017,249,Milk Tea,Drinks,90,veg,0,true
+2018,249,Mineral Water,Drinks,60,veg,0,true
+2019,249,Coke,Drinks,110,veg,0,true
+2020,250,Garlic Bread,Pizza,290,veg,0,false
+2021,250,Pepperoni Pizza,Pizza,1120,non-veg,1,true
+2022,250,Mushroom Pizza,Pizza,880,veg,0,true
+2023,250,Paneer Tikka Pizza,Pizza,940,veg,2,true
+2024,250,Chicken Pizza,Pizza,1000,non-veg,1,true
+2025,250,Mineral Water,Drinks,50,veg,0,true
+2026,251,Fried Momo,Momo,240,non-veg,1,true
+2027,251,Chicken Momo,Momo,230,non-veg,1,true
+2028,251,Jhol Momo,Momo,260,non-veg,2,true
+2029,251,Buff Momo,Momo,210,non-veg,1,true
+2030,251,C-Momo,Momo,290,non-veg,3,true
+2031,251,Kothey Momo,Momo,270,non-veg,1,true
+2032,251,Chocolate Momo,Momo,220,veg,0,true
+2033,251,Sadeko Momo,Momo,280,non-veg,3,true
+2034,251,Lassi,Drinks,170,veg,0,true
+2035,252,Veg Chowmein,Chinese,210,veg,1,true
+2036,252,Thukpa,Chinese,290,non-veg,2,true
+2037,252,Chilli Chicken,Chinese,410,non-veg,3,true
+2038,252,Spring Roll,Chinese,230,veg,1,true
+2039,252,Fried Rice,Chinese,280,non-veg,1,true
+2040,252,Coke,Drinks,90,veg,0,true
+2041,252,Lassi,Drinks,170,veg,0,true
+2042,253,Aalu Tama,Newari,190,veg,2,true
+2043,253,Egg Bara,Newari,160,non-veg,1,true
+2044,253,Juju Dhau,Newari,150,veg,0,true
+2045,253,Choila,Newari,350,non-veg,3,true
+2046,253,Samay Baji,Newari,430,non-veg,2,true
+2047,253,Yomari,Newari,120,veg,0,true
+2048,253,Chatamari,Newari,220,non-veg,1,true
+2049,253,Kachila,Newari,370,non-veg,2,true
+2050,253,Coke,Drinks,100,veg,0,true
+2051,254,Thukpa,Chinese,300,non-veg,2,true
+2052,254,Chicken Chowmein,Chinese,260,non-veg,1,true
+2053,254,Chilli Chicken,Chinese,420,non-veg,3,true
+2054,254,Fried Rice,Chinese,280,non-veg,1,true
+2055,254,Spring Roll,Chinese,240,veg,1,true
+2056,254,Lassi,Drinks,180,veg,0,true
+2057,255,Fried Momo,Momo,230,non-veg,1,true
+2058,255,Kothey Momo,Momo,260,non-veg,1,true
+2059,255,C-Momo,Momo,280,non-veg,3,true
+2060,255,Chicken Momo,Momo,220,non-veg,1,true
+2061,255,Chocolate Momo,Momo,210,veg,0,true
+2062,255,Sadeko Momo,Momo,270,non-veg,3,true
+2063,255,Buff Momo,Momo,200,non-veg,1,true
+2064,255,Veg Momo,Momo,170,veg,1,true
+2065,255,Jhol Momo,Momo,240,non-veg,2,true
+2066,255,Paneer Momo,Momo,230,veg,1,true
+2067,255,Milk Tea,Drinks,70,veg,0,true
+2068,256,Jhol Momo,Momo,190,non-veg,2,true
+2069,256,Kothey Momo,Momo,200,non-veg,1,true
+2070,256,Sadeko Momo,Momo,210,non-veg,3,true
+2071,256,Chocolate Momo,Momo,160,veg,0,true
+2072,256,Chicken Momo,Momo,170,non-veg,1,true
+2073,256,Paneer Momo,Momo,180,veg,1,true
+2074,256,Veg Momo,Momo,130,veg,1,true
+2075,256,C-Momo,Momo,220,non-veg,3,false
+2076,256,Fried Momo,Momo,180,non-veg,1,true
+2077,256,Lassi,Drinks,130,veg,0,false
+2078,256,Milk Tea,Drinks,50,veg,0,true
+2079,256,Mineral Water,Drinks,30,veg,0,true
+2080,257,Chicken Burger,Burger,380,non-veg,1,true
+2081,257,Veg Burger,Burger,300,veg,0,true
+2082,257,Cheese Burger,Burger,420,non-veg,0,true
+2083,257,Buff Burger,Burger,350,non-veg,1,true
+2084,257,Milk Tea,Drinks,60,veg,0,true
+2085,258,Jhol Momo,Momo,300,non-veg,2,true
+2086,258,C-Momo,Momo,350,non-veg,3,true
+2087,258,Paneer Momo,Momo,290,veg,1,true
+2088,258,Sadeko Momo,Momo,330,non-veg,3,true
+2089,258,Fried Momo,Momo,290,non-veg,1,true
+2090,258,Chocolate Momo,Momo,260,veg,0,true
+2091,258,Buff Momo,Momo,250,non-veg,1,true
+2092,258,Veg Momo,Momo,210,veg,1,true
+2093,258,Kothey Momo,Momo,320,non-veg,1,true
+2094,258,Milk Tea,Drinks,80,veg,0,true
+2095,259,Fried Rice,Chinese,230,non-veg,1,true
+2096,259,Thukpa,Chinese,240,non-veg,2,true
+2097,259,Chilli Chicken,Chinese,330,non-veg,3,true
+2098,259,Chicken Chowmein,Chinese,210,non-veg,1,true
+2099,259,Spring Roll,Chinese,190,veg,1,true
+2100,259,Mineral Water,Drinks,40,veg,0,true
+2101,259,Lassi,Drinks,140,veg,0,true
+2102,259,Coke,Drinks,80,veg,0,true
+2103,260,Aloo Achar,Thakali,90,veg,2,false
+2104,260,Timur Chicken Chilli,Thakali,330,non-veg,3,true
+2105,260,Chicken Thakali Set,Thakali,390,non-veg,1,true
+2106,260,Gundruk Soup,Thakali,100,veg,1,true
+2107,260,Dhido Set,Thakali,350,veg,1,true
+2108,260,Mineral Water,Drinks,30,veg,0,true
+2109,261,Chicken Thakali Set,Thakali,580,non-veg,1,true
+2110,261,Mutton Thakali Set,Thakali,710,non-veg,2,true
+2111,261,Aloo Achar,Thakali,130,veg,2,true
+2112,261,Timur Chicken Chilli,Thakali,490,non-veg,3,true
+2113,261,Veg Thakali Set,Thakali,450,veg,1,true
+2114,261,Dhido Set,Thakali,520,veg,1,true
+2115,261,Gundruk Soup,Thakali,160,veg,1,true
+2116,261,Lassi,Drinks,190,veg,0,true
+2117,261,Coke,Drinks,100,veg,0,true
+2118,262,Veg Chowmein,Chinese,200,veg,1,true
+2119,262,Chicken Chowmein,Chinese,250,non-veg,1,true
+2120,262,Chilli Chicken,Chinese,390,non-veg,3,true
+2121,262,Fried Rice,Chinese,270,non-veg,1,true
+2122,262,Thukpa,Chinese,280,non-veg,2,true
+2123,262,Mineral Water,Drinks,40,veg,0,true
+2124,262,Coke,Drinks,90,veg,0,true
+2125,262,Lassi,Drinks,170,veg,0,true
+2126,263,Sadeko Momo,Momo,300,non-veg,3,true
+2127,263,Chocolate Momo,Momo,240,veg,0,true
+2128,263,C-Momo,Momo,310,non-veg,3,true
+2129,263,Chicken Momo,Momo,250,non-veg,1,true
+2130,263,Buff Momo,Momo,220,non-veg,1,true
+2131,263,Fried Momo,Momo,260,non-veg,1,true
+2132,263,Jhol Momo,Momo,270,non-veg,2,true
+2133,263,Paneer Momo,Momo,260,veg,1,true
+2134,263,Kothey Momo,Momo,280,non-veg,1,true
+2135,263,Coke,Drinks,100,veg,0,true
+2136,263,Mineral Water,Drinks,50,veg,0,true
+2137,263,Lassi,Drinks,190,veg,0,true
+2138,264,Veg Momo,Momo,180,veg,1,true
+2139,264,C-Momo,Momo,300,non-veg,3,true
+2140,264,Fried Momo,Momo,250,non-veg,1,true
+2141,264,Kothey Momo,Momo,280,non-veg,1,true
+2142,264,Chicken Momo,Momo,240,non-veg,1,true
+2143,264,Sadeko Momo,Momo,290,non-veg,3,false
+2144,264,Jhol Momo,Momo,260,non-veg,2,true
+2145,264,Paneer Momo,Momo,250,veg,1,true
+2146,264,Mineral Water,Drinks,50,veg,0,true
+2147,264,Milk Tea,Drinks,70,veg,0,true
+2148,265,Paneer Masala,Indian,430,veg,2,true
+2149,265,Veg Biryani,Indian,360,veg,2,true
+2150,265,Dal Makhani,Indian,330,veg,1,true
+2151,265,Butter Chicken,Indian,530,non-veg,1,true
+2152,265,Chicken Biryani,Indian,460,non-veg,2,true
+2153,265,Naan,Indian,80,veg,0,true
+2154,265,Milk Tea,Drinks,60,veg,0,true
+2155,266,Aloo Achar,Thakali,120,veg,2,true
+2156,266,Veg Thakali Set,Thakali,430,veg,1,true
+2157,266,Gundruk Soup,Thakali,150,veg,1,true
+2158,266,Dhido Set,Thakali,490,veg,1,true
+2159,266,Chicken Thakali Set,Thakali,550,non-veg,1,true
+2160,266,Timur Chicken Chilli,Thakali,470,non-veg,3,false
+2161,266,Mutton Thakali Set,Thakali,680,non-veg,2,false
+2162,266,Milk Tea,Drinks,70,veg,0,true
+2163,267,Cheese Sandwich,Bakery,230,veg,0,false
+2164,267,Black Forest Cake,Bakery,830,veg,0,true
+2165,267,Sel Roti,Bakery,50,veg,0,false
+2166,267,Chocolate Croissant,Bakery,200,veg,0,true
+2167,267,Mineral Water,Drinks,40,veg,0,true
+2168,267,Milk Tea,Drinks,60,veg,0,true
+2169,268,Veg Chowmein,Chinese,150,veg,1,true
+2170,268,Spring Roll,Chinese,170,veg,1,false
+2171,268,Chicken Chowmein,Chinese,190,non-veg,1,true
+2172,268,Fried Rice,Chinese,210,non-veg,1,true
+2173,268,Thukpa,Chinese,220,non-veg,2,true
+2174,268,Chilli Chicken,Chinese,300,non-veg,3,true
+2175,268,Coke,Drinks,70,veg,0,true
+2176,269,Chocolate Momo,Momo,260,veg,0,true
+2177,269,Paneer Momo,Momo,290,veg,1,true
+2178,269,Jhol Momo,Momo,300,non-veg,2,true
+2179,269,Fried Momo,Momo,290,non-veg,1,true
+2180,269,C-Momo,Momo,340,non-veg,3,true
+2181,269,Chicken Momo,Momo,280,non-veg,1,true
+2182,269,Sadeko Momo,Momo,330,non-veg,3,true
+2183,269,Kothey Momo,Momo,320,non-veg,1,true
+2184,269,Veg Momo,Momo,210,veg,1,true
+2185,269,Buff Momo,Momo,250,non-veg,1,true
+2186,269,Mineral Water,Drinks,60,veg,0,true
+2187,269,Lassi,Drinks,210,veg,0,true
+2188,270,Chicken Thakali Set,Thakali,560,non-veg,1,true
+2189,270,Veg Thakali Set,Thakali,430,veg,1,true
+2190,270,Timur Chicken Chilli,Thakali,470,non-veg,3,true
+2191,270,Mutton Thakali Set,Thakali,680,non-veg,2,true
+2192,270,Dhido Set,Thakali,500,veg,1,true
+2193,270,Lassi,Drinks,190,veg,0,true
+2194,271,Veg Momo,Momo,140,veg,1,false
+2195,271,Chicken Momo,Momo,180,non-veg,1,true
+2196,271,Sadeko Momo,Momo,220,non-veg,3,true
+2197,271,Kothey Momo,Momo,210,non-veg,1,true
+2198,271,C-Momo,Momo,230,non-veg,3,true
+2199,271,Paneer Momo,Momo,190,veg,1,true
+2200,271,Buff Momo,Momo,160,non-veg,1,true
+2201,271,Fried Momo,Momo,190,non-veg,1,true
+2202,271,Jhol Momo,Momo,200,non-veg,2,true
+2203,271,Coke,Drinks,70,veg,0,true
+2204,271,Lassi,Drinks,140,veg,0,true
+2205,272,Butter Chicken,Indian,560,non-veg,1,true
+2206,272,Paneer Masala,Indian,450,veg,2,true
+2207,272,Chicken Biryani,Indian,480,non-veg,2,true
+2208,272,Naan,Indian,90,veg,0,true
+2209,272,Mineral Water,Drinks,40,veg,0,true
+2210,272,Milk Tea,Drinks,60,veg,0,true
+2211,272,Lassi,Drinks,160,veg,0,true
+2212,273,Fried Momo,Momo,200,non-veg,1,true
+2213,273,Sadeko Momo,Momo,230,non-veg,3,true
+2214,273,Jhol Momo,Momo,210,non-veg,2,false
+2215,273,Veg Momo,Momo,140,veg,1,true
+2216,273,Paneer Momo,Momo,200,veg,1,true
+2217,273,Chocolate Momo,Momo,180,veg,0,true
+2218,273,Buff Momo,Momo,170,non-veg,1,true
+2219,273,Kothey Momo,Momo,220,non-veg,1,true
+2220,273,C-Momo,Momo,240,non-veg,3,true
+2221,273,Chicken Momo,Momo,190,non-veg,1,true
+2222,273,Lassi,Drinks,140,veg,0,false
+2223,273,Mineral Water,Drinks,40,veg,0,true
+2224,274,Buff Burger,Burger,300,non-veg,1,true
+2225,274,French Fries,Burger,160,veg,0,true
+2226,274,Veg Burger,Burger,260,veg,0,false
+2227,274,Chicken Burger,Burger,330,non-veg,1,true
+2228,274,Cheese Burger,Burger,360,non-veg,0,true
+2229,274,Mineral Water,Drinks,30,veg,0,true
+2230,274,Coke,Drinks,70,veg,0,true
+2231,275,Buff Momo,Momo,220,non-veg,1,true
+2232,275,Jhol Momo,Momo,270,non-veg,2,true
+2233,275,Paneer Momo,Momo,260,veg,1,true
+2234,275,Fried Momo,Momo,260,non-veg,1,true
+2235,275,Sadeko Momo,Momo,300,non-veg,3,true
+2236,275,Chicken Momo,Momo,250,non-veg,1,true
+2237,275,Chocolate Momo,Momo,230,veg,0,true
+2238,275,C-Momo,Momo,310,non-veg,3,true
+2239,275,Veg Momo,Momo,180,veg,1,true
+2240,275,Coke,Drinks,100,veg,0,true
+2241,275,Mineral Water,Drinks,50,veg,0,true
+2242,276,Tteokbokki,Korean,450,veg,3,true
+2243,276,Ramen,Korean,470,non-veg,2,true
+2244,276,Korean Fried Chicken,Korean,710,non-veg,2,true
+2245,276,Kimchi Fried Rice,Korean,500,non-veg,2,true
+2246,276,Coke,Drinks,90,veg,0,true
+2247,277,Tteokbokki,Korean,350,veg,3,true
+2248,277,Mineral Water,Drinks,40,veg,0,true
+2249,278,French Fries,Burger,250,veg,0,false
+2250,278,Chicken Burger,Burger,540,non-veg,1,true
+2251,278,Veg Burger,Burger,420,veg,0,true
+2252,278,Cheese Burger,Burger,590,non-veg,0,true
+2253,278,Milk Tea,Drinks,80,veg,0,true
+2254,278,Mineral Water,Drinks,60,veg,0,true
+2255,279,Veg Burger,Burger,320,veg,0,false
+2256,279,French Fries,Burger,190,veg,0,true
+2257,279,Cheese Burger,Burger,450,non-veg,0,true
+2258,279,Chicken Burger,Burger,410,non-veg,1,true
+2259,279,Buff Burger,Burger,380,non-veg,1,false
+2260,279,Milk Tea,Drinks,60,veg,0,true
+2261,280,Bara,Newari,90,veg,1,true
+2262,280,Juju Dhau,Newari,110,veg,0,true
+2263,280,Kachila,Newari,260,non-veg,2,true
+2264,280,Choila,Newari,250,non-veg,3,true
+2265,280,Yomari,Newari,90,veg,0,true
+2266,280,Aalu Tama,Newari,130,veg,2,true
+2267,280,Egg Bara,Newari,110,non-veg,1,true
+2268,280,Samay Baji,Newari,310,non-veg,2,true
+2269,280,Chatamari,Newari,160,non-veg,1,true
+2270,280,Lassi,Drinks,130,veg,0,false
+2271,281,Cheese Sandwich,Bakery,290,veg,0,true
+2272,281,Black Forest Cake,Bakery,1060,veg,0,true
+2273,281,Donut,Bakery,140,veg,0,true
+2274,281,Chocolate Croissant,Bakery,260,veg,0,true
+2275,281,Milk Tea,Drinks,70,veg,0,true
+2276,281,Lassi,Drinks,180,veg,0,true
+2277,281,Coke,Drinks,90,veg,0,true
+2278,282,Chocolate Croissant,Bakery,230,veg,0,true
+2279,282,Cheese Sandwich,Bakery,270,veg,0,true
+2280,282,Sel Roti,Bakery,50,veg,0,true
+2281,282,Donut,Bakery,130,veg,0,true
+2282,282,Black Forest Cake,Bakery,960,veg,0,true
+2283,282,Lassi,Drinks,160,veg,0,true
+2284,283,Veg Biryani,Indian,490,veg,2,true
+2285,283,Dal Makhani,Indian,450,veg,1,true
+2286,283,Naan,Indian,110,veg,0,false
+2287,283,Paneer Masala,Indian,590,veg,2,true
+2288,283,Coke,Drinks,110,veg,0,true
+2289,283,Mineral Water,Drinks,60,veg,0,true
+2290,284,Veg Momo,Momo,130,veg,1,true
+2291,284,Buff Momo,Momo,150,non-veg,1,true
+2292,284,Fried Momo,Momo,180,non-veg,1,true
+2293,284,Chicken Momo,Momo,170,non-veg,1,true
+2294,284,Sadeko Momo,Momo,200,non-veg,3,true
+2295,284,C-Momo,Momo,210,non-veg,3,true
+2296,284,Paneer Momo,Momo,180,veg,1,true
+2297,284,Chocolate Momo,Momo,160,veg,0,true
+2298,284,Kothey Momo,Momo,200,non-veg,1,true
+2299,284,Jhol Momo,Momo,190,non-veg,2,true
+2300,284,Mineral Water,Drinks,30,veg,0,true
+2301,284,Milk Tea,Drinks,50,veg,0,true
+2302,284,Lassi,Drinks,130,veg,0,true
+2303,285,Thukpa,Chinese,290,non-veg,2,true
+2304,285,Veg Chowmein,Chinese,210,veg,1,true
+2305,285,Chicken Chowmein,Chinese,260,non-veg,1,true
+2306,285,Chilli Chicken,Chinese,410,non-veg,3,true
+2307,285,Mineral Water,Drinks,50,veg,0,true
+2308,285,Lassi,Drinks,180,veg,0,true
+2309,285,Coke,Drinks,90,veg,0,true
+2310,286,Thukpa,Chinese,240,non-veg,2,true
+2311,286,Fried Rice,Chinese,230,non-veg,1,true
+2312,286,Chilli Chicken,Chinese,330,non-veg,3,true
+2313,286,Spring Roll,Chinese,190,veg,1,true
+2314,286,Chicken Chowmein,Chinese,210,non-veg,1,true
+2315,286,Lassi,Drinks,140,veg,0,true
+2316,286,Mineral Water,Drinks,40,veg,0,true
+2317,286,Coke,Drinks,80,veg,0,true
+2318,287,Garlic Bread,Pizza,340,veg,0,true
+2319,287,Paneer Tikka Pizza,Pizza,1090,veg,2,true
+2320,287,Margherita Pizza,Pizza,890,veg,0,true
+2321,287,Mushroom Pizza,Pizza,1020,veg,0,true
+2322,287,Pepperoni Pizza,Pizza,1300,non-veg,1,true
+2323,287,Chicken Pizza,Pizza,1160,non-veg,1,true
+2324,287,Coke,Drinks,110,veg,0,true
+2325,287,Milk Tea,Drinks,80,veg,0,true
+2326,287,Mineral Water,Drinks,50,veg,0,true
+2327,288,Fried Rice,Chinese,240,non-veg,1,true
+2328,288,Thukpa,Chinese,250,non-veg,2,true
+2329,288,Veg Chowmein,Chinese,180,veg,1,true
+2330,288,Chilli Chicken,Chinese,350,non-veg,3,true
+2331,288,Coke,Drinks,80,veg,0,true
+2332,288,Mineral Water,Drinks,40,veg,0,true
+2333,288,Lassi,Drinks,150,veg,0,true
+2334,289,Bara,Newari,110,veg,1,true
+2335,289,Kachila,Newari,340,non-veg,2,false
+2336,289,Juju Dhau,Newari,140,veg,0,true
+2337,289,Choila,Newari,320,non-veg,3,true
+2338,289,Egg Bara,Newari,150,non-veg,1,true
+2339,289,Chatamari,Newari,200,non-veg,1,true
+2340,289,Aalu Tama,Newari,170,veg,2,true
+2341,289,Yomari,Newari,110,veg,0,true
+2342,289,Samay Baji,Newari,400,non-veg,2,true
+2343,289,Mineral Water,Drinks,50,veg,0,true
+2344,289,Coke,Drinks,90,veg,0,true
+2345,289,Lassi,Drinks,170,veg,0,true
+2346,290,Chicken Momo,Momo,240,non-veg,1,true
+2347,290,Veg Momo,Momo,180,veg,1,true
+2348,290,Kothey Momo,Momo,280,non-veg,1,true
+2349,290,C-Momo,Momo,300,non-veg,3,true
+2350,290,Chocolate Momo,Momo,230,veg,0,true
+2351,290,Fried Momo,Momo,250,non-veg,1,true
+2352,290,Jhol Momo,Momo,260,non-veg,2,true
+2353,290,Sadeko Momo,Momo,290,non-veg,3,true
+2354,290,Paneer Momo,Momo,250,veg,1,true
+2355,290,Milk Tea,Drinks,70,veg,0,true
+2356,290,Mineral Water,Drinks,50,veg,0,false
+2357,291,Thukpa,Chinese,280,non-veg,2,true
+2358,291,Veg Chowmein,Chinese,200,veg,1,true
+2359,291,Spring Roll,Chinese,220,veg,1,true
+2360,291,Chilli Chicken,Chinese,390,non-veg,3,true
+2361,291,Fried Rice,Chinese,270,non-veg,1,true
+2362,291,Coke,Drinks,90,veg,0,true
+2363,292,Veg Momo,Momo,150,veg,1,true
+2364,292,Kothey Momo,Momo,220,non-veg,1,true
+2365,292,Buff Momo,Momo,170,non-veg,1,true
+2366,292,C-Momo,Momo,240,non-veg,3,true
+2367,292,Chocolate Momo,Momo,180,veg,0,true
+2368,292,Sadeko Momo,Momo,230,non-veg,3,true
+2369,292,Chicken Momo,Momo,190,non-veg,1,true
+2370,292,Fried Momo,Momo,200,non-veg,1,true
+2371,292,Lassi,Drinks,150,veg,0,true
+2372,292,Milk Tea,Drinks,60,veg,0,true
+2373,293,Bara,Newari,100,veg,1,true
+2374,293,Egg Bara,Newari,130,non-veg,1,true
+2375,293,Yomari,Newari,100,veg,0,true
+2376,293,Chatamari,Newari,190,non-veg,1,false
+2377,293,Kachila,Newari,310,non-veg,2,true
+2378,293,Samay Baji,Newari,360,non-veg,2,true
+2379,293,Aalu Tama,Newari,160,veg,2,true
+2380,293,Juju Dhau,Newari,120,veg,0,true
+2381,293,Choila,Newari,290,non-veg,3,true
+2382,293,Lassi,Drinks,160,veg,0,false
+2383,293,Milk Tea,Drinks,60,veg,0,true
+2384,294,Bibimbap,Korean,430,non-veg,1,true
+2385,294,Kimchi Fried Rice,Korean,370,non-veg,2,true
+2386,294,Korean Fried Chicken,Korean,540,non-veg,2,true
+2387,294,Tteokbokki,Korean,340,veg,3,true
+2388,294,Lassi,Drinks,130,veg,0,true
+2389,294,Mineral Water,Drinks,40,veg,0,true
+2390,294,Coke,Drinks,70,veg,0,true
+2391,295,Butter Chicken,Indian,530,non-veg,1,true
+2392,295,Paneer Masala,Indian,420,veg,2,true
+2393,295,Dal Makhani,Indian,320,veg,1,true
+2394,295,Chicken Biryani,Indian,450,non-veg,2,true
+2395,295,Naan,Indian,80,veg,0,true
+2396,295,Milk Tea,Drinks,60,veg,0,true
+2397,295,Lassi,Drinks,150,veg,0,true
+2398,296,Chicken Pizza,Pizza,1130,non-veg,1,true
+2399,296,Pepperoni Pizza,Pizza,1270,non-veg,1,true
+2400,296,Mushroom Pizza,Pizza,1000,veg,0,true
+2401,296,Garlic Bread,Pizza,330,veg,0,true
+2402,296,Paneer Tikka Pizza,Pizza,1070,veg,2,true
+2403,296,Margherita Pizza,Pizza,870,veg,0,true
+2404,296,Milk Tea,Drinks,80,veg,0,true
+2405,296,Lassi,Drinks,200,veg,0,true
+2406,296,Mineral Water,Drinks,50,veg,0,true
+2407,297,French Fries,Burger,210,veg,0,true
+2408,297,Veg Burger,Burger,350,veg,0,true
+2409,297,Chicken Burger,Burger,440,non-veg,1,true
+2410,297,Buff Burger,Burger,400,non-veg,1,false
+2411,297,Lassi,Drinks,170,veg,0,true
+2412,297,Mineral Water,Drinks,50,veg,0,true
+2413,298,Chicken Momo,Momo,200,non-veg,1,true
+2414,298,Jhol Momo,Momo,220,non-veg,2,true
+2415,298,Sadeko Momo,Momo,240,non-veg,3,true
+2416,298,Fried Momo,Momo,210,non-veg,1,true
+2417,298,Paneer Momo,Momo,210,veg,1,true
+2418,298,Chocolate Momo,Momo,190,veg,0,true
+2419,298,Kothey Momo,Momo,230,non-veg,1,false
+2420,298,Veg Momo,Momo,150,veg,1,true
+2421,298,C-Momo,Momo,250,non-veg,3,false
+2422,298,Buff Momo,Momo,180,non-veg,1,true
+2423,298,Mineral Water,Drinks,40,veg,0,true
+2424,298,Lassi,Drinks,150,veg,0,true
+2425,299,Gundruk Soup,Thakali,150,veg,1,true
+2426,299,Dhido Set,Thakali,500,veg,1,false
+2427,299,Chicken Thakali Set,Thakali,560,non-veg,1,true
+2428,299,Aloo Achar,Thakali,120,veg,2,true
+2429,299,Mutton Thakali Set,Thakali,690,non-veg,2,true
+2430,299,Mineral Water,Drinks,50,veg,0,true
+2431,299,Milk Tea,Drinks,70,veg,0,true
+2432,299,Coke,Drinks,100,veg,0,true
+2433,300,Gundruk Soup,Thakali,110,veg,1,true
+2434,300,Aloo Achar,Thakali,90,veg,2,true
+2435,300,Veg Thakali Set,Thakali,320,veg,1,true
+2436,300,Chicken Thakali Set,Thakali,420,non-veg,1,true
+2437,300,Mutton Thakali Set,Thakali,510,non-veg,2,true
+2438,300,Timur Chicken Chilli,Thakali,350,non-veg,3,true
+2439,300,Dhido Set,Thakali,370,veg,1,true
+2440,300,Mineral Water,Drinks,40,veg,0,true
+2441,300,Milk Tea,Drinks,60,veg,0,true
+2442,300,Coke,Drinks,70,veg,0,true
+2443,301,Margherita Pizza,Pizza,630,veg,0,true
+2444,301,Paneer Tikka Pizza,Pizza,770,veg,2,true
+2445,301,Garlic Bread,Pizza,240,veg,0,true
+2446,301,Mushroom Pizza,Pizza,730,veg,0,true
+2447,301,Chicken Pizza,Pizza,820,non-veg,1,true
+2448,301,Lassi,Drinks,150,veg,0,true
+2449,301,Coke,Drinks,80,veg,0,true
+2450,301,Milk Tea,Drinks,60,veg,0,true
+2451,302,Fried Rice,Chinese,240,non-veg,1,true
+2452,302,Spring Roll,Chinese,200,veg,1,true
+2453,302,Veg Chowmein,Chinese,180,veg,1,true
+2454,302,Thukpa,Chinese,250,non-veg,2,true
+2455,302,Chilli Chicken,Chinese,350,non-veg,3,true
+2456,302,Chicken Chowmein,Chinese,220,non-veg,1,true
+2457,302,Lassi,Drinks,150,veg,0,true
+2458,303,Chilli Chicken,Chinese,330,non-veg,3,true
+2459,303,Thukpa,Chinese,240,non-veg,2,true
+2460,303,Spring Roll,Chinese,190,veg,1,true
+2461,303,Chicken Chowmein,Chinese,210,non-veg,1,false
+2462,303,Veg Chowmein,Chinese,170,veg,1,true
+2463,303,Fried Rice,Chinese,230,non-veg,1,true
+2464,303,Coke,Drinks,80,veg,0,true
+2465,304,Paneer Tikka Pizza,Pizza,800,veg,2,true
+2466,304,Mushroom Pizza,Pizza,750,veg,0,true
+2467,304,Margherita Pizza,Pizza,650,veg,0,true
+2468,304,Garlic Bread,Pizza,250,veg,0,true
+2469,304,Lassi,Drinks,150,veg,0,true
+2470,304,Coke,Drinks,80,veg,0,true
+2471,305,Spring Roll,Chinese,210,veg,1,true
+2472,305,Chicken Chowmein,Chinese,230,non-veg,1,true
+2473,305,Fried Rice,Chinese,250,non-veg,1,true
+2474,305,Chilli Chicken,Chinese,360,non-veg,3,true
+2475,305,Lassi,Drinks,150,veg,0,true
+2476,306,Sadeko Momo,Momo,210,non-veg,3,true
+2477,306,C-Momo,Momo,220,non-veg,3,true
+2478,306,Chocolate Momo,Momo,170,veg,0,true
+2479,306,Veg Momo,Momo,130,veg,1,true
+2480,306,Kothey Momo,Momo,200,non-veg,1,true
+2481,306,Buff Momo,Momo,160,non-veg,1,true
+2482,306,Jhol Momo,Momo,190,non-veg,2,true
+2483,306,Paneer Momo,Momo,180,veg,1,true
+2484,306,Chicken Momo,Momo,180,non-veg,1,true
+2485,306,Mineral Water,Drinks,40,veg,0,true
+2486,306,Lassi,Drinks,130,veg,0,true
+2487,306,Milk Tea,Drinks,50,veg,0,true
+2488,307,Veg Biryani,Indian,400,veg,2,true
+2489,307,Naan,Indian,90,veg,0,true
+2490,307,Paneer Masala,Indian,480,veg,2,false
+2491,307,Dal Makhani,Indian,360,veg,1,true
+2492,307,Lassi,Drinks,170,veg,0,true
+2493,307,Mineral Water,Drinks,50,veg,0,true
+2494,308,Tteokbokki,Korean,460,veg,3,true
+2495,308,Bibimbap,Korean,580,non-veg,1,true
+2496,308,Kimchi Fried Rice,Korean,510,non-veg,2,true
+2497,308,Korean Fried Chicken,Korean,730,non-veg,2,true
+2498,308,Ramen,Korean,490,non-veg,2,true
+2499,308,Lassi,Drinks,180,veg,0,true
+2500,308,Mineral Water,Drinks,50,veg,0,true
+2501,309,Veg Momo,Momo,140,veg,1,false
+2502,309,Jhol Momo,Momo,200,non-veg,2,true
+2503,309,Kothey Momo,Momo,210,non-veg,1,true
+2504,309,Buff Momo,Momo,160,non-veg,1,true
+2505,309,Chocolate Momo,Momo,170,veg,0,true
+2506,309,C-Momo,Momo,230,non-veg,3,true
+2507,309,Paneer Momo,Momo,190,veg,1,true
+2508,309,Chicken Momo,Momo,180,non-veg,1,true
+2509,309,Fried Momo,Momo,190,non-veg,1,true
+2510,309,Sadeko Momo,Momo,220,non-veg,3,true
+2511,309,Coke,Drinks,70,veg,0,true
+2512,310,Juju Dhau,Newari,110,veg,0,true
+2513,310,Bara,Newari,90,veg,1,true
+2514,310,Aalu Tama,Newari,140,veg,2,true
+2515,310,Yomari,Newari,90,veg,0,true
+2516,310,Lassi,Drinks,140,veg,0,true
+2517,310,Coke,Drinks,80,veg,0,true
+2518,310,Mineral Water,Drinks,40,veg,0,true
+2519,311,Buff Burger,Burger,380,non-veg,1,true
+2520,311,Veg Burger,Burger,330,veg,0,true
+2521,311,Cheese Burger,Burger,460,non-veg,0,true
+2522,311,French Fries,Burger,200,veg,0,true
+2523,311,Milk Tea,Drinks,70,veg,0,true
+2524,311,Mineral Water,Drinks,40,veg,0,true
+2525,312,Veg Burger,Burger,310,veg,0,true
+2526,312,Cheese Burger,Burger,430,non-veg,0,true
+2527,312,French Fries,Burger,180,veg,0,true
+2528,312,Buff Burger,Burger,360,non-veg,1,true
+2529,312,Coke,Drinks,80,veg,0,true
+2530,312,Milk Tea,Drinks,60,veg,0,true
+2531,313,Paneer Tikka Pizza,Pizza,680,veg,2,true
+2532,313,Margherita Pizza,Pizza,550,veg,0,true
+2533,313,Chicken Pizza,Pizza,730,non-veg,1,true
+2534,313,Pepperoni Pizza,Pizza,810,non-veg,1,true
+2535,313,Garlic Bread,Pizza,210,veg,0,true
+2536,313,Coke,Drinks,70,veg,0,true
+2537,313,Milk Tea,Drinks,50,veg,0,true
+2538,313,Mineral Water,Drinks,30,veg,0,false
+2539,314,Korean Fried Chicken,Korean,530,non-veg,2,true
+2540,314,Ramen,Korean,350,non-veg,2,true
+2541,314,Kimchi Fried Rice,Korean,370,non-veg,2,false
+2542,314,Tteokbokki,Korean,340,veg,3,true
+2543,314,Bibimbap,Korean,430,non-veg,1,true
+2544,314,Milk Tea,Drinks,50,veg,0,true
+2545,314,Lassi,Drinks,130,veg,0,true
+2546,315,Timur Chicken Chilli,Thakali,430,non-veg,3,true
+2547,315,Mutton Thakali Set,Thakali,620,non-veg,2,true
+2548,315,Chicken Thakali Set,Thakali,510,non-veg,1,true
+2549,315,Dhido Set,Thakali,450,veg,1,true
+2550,315,Aloo Achar,Thakali,110,veg,2,true
+2551,315,Veg Thakali Set,Thakali,390,veg,1,true
+2552,315,Mineral Water,Drinks,40,veg,0,true
+2553,315,Coke,Drinks,90,veg,0,true
+2554,315,Lassi,Drinks,170,veg,0,true
+2555,316,Aloo Achar,Thakali,120,veg,2,true
+2556,316,Mutton Thakali Set,Thakali,660,non-veg,2,false
+2557,316,Gundruk Soup,Thakali,140,veg,1,true
+2558,316,Timur Chicken Chilli,Thakali,460,non-veg,3,true
+2559,316,Dhido Set,Thakali,480,veg,1,true
+2560,316,Chicken Thakali Set,Thakali,540,non-veg,1,true
+2561,316,Mineral Water,Drinks,50,veg,0,true
+2562,317,Chocolate Momo,Momo,250,veg,0,true
+2563,317,Buff Momo,Momo,240,non-veg,1,true
+2564,317,Paneer Momo,Momo,270,veg,1,true
+2565,317,C-Momo,Momo,330,non-veg,3,true
+2566,317,Veg Momo,Momo,200,veg,1,true
+2567,317,Chicken Momo,Momo,260,non-veg,1,true
+2568,317,Jhol Momo,Momo,290,non-veg,2,true
+2569,317,Kothey Momo,Momo,300,non-veg,1,true
+2570,317,Sadeko Momo,Momo,310,non-veg,3,false
+2571,317,Fried Momo,Momo,270,non-veg,1,true
+2572,317,Mineral Water,Drinks,50,veg,0,true
+2573,317,Coke,Drinks,100,veg,0,true
+2574,318,Chocolate Croissant,Bakery,200,veg,0,true
+2575,318,Black Forest Cake,Bakery,800,veg,0,false
+2576,318,Donut,Bakery,110,veg,0,true
+2577,318,Cheese Sandwich,Bakery,220,veg,0,true
+2578,318,Mineral Water,Drinks,40,veg,0,true
+2579,319,Tteokbokki,Korean,360,veg,3,true
+2580,319,Coke,Drinks,70,veg,0,true
+2581,320,Cheese Sandwich,Bakery,260,veg,0,true
+2582,320,Black Forest Cake,Bakery,940,veg,0,true
+2583,320,Sel Roti,Bakery,50,veg,0,true
+2584,320,Chocolate Croissant,Bakery,230,veg,0,true
+2585,320,Coke,Drinks,80,veg,0,true
+2586,321,Thukpa,Chinese,260,non-veg,2,true
+2587,321,Chicken Chowmein,Chinese,230,non-veg,1,true
+2588,321,Chilli Chicken,Chinese,360,non-veg,3,true
+2589,321,Veg Chowmein,Chinese,190,veg,1,true
+2590,321,Fried Rice,Chinese,250,non-veg,1,true
+2591,321,Spring Roll,Chinese,210,veg,1,true
+2592,321,Coke,Drinks,80,veg,0,true
+2593,322,Chicken Momo,Momo,200,non-veg,1,true
+2594,322,Fried Momo,Momo,210,non-veg,1,true
+2595,322,Veg Momo,Momo,150,veg,1,true
+2596,322,Jhol Momo,Momo,220,non-veg,2,true
+2597,322,C-Momo,Momo,250,non-veg,3,true
+2598,322,Buff Momo,Momo,180,non-veg,1,true
+2599,322,Sadeko Momo,Momo,240,non-veg,3,true
+2600,322,Chocolate Momo,Momo,190,veg,0,true
+2601,322,Kothey Momo,Momo,230,non-veg,1,true
+2602,322,Paneer Momo,Momo,210,veg,1,true
+2603,322,Mineral Water,Drinks,40,veg,0,false
+2604,323,Buff Burger,Burger,320,non-veg,1,true
+2605,323,Cheese Burger,Burger,390,non-veg,0,true
+2606,323,French Fries,Burger,170,veg,0,true
+2607,323,Veg Burger,Burger,280,veg,0,true
+2608,323,Coke,Drinks,70,veg,0,true
+2609,323,Milk Tea,Drinks,60,veg,0,true
+2610,324,Aalu Tama,Newari,190,veg,2,true
+2611,324,Chatamari,Newari,220,non-veg,1,true
+2612,324,Kachila,Newari,370,non-veg,2,true
+2613,324,Yomari,Newari,120,veg,0,true
+2614,324,Choila,Newari,350,non-veg,3,true
+2615,324,Juju Dhau,Newari,150,veg,0,true
+2616,324,Bara,Newari,120,veg,1,true
+2617,324,Samay Baji,Newari,440,non-veg,2,true
+2618,324,Milk Tea,Drinks,70,veg,0,true
+2619,325,Veg Momo,Momo,160,veg,1,true
+2620,325,Buff Momo,Momo,200,non-veg,1,true
+2621,325,Fried Momo,Momo,230,non-veg,1,true
+2622,325,Kothey Momo,Momo,250,non-veg,1,true
+2623,325,Jhol Momo,Momo,240,non-veg,2,false
+2624,325,Chicken Momo,Momo,220,non-veg,1,true
+2625,325,C-Momo,Momo,270,non-veg,3,true
+2626,325,Paneer Momo,Momo,230,veg,1,true
+2627,325,Sadeko Momo,Momo,260,non-veg,3,true
+2628,325,Lassi,Drinks,160,veg,0,true
+2629,326,Juju Dhau,Newari,130,veg,0,true
+2630,326,Aalu Tama,Newari,160,veg,2,true
+2631,326,Bara,Newari,110,veg,1,true
+2632,326,Kachila,Newari,330,non-veg,2,true
+2633,326,Chatamari,Newari,200,non-veg,1,true
+2634,326,Samay Baji,Newari,380,non-veg,2,true
+2635,326,Yomari,Newari,110,veg,0,true
+2636,326,Milk Tea,Drinks,70,veg,0,true
+2637,326,Lassi,Drinks,160,veg,0,true
+2638,327,Egg Bara,Newari,150,non-veg,1,false
+2639,327,Kachila,Newari,360,non-veg,2,true
+2640,327,Yomari,Newari,120,veg,0,true
+2641,327,Samay Baji,Newari,420,non-veg,2,true
+2642,327,Juju Dhau,Newari,140,veg,0,true
+2643,327,Choila,Newari,330,non-veg,3,true
+2644,327,Bara,Newari,120,veg,1,true
+2645,327,Aalu Tama,Newari,180,veg,2,true
+2646,327,Chatamari,Newari,210,non-veg,1,true
+2647,327,Lassi,Drinks,180,veg,0,true
+2648,327,Coke,Drinks,100,veg,0,true
+2649,328,Korean Fried Chicken,Korean,650,non-veg,2,false
+2650,328,Kimchi Fried Rice,Korean,460,non-veg,2,true
+2651,328,Ramen,Korean,430,non-veg,2,true
+2652,328,Tteokbokki,Korean,410,veg,3,true
+2653,328,Milk Tea,Drinks,70,veg,0,true
+2654,328,Lassi,Drinks,160,veg,0,true
+2655,329,Mushroom Pizza,Pizza,670,veg,0,true
+2656,329,Garlic Bread,Pizza,220,veg,0,true
+2657,329,Pepperoni Pizza,Pizza,850,non-veg,1,true
+2658,329,Margherita Pizza,Pizza,580,veg,0,true
+2659,329,Mineral Water,Drinks,40,veg,0,true
+2660,330,Korean Fried Chicken,Korean,680,non-veg,2,true
+2661,330,Bibimbap,Korean,550,non-veg,1,true
+2662,330,Ramen,Korean,460,non-veg,2,true
+2663,330,Tteokbokki,Korean,430,veg,3,true
+2664,330,Lassi,Drinks,170,veg,0,true
+2665,330,Coke,Drinks,90,veg,0,true
+2666,330,Milk Tea,Drinks,70,veg,0,true
+2667,331,Korean Fried Chicken,Korean,560,non-veg,2,true
+2668,331,Bibimbap,Korean,450,non-veg,1,true
+2669,331,Kimchi Fried Rice,Korean,390,non-veg,2,true
+2670,331,Tteokbokki,Korean,360,veg,3,true
+2671,331,Mineral Water,Drinks,40,veg,0,true
+2672,332,Pepperoni Pizza,Pizza,940,non-veg,1,true
+2673,332,Garlic Bread,Pizza,250,veg,0,true
+2674,332,Margherita Pizza,Pizza,640,veg,0,true
+2675,332,Paneer Tikka Pizza,Pizza,790,veg,2,true
+2676,332,Chicken Pizza,Pizza,840,non-veg,1,true
+2677,332,Coke,Drinks,80,veg,0,true
+2678,332,Mineral Water,Drinks,40,veg,0,true
+2679,333,Naan,Indian,80,veg,0,true
+2680,333,Veg Biryani,Indian,330,veg,2,true
+2681,333,Butter Chicken,Indian,490,non-veg,1,true
+2682,333,Paneer Masala,Indian,390,veg,2,true
+2683,333,Chicken Biryani,Indian,420,non-veg,2,true
+2684,333,Dal Makhani,Indian,300,veg,1,true
+2685,333,Mineral Water,Drinks,40,veg,0,true
+2686,333,Milk Tea,Drinks,60,veg,0,true
+2687,333,Coke,Drinks,80,veg,0,true
+2688,334,Chicken Pizza,Pizza,970,non-veg,1,true
+2689,334,Mushroom Pizza,Pizza,850,veg,0,true
+2690,334,Margherita Pizza,Pizza,740,veg,0,true
+2691,334,Garlic Bread,Pizza,280,veg,0,true
+2692,334,Mineral Water,Drinks,50,veg,0,true
+2693,335,Buff Momo,Momo,220,non-veg,1,true
+2694,335,Chicken Momo,Momo,240,non-veg,1,true
+2695,335,Veg Momo,Momo,180,veg,1,true
+2696,335,Sadeko Momo,Momo,290,non-veg,3,false
+2697,335,Chocolate Momo,Momo,230,veg,0,true
+2698,335,Paneer Momo,Momo,250,veg,1,true
+2699,335,Jhol Momo,Momo,270,non-veg,2,true
+2700,335,Kothey Momo,Momo,280,non-veg,1,true
+2701,335,Fried Momo,Momo,250,non-veg,1,true
+2702,335,Mineral Water,Drinks,50,veg,0,true
+2703,336,Veg Burger,Burger,270,veg,0,true
+2704,336,French Fries,Burger,160,veg,0,true
+2705,336,Milk Tea,Drinks,50,veg,0,true
+2706,336,Lassi,Drinks,140,veg,0,true
+2707,337,Chicken Biryani,Indian,540,non-veg,2,true
+2708,337,Naan,Indian,100,veg,0,true
+2709,337,Veg Biryani,Indian,420,veg,2,true
+2710,337,Paneer Masala,Indian,500,veg,2,true
+2711,337,Butter Chicken,Indian,620,non-veg,1,true
+2712,337,Dal Makhani,Indian,380,veg,1,true
+2713,337,Mineral Water,Drinks,50,veg,0,true
+2714,337,Coke,Drinks,100,veg,0,true
+2715,337,Lassi,Drinks,180,veg,0,true
+2716,338,Kothey Momo,Momo,270,non-veg,1,true
+2717,338,Chicken Momo,Momo,230,non-veg,1,true
+2718,338,Buff Momo,Momo,210,non-veg,1,true
+2719,338,C-Momo,Momo,290,non-veg,3,false
+2720,338,Chocolate Momo,Momo,220,veg,0,true
+2721,338,Sadeko Momo,Momo,280,non-veg,3,true
+2722,338,Fried Momo,Momo,250,non-veg,1,true
+2723,338,Veg Momo,Momo,180,veg,1,true
+2724,338,Paneer Momo,Momo,250,veg,1,true
+2725,338,Lassi,Drinks,180,veg,0,true
+2726,338,Coke,Drinks,90,veg,0,true
+2727,339,Mushroom Pizza,Pizza,770,veg,0,true
+2728,339,Garlic Bread,Pizza,260,veg,0,true
+2729,339,Chicken Pizza,Pizza,870,non-veg,1,true
+2730,339,Margherita Pizza,Pizza,670,veg,0,true
+2731,339,Paneer Tikka Pizza,Pizza,820,veg,2,true
+2732,339,Pepperoni Pizza,Pizza,970,non-veg,1,true
+2733,339,Milk Tea,Drinks,60,veg,0,true
+2734,340,Juju Dhau,Newari,120,veg,0,true
+2735,340,Samay Baji,Newari,340,non-veg,2,true
+2736,340,Kachila,Newari,290,non-veg,2,true
+2737,340,Aalu Tama,Newari,140,veg,2,true
+2738,340,Egg Bara,Newari,120,non-veg,1,true
+2739,340,Chatamari,Newari,170,non-veg,1,true
+2740,340,Choila,Newari,270,non-veg,3,true
+2741,340,Bara,Newari,100,veg,1,true
+2742,340,Mineral Water,Drinks,40,veg,0,true
+2743,341,Veg Burger,Burger,320,veg,0,true
+2744,341,French Fries,Burger,190,veg,0,true
+2745,341,Lassi,Drinks,160,veg,0,true
+2746,342,Aalu Tama,Newari,180,veg,2,true
+2747,342,Chatamari,Newari,210,non-veg,1,true
+2748,342,Bara,Newari,120,veg,1,true
+2749,342,Samay Baji,Newari,410,non-veg,2,true
+2750,342,Juju Dhau,Newari,140,veg,0,true
+2751,342,Kachila,Newari,350,non-veg,2,true
+2752,342,Choila,Newari,330,non-veg,3,true
+2753,342,Yomari,Newari,120,veg,0,true
+2754,342,Egg Bara,Newari,150,non-veg,1,true
+2755,342,Coke,Drinks,90,veg,0,true
+2756,342,Mineral Water,Drinks,50,veg,0,true
+2757,343,Cheese Burger,Burger,530,non-veg,0,true
+2758,343,French Fries,Burger,230,veg,0,true
+2759,343,Veg Burger,Burger,380,veg,0,true
+2760,343,Buff Burger,Burger,440,non-veg,1,true
+2761,343,Coke,Drinks,100,veg,0,true
+2762,343,Lassi,Drinks,190,veg,0,true
+2763,344,Chicken Momo,Momo,190,non-veg,1,true
+2764,344,Buff Momo,Momo,170,non-veg,1,true
+2765,344,Jhol Momo,Momo,210,non-veg,2,true
+2766,344,Chocolate Momo,Momo,180,veg,0,true
+2767,344,Kothey Momo,Momo,220,non-veg,1,false
+2768,344,Veg Momo,Momo,140,veg,1,true
+2769,344,Fried Momo,Momo,200,non-veg,1,true
+2770,344,Paneer Momo,Momo,200,veg,1,true
+2771,344,C-Momo,Momo,240,non-veg,3,true
+2772,344,Mineral Water,Drinks,40,veg,0,true
+2773,344,Lassi,Drinks,140,veg,0,true
+2774,344,Milk Tea,Drinks,60,veg,0,true
+2775,345,Kimchi Fried Rice,Korean,440,non-veg,2,true
+2776,345,Bibimbap,Korean,500,non-veg,1,true
+2777,345,Tteokbokki,Korean,400,veg,3,true
+2778,345,Korean Fried Chicken,Korean,630,non-veg,2,true
+2779,345,Ramen,Korean,420,non-veg,2,true
+2780,345,Mineral Water,Drinks,40,veg,0,true
+2781,346,Paneer Momo,Momo,180,veg,1,true
+2782,346,Jhol Momo,Momo,190,non-veg,2,true
+2783,346,Buff Momo,Momo,150,non-veg,1,true
+2784,346,Fried Momo,Momo,180,non-veg,1,true
+2785,346,C-Momo,Momo,210,non-veg,3,true
+2786,346,Chocolate Momo,Momo,160,veg,0,true
+2787,346,Chicken Momo,Momo,170,non-veg,1,true
+2788,346,Veg Momo,Momo,130,veg,1,true
+2789,346,Sadeko Momo,Momo,210,non-veg,3,true
+2790,346,Coke,Drinks,70,veg,0,true
+2791,347,Paneer Momo,Momo,260,veg,1,true
+2792,347,C-Momo,Momo,310,non-veg,3,true
+2793,347,Kothey Momo,Momo,280,non-veg,1,false
+2794,347,Veg Momo,Momo,190,veg,1,true
+2795,347,Sadeko Momo,Momo,300,non-veg,3,true
+2796,347,Jhol Momo,Momo,270,non-veg,2,true
+2797,347,Chocolate Momo,Momo,240,veg,0,true
+2798,347,Fried Momo,Momo,260,non-veg,1,true
+2799,347,Chicken Momo,Momo,250,non-veg,1,true
+2800,347,Milk Tea,Drinks,70,veg,0,true
+2801,347,Lassi,Drinks,190,veg,0,true
+2802,347,Coke,Drinks,100,veg,0,true
+2803,348,Chatamari,Newari,220,non-veg,1,true
+2804,348,Bara,Newari,120,veg,1,true
+2805,348,Egg Bara,Newari,160,non-veg,1,true
+2806,348,Kachila,Newari,360,non-veg,2,true
+2807,348,Samay Baji,Newari,430,non-veg,2,true
+2808,348,Choila,Newari,340,non-veg,3,true
+2809,348,Yomari,Newari,120,veg,0,true
+2810,348,Aalu Tama,Newari,180,veg,2,true
+2811,348,Milk Tea,Drinks,70,veg,0,true
+2812,348,Coke,Drinks,100,veg,0,true
+2813,349,Black Forest Cake,Bakery,1020,veg,0,true
+2814,349,Sel Roti,Bakery,60,veg,0,true
+2815,349,Chocolate Croissant,Bakery,250,veg,0,true
+2816,349,Donut,Bakery,140,veg,0,true
+2817,349,Coke,Drinks,90,veg,0,true
+2818,350,Naan,Indian,90,veg,0,true
+2819,350,Butter Chicken,Indian,590,non-veg,1,true
+2820,350,Dal Makhani,Indian,360,veg,1,true
+2821,350,Chicken Biryani,Indian,510,non-veg,2,true
+2822,350,Coke,Drinks,90,veg,0,true
+2823,351,Mushroom Pizza,Pizza,900,veg,0,true
+2824,351,Paneer Tikka Pizza,Pizza,960,veg,2,true
+2825,351,Chicken Pizza,Pizza,1020,non-veg,1,true
+2826,351,Garlic Bread,Pizza,300,veg,0,true
+2827,351,Margherita Pizza,Pizza,780,veg,0,true
+2828,351,Milk Tea,Drinks,70,veg,0,true
+2829,352,Buff Burger,Burger,350,non-veg,1,true
+2830,352,Veg Burger,Burger,300,veg,0,true
+2831,352,Chicken Burger,Burger,380,non-veg,1,true
+2832,352,Cheese Burger,Burger,430,non-veg,0,true
+2833,352,Milk Tea,Drinks,60,veg,0,true
+2834,352,Lassi,Drinks,150,veg,0,true
+2835,352,Mineral Water,Drinks,40,veg,0,true
+2836,353,Aloo Achar,Thakali,90,veg,2,true
+2837,353,Dhido Set,Thakali,350,veg,1,true
+2838,353,Timur Chicken Chilli,Thakali,330,non-veg,3,true
+2839,353,Chicken Thakali Set,Thakali,390,non-veg,1,true
+2840,353,Veg Thakali Set,Thakali,310,veg,1,true
+2841,353,Mutton Thakali Set,Thakali,480,non-veg,2,true
+2842,353,Gundruk Soup,Thakali,100,veg,1,true
+2843,353,Milk Tea,Drinks,50,veg,0,true
+2844,354,Chilli Chicken,Chinese,420,non-veg,3,true
+2845,354,Spring Roll,Chinese,240,veg,1,true
+2846,354,Chicken Chowmein,Chinese,260,non-veg,1,true
+2847,354,Fried Rice,Chinese,290,non-veg,1,false
+2848,354,Thukpa,Chinese,300,non-veg,2,true
+2849,354,Veg Chowmein,Chinese,220,veg,1,true
+2850,354,Milk Tea,Drinks,70,veg,0,true
+2851,354,Coke,Drinks,100,veg,0,true
+2852,355,Chicken Biryani,Indian,500,non-veg,2,true
+2853,355,Butter Chicken,Indian,570,non-veg,1,true
+2854,355,Naan,Indian,90,veg,0,true
+2855,355,Paneer Masala,Indian,460,veg,2,true
+2856,355,Veg Biryani,Indian,390,veg,2,true
+2857,355,Dal Makhani,Indian,350,veg,1,true
+2858,355,Coke,Drinks,90,veg,0,true
+2859,355,Lassi,Drinks,170,veg,0,true
+2860,355,Mineral Water,Drinks,40,veg,0,true
+2861,356,Veg Burger,Burger,280,veg,0,true
+2862,356,Buff Burger,Burger,320,non-veg,1,true
+2863,356,French Fries,Burger,170,veg,0,true
+2864,356,Chicken Burger,Burger,350,non-veg,1,true
+2865,356,Lassi,Drinks,140,veg,0,true
+2866,357,Chocolate Croissant,Bakery,260,veg,0,true
+2867,357,Black Forest Cake,Bakery,1080,veg,0,true
+2868,357,Cheese Sandwich,Bakery,300,veg,0,true
+2869,357,Donut,Bakery,140,veg,0,true
+2870,357,Sel Roti,Bakery,60,veg,0,true
+2871,357,Mineral Water,Drinks,50,veg,0,true
+2872,358,Kachila,Newari,370,non-veg,2,true
+2873,358,Samay Baji,Newari,430,non-veg,2,true
+2874,358,Bara,Newari,120,veg,1,true
+2875,358,Choila,Newari,340,non-veg,3,true
+2876,358,Aalu Tama,Newari,180,veg,2,true
+2877,358,Juju Dhau,Newari,150,veg,0,true
+2878,358,Egg Bara,Newari,160,non-veg,1,true
+2879,358,Chatamari,Newari,220,non-veg,1,true
+2880,358,Yomari,Newari,120,veg,0,true
+2881,358,Coke,Drinks,100,veg,0,true
+2882,358,Lassi,Drinks,180,veg,0,true
+2883,359,Veg Momo,Momo,170,veg,1,true
+2884,359,C-Momo,Momo,280,non-veg,3,true
+2885,359,Jhol Momo,Momo,240,non-veg,2,true
+2886,359,Sadeko Momo,Momo,260,non-veg,3,true
+2887,359,Buff Momo,Momo,200,non-veg,1,true
+2888,359,Fried Momo,Momo,230,non-veg,1,true
+2889,359,Chocolate Momo,Momo,210,veg,0,true
+2890,359,Chicken Momo,Momo,220,non-veg,1,true
+2891,359,Paneer Momo,Momo,230,veg,1,true
+2892,359,Kothey Momo,Momo,250,non-veg,1,true
+2893,359,Coke,Drinks,90,veg,0,true
+2894,360,French Fries,Burger,190,veg,0,true
+2895,360,Buff Burger,Burger,380,non-veg,1,true
+2896,360,Veg Burger,Burger,320,veg,0,true
+2897,360,Cheese Burger,Burger,450,non-veg,0,true
+2898,360,Milk Tea,Drinks,60,veg,0,true
+2899,361,C-Momo,Momo,270,non-veg,3,true
+2900,361,Buff Momo,Momo,190,non-veg,1,true
+2901,361,Fried Momo,Momo,220,non-veg,1,true
+2902,361,Jhol Momo,Momo,240,non-veg,2,true
+2903,361,Veg Momo,Momo,160,veg,1,true
+2904,361,Kothey Momo,Momo,250,non-veg,1,true
+2905,361,Sadeko Momo,Momo,260,non-veg,3,true
+2906,361,Paneer Momo,Momo,220,veg,1,true
+2907,361,Chocolate Momo,Momo,200,veg,0,true
+2908,361,Chicken Momo,Momo,210,non-veg,1,true
+2909,361,Mineral Water,Drinks,40,veg,0,true
+2910,362,Veg Momo,Momo,130,veg,1,true
+2911,362,Chicken Momo,Momo,180,non-veg,1,true
+2912,362,C-Momo,Momo,220,non-veg,3,true
+2913,362,Paneer Momo,Momo,180,veg,1,true
+2914,362,Jhol Momo,Momo,190,non-veg,2,true
+2915,362,Fried Momo,Momo,180,non-veg,1,true
+2916,362,Buff Momo,Momo,160,non-veg,1,true
+2917,362,Kothey Momo,Momo,200,non-veg,1,true
+2918,362,Milk Tea,Drinks,50,veg,0,true
+2919,363,Mushroom Pizza,Pizza,1070,veg,0,true
+2920,363,Chicken Pizza,Pizza,1210,non-veg,1,true
+2921,363,Paneer Tikka Pizza,Pizza,1140,veg,2,true
+2922,363,Margherita Pizza,Pizza,930,veg,0,true
+2923,363,Garlic Bread,Pizza,360,veg,0,true
+2924,363,Milk Tea,Drinks,90,veg,0,true
+2925,363,Coke,Drinks,110,veg,0,true
+2926,364,French Fries,Burger,200,veg,0,true
+2927,364,Cheese Burger,Burger,470,non-veg,0,true
+2928,364,Buff Burger,Burger,390,non-veg,1,true
+2929,364,Veg Burger,Burger,340,veg,0,true
+2930,364,Coke,Drinks,90,veg,0,true
+2931,365,Jhol Momo,Momo,200,non-veg,2,true
+2932,365,Chicken Momo,Momo,180,non-veg,1,true
+2933,365,Sadeko Momo,Momo,220,non-veg,3,true
+2934,365,Fried Momo,Momo,190,non-veg,1,true
+2935,365,Kothey Momo,Momo,210,non-veg,1,true
+2936,365,C-Momo,Momo,230,non-veg,3,true
+2937,365,Buff Momo,Momo,170,non-veg,1,false
+2938,365,Paneer Momo,Momo,190,veg,1,true
+2939,365,Veg Momo,Momo,140,veg,1,true
+2940,365,Chocolate Momo,Momo,170,veg,0,true
+2941,365,Lassi,Drinks,140,veg,0,true
+2942,366,Korean Fried Chicken,Korean,660,non-veg,2,true
+2943,366,Tteokbokki,Korean,420,veg,3,true
+2944,366,Bibimbap,Korean,530,non-veg,1,true
+2945,366,Ramen,Korean,440,non-veg,2,true
+2946,366,Milk Tea,Drinks,70,veg,0,true
+2947,367,Bara,Newari,100,veg,1,true
+2948,367,Egg Bara,Newari,120,non-veg,1,false
+2949,367,Choila,Newari,270,non-veg,3,true
+2950,367,Yomari,Newari,100,veg,0,true
+2951,367,Chatamari,Newari,170,non-veg,1,true
+2952,367,Juju Dhau,Newari,120,veg,0,true
+2953,367,Aalu Tama,Newari,140,veg,2,true
+2954,367,Milk Tea,Drinks,60,veg,0,true
+2955,367,Mineral Water,Drinks,40,veg,0,true
+2956,368,Choila,Newari,310,non-veg,3,true
+2957,368,Egg Bara,Newari,140,non-veg,1,true
+2958,368,Chatamari,Newari,200,non-veg,1,true
+2959,368,Kachila,Newari,330,non-veg,2,true
+2960,368,Samay Baji,Newari,390,non-veg,2,true
+2961,368,Yomari,Newari,110,veg,0,true
+2962,368,Aalu Tama,Newari,170,veg,2,true
+2963,368,Juju Dhau,Newari,130,veg,0,true
+2964,368,Bara,Newari,110,veg,1,true
+2965,368,Coke,Drinks,90,veg,0,true
+2966,368,Milk Tea,Drinks,70,veg,0,true
+2967,368,Mineral Water,Drinks,40,veg,0,true
+2968,369,Paneer Tikka Pizza,Pizza,960,veg,2,true
+2969,369,Pepperoni Pizza,Pizza,1140,non-veg,1,false
+2970,369,Garlic Bread,Pizza,300,veg,0,true
+2971,369,Margherita Pizza,Pizza,780,veg,0,true
+2972,369,Mushroom Pizza,Pizza,900,veg,0,true
+2973,369,Chicken Pizza,Pizza,1020,non-veg,1,true
+2974,369,Lassi,Drinks,180,veg,0,true
+2975,369,Coke,Drinks,100,veg,0,true
+2976,370,Veg Chowmein,Chinese,220,veg,1,true
+2977,370,Chicken Chowmein,Chinese,270,non-veg,1,true
+2978,370,Chilli Chicken,Chinese,430,non-veg,3,true
+2979,370,Spring Roll,Chinese,250,veg,1,true
+2980,370,Milk Tea,Drinks,70,veg,0,true
+2981,370,Lassi,Drinks,190,veg,0,true
+2982,371,Cheese Sandwich,Bakery,280,veg,0,true
+2983,371,Donut,Bakery,130,veg,0,false
+2984,371,Chocolate Croissant,Bakery,250,veg,0,true
+2985,371,Sel Roti,Bakery,60,veg,0,true
+2986,371,Coke,Drinks,90,veg,0,true
+2987,371,Lassi,Drinks,170,veg,0,false
+2988,372,Dhido Set,Thakali,500,veg,1,true
+2989,372,Veg Thakali Set,Thakali,440,veg,1,true
+2990,372,Gundruk Soup,Thakali,150,veg,1,true
+2991,372,Chicken Thakali Set,Thakali,560,non-veg,1,true
+2992,372,Mutton Thakali Set,Thakali,690,non-veg,2,true
+2993,372,Timur Chicken Chilli,Thakali,480,non-veg,3,true
+2994,372,Milk Tea,Drinks,80,veg,0,true
+2995,372,Coke,Drinks,100,veg,0,true
+2996,372,Mineral Water,Drinks,50,veg,0,true
+2997,373,Jhol Momo,Momo,220,non-veg,2,true
+2998,373,Sadeko Momo,Momo,240,non-veg,3,true
+2999,373,Buff Momo,Momo,180,non-veg,1,true
+3000,373,Veg Momo,Momo,150,veg,1,true
+3001,373,Kothey Momo,Momo,230,non-veg,1,true
+3002,373,Fried Momo,Momo,210,non-veg,1,true
+3003,373,C-Momo,Momo,250,non-veg,3,true
+3004,373,Paneer Momo,Momo,210,veg,1,true
+3005,373,Chocolate Momo,Momo,190,veg,0,true
+3006,373,Milk Tea,Drinks,60,veg,0,true
+3007,374,Kachila,Newari,280,non-veg,2,true
+3008,374,Samay Baji,Newari,330,non-veg,2,true
+3009,374,Choila,Newari,260,non-veg,3,true
+3010,374,Egg Bara,Newari,120,non-veg,1,true
+3011,374,Chatamari,Newari,170,non-veg,1,true
+3012,374,Yomari,Newari,90,veg,0,true
+3013,374,Bara,Newari,90,veg,1,true
+3014,374,Aalu Tama,Newari,140,veg,2,true
+3015,374,Mineral Water,Drinks,40,veg,0,true
+3016,374,Lassi,Drinks,140,veg,0,true
+3017,375,Paneer Masala,Indian,370,veg,2,true
+3018,375,Veg Biryani,Indian,310,veg,2,true
+3019,375,Chicken Biryani,Indian,400,non-veg,2,true
+3020,375,Naan,Indian,70,veg,0,true
+3021,375,Butter Chicken,Indian,460,non-veg,1,true
+3022,375,Mineral Water,Drinks,40,veg,0,true
+3023,375,Coke,Drinks,70,veg,0,true
+3024,376,Juju Dhau,Newari,120,veg,0,true
+3025,376,Bara,Newari,100,veg,1,true
+3026,376,Samay Baji,Newari,350,non-veg,2,true
+3027,376,Egg Bara,Newari,130,non-veg,1,true
+3028,376,Kachila,Newari,300,non-veg,2,true
+3029,376,Choila,Newari,280,non-veg,3,true
+3030,376,Chatamari,Newari,180,non-veg,1,true
+3031,376,Mineral Water,Drinks,40,veg,0,true
+3032,376,Coke,Drinks,80,veg,0,true
+3033,377,Chicken Pizza,Pizza,1020,non-veg,1,true
+3034,377,Margherita Pizza,Pizza,780,veg,0,true
+3035,377,Pepperoni Pizza,Pizza,1140,non-veg,1,true
+3036,377,Mushroom Pizza,Pizza,900,veg,0,true
+3037,377,Milk Tea,Drinks,70,veg,0,true
+3038,377,Coke,Drinks,100,veg,0,true
+3039,378,Chatamari,Newari,210,non-veg,1,true
+3040,378,Choila,Newari,330,non-veg,3,true
+3041,378,Samay Baji,Newari,410,non-veg,2,false
+3042,378,Kachila,Newari,350,non-veg,2,true
+3043,378,Yomari,Newari,120,veg,0,false
+3044,378,Juju Dhau,Newari,140,veg,0,true
+3045,378,Egg Bara,Newari,150,non-veg,1,true
+3046,378,Aalu Tama,Newari,180,veg,2,true
+3047,378,Coke,Drinks,90,veg,0,true
+3048,378,Lassi,Drinks,180,veg,0,true
+3049,379,Fried Rice,Chinese,220,non-veg,1,true
+3050,379,Veg Chowmein,Chinese,160,veg,1,true
+3051,379,Thukpa,Chinese,220,non-veg,2,true
+3052,379,Chilli Chicken,Chinese,310,non-veg,3,true
+3053,379,Lassi,Drinks,130,veg,0,true
+3054,379,Coke,Drinks,70,veg,0,true
+3055,380,Butter Chicken,Indian,630,non-veg,1,true
+3056,380,Paneer Masala,Indian,510,veg,2,true
+3057,380,Dal Makhani,Indian,390,veg,1,true
+3058,380,Chicken Biryani,Indian,550,non-veg,2,true
+3059,380,Coke,Drinks,100,veg,0,true
+3060,380,Mineral Water,Drinks,50,veg,0,true
+3061,380,Lassi,Drinks,180,veg,0,true
+3062,381,Chocolate Croissant,Bakery,250,veg,0,true
+3063,381,Cheese Sandwich,Bakery,280,veg,0,true
+3064,381,Sel Roti,Bakery,60,veg,0,true
+3065,381,Donut,Bakery,130,veg,0,true
+3066,381,Coke,Drinks,90,veg,0,true
+3067,381,Mineral Water,Drinks,40,veg,0,true
+3068,381,Lassi,Drinks,170,veg,0,true
+3069,382,Aloo Achar,Thakali,110,veg,2,true
+3070,382,Gundruk Soup,Thakali,130,veg,1,false
+3071,382,Chicken Thakali Set,Thakali,500,non-veg,1,true
+3072,382,Dhido Set,Thakali,440,veg,1,true
+3073,382,Timur Chicken Chilli,Thakali,420,non-veg,3,true
+3074,382,Veg Thakali Set,Thakali,390,veg,1,true
+3075,382,Mutton Thakali Set,Thakali,610,non-veg,2,true
+3076,382,Coke,Drinks,90,veg,0,true
+3077,383,Yomari,Newari,120,veg,0,false
+3078,383,Samay Baji,Newari,410,non-veg,2,true
+3079,383,Aalu Tama,Newari,180,veg,2,true
+3080,383,Bara,Newari,120,veg,1,true
+3081,383,Egg Bara,Newari,150,non-veg,1,false
+3082,383,Chatamari,Newari,210,non-veg,1,true
+3083,383,Kachila,Newari,360,non-veg,2,true
+3084,383,Choila,Newari,330,non-veg,3,true
+3085,383,Juju Dhau,Newari,140,veg,0,true
+3086,383,Coke,Drinks,90,veg,0,true
+3087,383,Lassi,Drinks,180,veg,0,true
+3088,384,Aalu Tama,Newari,160,veg,2,true
+3089,384,Kachila,Newari,310,non-veg,2,true
+3090,384,Egg Bara,Newari,130,non-veg,1,true
+3091,384,Yomari,Newari,100,veg,0,true
+3092,384,Samay Baji,Newari,360,non-veg,2,true
+3093,384,Choila,Newari,290,non-veg,3,true
+3094,384,Chatamari,Newari,190,non-veg,1,true
+3095,384,Bara,Newari,100,veg,1,true
+3096,384,Juju Dhau,Newari,120,veg,0,true
+3097,384,Coke,Drinks,80,veg,0,true
+3098,385,Korean Fried Chicken,Korean,740,non-veg,2,true
+3099,385,Bibimbap,Korean,590,non-veg,1,true
+3100,385,Tteokbokki,Korean,470,veg,3,true
+3101,385,Kimchi Fried Rice,Korean,520,non-veg,2,true
+3102,385,Coke,Drinks,100,veg,0,true
+3103,385,Lassi,Drinks,180,veg,0,true
+3104,386,Chicken Biryani,Indian,460,non-veg,2,true
+3105,386,Naan,Indian,80,veg,0,true
+3106,386,Dal Makhani,Indian,330,veg,1,true
+3107,386,Veg Biryani,Indian,360,veg,2,true
+3108,386,Butter Chicken,Indian,530,non-veg,1,false
+3109,386,Mineral Water,Drinks,40,veg,0,true
+3110,386,Coke,Drinks,80,veg,0,true
+3111,386,Milk Tea,Drinks,60,veg,0,true
+3112,387,Gundruk Soup,Thakali,150,veg,1,true
+3113,387,Chicken Thakali Set,Thakali,580,non-veg,1,true
+3114,387,Dhido Set,Thakali,520,veg,1,true
+3115,387,Timur Chicken Chilli,Thakali,490,non-veg,3,true
+3116,387,Aloo Achar,Thakali,130,veg,2,true
+3117,387,Milk Tea,Drinks,80,veg,0,true
+3118,387,Lassi,Drinks,190,veg,0,true
+3119,388,Timur Chicken Chilli,Thakali,390,non-veg,3,true
+3120,388,Veg Thakali Set,Thakali,360,veg,1,true
+3121,388,Aloo Achar,Thakali,100,veg,2,true
+3122,388,Gundruk Soup,Thakali,120,veg,1,true
+3123,388,Chicken Thakali Set,Thakali,460,non-veg,1,true
+3124,388,Dhido Set,Thakali,410,veg,1,true
+3125,388,Mineral Water,Drinks,40,veg,0,true
+3126,389,Dal Makhani,Indian,390,veg,1,true
+3127,389,Butter Chicken,Indian,640,non-veg,1,true
+3128,389,Paneer Masala,Indian,520,veg,2,true
+3129,389,Chicken Biryani,Indian,550,non-veg,2,true
+3130,389,Veg Biryani,Indian,430,veg,2,true
+3131,389,Lassi,Drinks,180,veg,0,true
+3132,389,Mineral Water,Drinks,50,veg,0,false
+3133,389,Milk Tea,Drinks,70,veg,0,true
+3134,390,Chicken Burger,Burger,480,non-veg,1,false
+3135,390,Buff Burger,Burger,440,non-veg,1,true
+3136,390,French Fries,Burger,230,veg,0,true
+3137,390,Veg Burger,Burger,380,veg,0,true
+3138,390,Coke,Drinks,100,veg,0,true
+3139,390,Mineral Water,Drinks,50,veg,0,true
+3140,390,Lassi,Drinks,190,veg,0,true
+3141,391,Chicken Pizza,Pizza,920,non-veg,1,true
+3142,391,Paneer Tikka Pizza,Pizza,870,veg,2,true
+3143,391,Margherita Pizza,Pizza,700,veg,0,true
+3144,391,Mushroom Pizza,Pizza,810,veg,0,true
+3145,391,Pepperoni Pizza,Pizza,1030,non-veg,1,true
+3146,391,Garlic Bread,Pizza,270,veg,0,true
+3147,391,Lassi,Drinks,160,veg,0,true
+3148,392,Aalu Tama,Newari,170,veg,2,true
+3149,392,Yomari,Newari,120,veg,0,true
+3150,392,Juju Dhau,Newari,140,veg,0,true
+3151,392,Bara,Newari,120,veg,1,true
+3152,392,Mineral Water,Drinks,50,veg,0,true
+3153,392,Milk Tea,Drinks,70,veg,0,true
+3154,393,Choila,Newari,350,non-veg,3,true
+3155,393,Bara,Newari,120,veg,1,true
+3156,393,Samay Baji,Newari,430,non-veg,2,true
+3157,393,Chatamari,Newari,220,non-veg,1,true
+3158,393,Aalu Tama,Newari,190,veg,2,true
+3159,393,Yomari,Newari,120,veg,0,true
+3160,393,Egg Bara,Newari,160,non-veg,1,true
+3161,393,Juju Dhau,Newari,150,veg,0,true
+3162,393,Kachila,Newari,370,non-veg,2,true
+3163,393,Coke,Drinks,100,veg,0,true
+3164,393,Lassi,Drinks,190,veg,0,true
+3165,394,Chilli Chicken,Chinese,390,non-veg,3,false
+3166,394,Fried Rice,Chinese,270,non-veg,1,true
+3167,394,Thukpa,Chinese,280,non-veg,2,true
+3168,394,Veg Chowmein,Chinese,200,veg,1,true
+3169,394,Mineral Water,Drinks,40,veg,0,true
+3170,394,Coke,Drinks,90,veg,0,true
+3171,395,Thukpa,Chinese,290,non-veg,2,true
+3172,395,Spring Roll,Chinese,230,veg,1,true
+3173,395,Chilli Chicken,Chinese,410,non-veg,3,true
+3174,395,Chicken Chowmein,Chinese,250,non-veg,1,true
+3175,395,Fried Rice,Chinese,280,non-veg,1,true
+3176,395,Coke,Drinks,90,veg,0,true
+3177,396,Chilli Chicken,Chinese,300,non-veg,3,true
+3178,396,Spring Roll,Chinese,170,veg,1,true
+3179,396,Veg Chowmein,Chinese,150,veg,1,true
+3180,396,Thukpa,Chinese,210,non-veg,2,true
+3181,396,Milk Tea,Drinks,50,veg,0,true
+3182,397,Spring Roll,Chinese,190,veg,1,true
+3183,397,Chicken Chowmein,Chinese,210,non-veg,1,true
+3184,397,Veg Chowmein,Chinese,170,veg,1,true
+3185,397,Thukpa,Chinese,240,non-veg,2,true
+3186,397,Coke,Drinks,80,veg,0,true
+3187,397,Lassi,Drinks,140,veg,0,true
+3188,397,Mineral Water,Drinks,40,veg,0,true
+3189,398,Dhido Set,Thakali,400,veg,1,true
+3190,398,Gundruk Soup,Thakali,120,veg,1,true
+3191,398,Aloo Achar,Thakali,100,veg,2,true
+3192,398,Chicken Thakali Set,Thakali,450,non-veg,1,true
+3193,398,Mutton Thakali Set,Thakali,550,non-veg,2,true
+3194,398,Timur Chicken Chilli,Thakali,380,non-veg,3,true
+3195,398,Milk Tea,Drinks,60,veg,0,true
+3196,398,Coke,Drinks,80,veg,0,true
+3197,398,Lassi,Drinks,150,veg,0,true
+3198,399,Paneer Momo,Momo,270,veg,1,true
+3199,399,Buff Momo,Momo,230,non-veg,1,false
+3200,399,C-Momo,Momo,320,non-veg,3,true
+3201,399,Chocolate Momo,Momo,250,veg,0,true
+3202,399,Fried Momo,Momo,270,non-veg,1,true
+3203,399,Veg Momo,Momo,190,veg,1,true
+3204,399,Chicken Momo,Momo,260,non-veg,1,true
+3205,399,Jhol Momo,Momo,280,non-veg,2,true
+3206,399,Kothey Momo,Momo,300,non-veg,1,true
+3207,399,Sadeko Momo,Momo,310,non-veg,3,true
+3208,399,Milk Tea,Drinks,80,veg,0,true
+3209,400,Cheese Sandwich,Bakery,300,veg,0,true
+3210,400,Chocolate Croissant,Bakery,260,veg,0,true
+3211,400,Donut,Bakery,140,veg,0,true
+3212,400,Sel Roti,Bakery,60,veg,0,true
+3213,400,Milk Tea,Drinks,70,veg,0,true
+3214,400,Coke,Drinks,100,veg,0,true

@@ -1,0 +1,401 @@
+restaurant_id,name,cuisine,city,area,opened,rating,price_level,delivery_fee,is_open,pure_veg
+1,Slice House Bharatpur,Pizza,Chitwan,Bharatpur,2023,4.2,3,50,true,false
+2,Burger Bros Imadol,Burger,Lalitpur,Imadol,2012,4.2,2,80,true,false
+3,Himali Thakali Lakeside,Thakali,Pokhara,Lakeside,2023,4.0,3,80,false,false
+4,Yomari Ghar Milanchowk,Newari,Butwal,Milanchowk,2008,4.5,1,30,true,false
+5,Wok and Roll Golpark,Chinese,Butwal,Golpark,2023,4.6,2,0,true,false
+6,Cheesy Bites Koteshwor,Pizza,Kathmandu,Koteshwor,2019,4.1,3,30,true,false
+7,Momo Station Kirtipur,Momo,Kathmandu,Kirtipur,2024,3.5,2,50,true,true
+8,Momo Station Thamel,Momo,Kathmandu,Thamel,2020,4.9,3,30,true,false
+9,Thakali Bhanchha Putali Line,Thakali,Dharan,Putali Line,2020,3.6,2,0,true,false
+10,Slice House Pulchowk,Pizza,Lalitpur,Pulchowk,2016,4.3,2,50,true,false
+11,Patty Point Chabahil,Burger,Kathmandu,Chabahil,2015,4.1,3,0,true,false
+12,Kalopani Thali Rani,Thakali,Biratnagar,Rani,2023,4.1,2,0,true,false
+13,Bun Junction Maharajgunj,Burger,Kathmandu,Maharajgunj,2024,4.9,2,0,true,false
+14,Sel Roti Pasal Chipledhunga,Bakery,Pokhara,Chipledhunga,2022,4.3,2,30,true,true
+15,Dumpling Dai Maharajgunj,Momo,Kathmandu,Maharajgunj,2023,4.1,1,80,true,false
+16,Momo Magic Chabahil,Momo,Kathmandu,Chabahil,2019,3.8,1,0,true,false
+17,Curry Pot Mahendrapul,Indian,Pokhara,Mahendrapul,2018,3.6,2,0,true,false
+18,Sel Roti Pasal Thamel,Bakery,Kathmandu,Thamel,2023,3.8,2,0,true,true
+19,Jhol Momo House Kalanki,Momo,Kathmandu,Kalanki,2022,4.3,2,50,true,false
+20,Tandoor Nights Koteshwor,Indian,Kathmandu,Koteshwor,2023,4.1,2,50,true,false
+21,Crust Corner Kalanki,Pizza,Kathmandu,Kalanki,2019,4.2,2,0,true,false
+22,Crust Corner Pulchowk,Pizza,Lalitpur,Pulchowk,2020,4.1,2,50,true,false
+23,Tukuche Bhojanalaya Thimi,Thakali,Bhaktapur,Thimi,2011,4.2,2,30,true,false
+24,Mustang Thakali Pulchowk,Thakali,Lalitpur,Pulchowk,2017,4.3,3,50,true,false
+25,Mustang Thakali Sauraha,Thakali,Chitwan,Sauraha,2024,3.8,3,0,true,true
+26,Bara Pasal Suryabinayak,Newari,Bhaktapur,Suryabinayak,2022,3.3,1,50,true,false
+27,Dragon Kitchen Main Road,Chinese,Biratnagar,Main Road,2012,4.2,3,80,true,false
+28,Burger Bros Main Road,Burger,Biratnagar,Main Road,2021,4.3,3,50,true,false
+29,Noodle Box Chabahil,Chinese,Kathmandu,Chabahil,2025,4.1,1,30,true,false
+30,Himali Thakali Thamel,Thakali,Kathmandu,Thamel,2024,3.7,3,50,true,true
+31,Oven Story Kamalbinayak,Pizza,Bhaktapur,Kamalbinayak,2023,4.2,3,30,true,false
+32,Momo Magic Baneshwor,Momo,Kathmandu,Baneshwor,2011,3.3,2,50,true,false
+33,Momo Hub Lakeside,Momo,Pokhara,Lakeside,2008,4.9,3,50,true,false
+34,Chowmein Chautari Satdobato,Chinese,Lalitpur,Satdobato,2020,3.7,1,0,true,false
+35,Cheesy Bites Prithvi Chowk,Pizza,Pokhara,Prithvi Chowk,2024,3.3,2,50,true,false
+36,Dabali Bhoj Lakeside,Newari,Pokhara,Lakeside,2022,4.4,3,80,true,false
+37,Seoul Bites Prithvi Chowk,Korean,Pokhara,Prithvi Chowk,2022,4.3,2,50,true,false
+38,Chowmein Chautari Thamel,Chinese,Kathmandu,Thamel,2026,3.8,2,0,true,false
+39,Samay Baji Ghar Kalanki,Newari,Kathmandu,Kalanki,2014,3.7,2,50,true,false
+40,Seoul Bites Thamel,Korean,Kathmandu,Thamel,2026,4.4,2,50,false,false
+41,Dumpling Dai Koteshwor,Momo,Kathmandu,Koteshwor,2018,3.5,2,30,true,false
+42,Chowmein Chautari Bagar,Chinese,Pokhara,Bagar,2020,4.8,1,50,true,false
+43,Masala Darbar Maharajgunj,Indian,Kathmandu,Maharajgunj,2021,4.1,2,50,true,false
+44,Tandoor Nights Imadol,Indian,Lalitpur,Imadol,2018,4.5,2,50,true,false
+45,Momo Ghar Kamalbinayak,Momo,Bhaktapur,Kamalbinayak,2023,4.3,1,0,true,false
+46,Momo Ghar Lakeside,Momo,Pokhara,Lakeside,2024,4.5,1,30,true,false
+47,Biryani House Thimi,Indian,Bhaktapur,Thimi,2026,4.4,2,80,true,false
+48,Momo Hub Thimi,Momo,Bhaktapur,Thimi,2023,4.0,2,30,true,false
+49,Burger Shack Kupondole,Burger,Lalitpur,Kupondole,2026,3.9,3,80,true,false
+50,Curry Pot Suryabinayak,Indian,Bhaktapur,Suryabinayak,2019,4.2,2,50,true,false
+51,Jhol Momo House Bargachhi,Momo,Biratnagar,Bargachhi,2023,4.2,1,50,true,false
+52,Wok and Roll Baneshwor,Chinese,Kathmandu,Baneshwor,2021,4.4,1,0,true,false
+53,Masala Darbar Milanchowk,Indian,Butwal,Milanchowk,2023,4.4,2,50,true,false
+54,Dumpling Dai Narayangarh,Momo,Chitwan,Narayangarh,2018,3.7,1,50,false,false
+55,Momo Magic Budhanilkantha,Momo,Kathmandu,Budhanilkantha,2018,4.6,1,50,true,false
+56,Wok and Roll Rani,Chinese,Biratnagar,Rani,2022,4.0,2,30,false,false
+57,Momo Hub BP Chowk,Momo,Dharan,BP Chowk,2017,4.2,2,50,true,false
+58,Tandoor Nights Kamalbinayak,Indian,Bhaktapur,Kamalbinayak,2022,4.9,3,50,true,false
+59,Bara Pasal Koteshwor,Newari,Kathmandu,Koteshwor,2009,4.8,1,50,true,false
+60,Momo Mandir Baneshwor,Momo,Kathmandu,Baneshwor,2018,4.1,1,50,true,false
+61,Dumpling Dai Prithvi Chowk,Momo,Pokhara,Prithvi Chowk,2021,4.2,1,50,true,false
+62,Ramen Ramen Budhanilkantha,Korean,Kathmandu,Budhanilkantha,2011,4.6,2,80,true,true
+63,Jomsom Kitchen Koteshwor,Thakali,Kathmandu,Koteshwor,2022,3.6,3,80,true,false
+64,Khaja Ghar Bargachhi,Newari,Biratnagar,Bargachhi,2025,3.6,1,80,true,false
+65,Dragon Kitchen Koteshwor,Chinese,Kathmandu,Koteshwor,2024,4.0,1,30,false,false
+66,Pizza Corner Bargachhi,Pizza,Biratnagar,Bargachhi,2026,4.1,3,80,true,false
+67,Bara Pasal Pulchowk,Newari,Lalitpur,Pulchowk,2025,4.1,2,50,true,false
+68,Bun Junction Chabahil,Burger,Kathmandu,Chabahil,2022,4.9,3,30,true,false
+69,Burger Shack Bhanu Chowk,Burger,Dharan,Bhanu Chowk,2023,4.4,2,0,true,false
+70,Jomsom Kitchen Thimi,Thakali,Bhaktapur,Thimi,2022,4.2,2,80,true,true
+71,Sel Roti Pasal Golpark,Bakery,Butwal,Golpark,2024,4.1,1,30,true,true
+72,Momo Mandir Kirtipur,Momo,Kathmandu,Kirtipur,2024,3.9,3,0,true,false
+73,Noodle Box Bargachhi,Chinese,Biratnagar,Bargachhi,2012,4.3,2,30,true,false
+74,Himali Thakali Kirtipur,Thakali,Kathmandu,Kirtipur,2019,4.0,2,50,true,false
+75,Momo Mandir Jawalakhel,Momo,Lalitpur,Jawalakhel,2026,4.9,1,0,true,false
+76,Sweet Oven Bagar,Bakery,Pokhara,Bagar,2019,3.7,1,50,true,true
+77,Yomari Ghar Pulchowk,Newari,Lalitpur,Pulchowk,2008,3.6,3,0,true,false
+78,Momo Magic Milanchowk,Momo,Butwal,Milanchowk,2020,4.5,1,50,true,false
+79,Seoul Bites Sauraha,Korean,Chitwan,Sauraha,2018,4.4,3,80,true,false
+80,Noodle Box Bharatpur,Chinese,Chitwan,Bharatpur,2020,4.1,3,50,true,false
+81,Dumpling Dai Bargachhi,Momo,Biratnagar,Bargachhi,2017,3.5,1,30,true,false
+82,Sel Roti Pasal Satdobato,Bakery,Lalitpur,Satdobato,2024,3.9,3,80,true,true
+83,Jhol Momo House Kirtipur,Momo,Kathmandu,Kirtipur,2014,3.3,2,30,true,false
+84,Momo Station Jawalakhel,Momo,Lalitpur,Jawalakhel,2023,4.1,2,80,false,true
+85,Momo Adda Satdobato,Momo,Lalitpur,Satdobato,2012,4.5,1,50,true,false
+86,Burger Bros Bharatpur,Burger,Chitwan,Bharatpur,2018,4.3,2,30,true,false
+87,Noodle Box Milanchowk,Chinese,Butwal,Milanchowk,2019,4.2,2,50,true,false
+88,Momo Adda Milanchowk,Momo,Butwal,Milanchowk,2026,4.2,1,30,true,false
+89,Ramen Ramen Thimi,Korean,Bhaktapur,Thimi,2026,4.1,2,80,true,false
+90,Chowmein Chautari Kalanki,Chinese,Kathmandu,Kalanki,2023,4.8,2,0,true,false
+91,Masala Darbar Golpark,Indian,Butwal,Golpark,2014,4.7,2,30,true,false
+92,Oven Story Koteshwor,Pizza,Kathmandu,Koteshwor,2024,4.8,2,30,true,false
+93,Burger Bros Chabahil,Burger,Kathmandu,Chabahil,2021,4.1,2,30,true,true
+94,Momo Ghar Main Road,Momo,Biratnagar,Main Road,2021,3.7,2,0,true,false
+95,Newari Bhoj Baneshwor,Newari,Kathmandu,Baneshwor,2015,4.0,1,50,true,false
+96,Morning Bakery Putali Line,Bakery,Dharan,Putali Line,2015,4.3,2,0,true,true
+97,Thakali Bhanchha Lakeside,Thakali,Pokhara,Lakeside,2022,4.3,2,30,true,false
+98,Sweet Oven Jawalakhel,Bakery,Lalitpur,Jawalakhel,2018,4.8,1,80,true,true
+99,Momo Station Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2025,4.5,1,0,true,true
+100,Momo Mandir Rani,Momo,Biratnagar,Rani,2015,4.0,2,80,true,false
+101,Seoul Bites Kirtipur,Korean,Kathmandu,Kirtipur,2009,4.0,2,0,true,false
+102,Momo Magic Thimi,Momo,Bhaktapur,Thimi,2022,3.6,1,50,true,false
+103,Samay Baji Ghar Baneshwor,Newari,Kathmandu,Baneshwor,2014,4.4,3,80,true,false
+104,Momo Mandir Kalanki,Momo,Kathmandu,Kalanki,2015,4.5,2,30,true,true
+105,Momo Ghar Imadol,Momo,Lalitpur,Imadol,2010,4.3,1,50,false,false
+106,Crust Corner Rani,Pizza,Biratnagar,Rani,2014,4.2,2,50,true,false
+107,Oven Story Thamel,Pizza,Kathmandu,Thamel,2023,4.5,1,50,true,false
+108,Jomsom Kitchen Bargachhi,Thakali,Biratnagar,Bargachhi,2015,3.9,1,0,true,false
+109,Biryani House Kalanki,Indian,Kathmandu,Kalanki,2011,4.4,3,80,true,false
+110,Pizza Corner Kalanki,Pizza,Kathmandu,Kalanki,2024,4.6,2,50,true,false
+111,Patty Point Golpark,Burger,Butwal,Golpark,2018,3.1,2,50,true,false
+112,Momo Mandir Pulchowk,Momo,Lalitpur,Pulchowk,2023,4.2,2,50,true,false
+113,Momo Ghar Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2023,4.4,1,0,true,false
+114,Slice House Kamalbinayak,Pizza,Bhaktapur,Kamalbinayak,2020,4.1,3,30,true,false
+115,Chowmein Chautari Mahendrapul,Chinese,Pokhara,Mahendrapul,2023,3.8,2,50,true,false
+116,Yomari Ghar Maharajgunj,Newari,Kathmandu,Maharajgunj,2010,4.0,1,80,true,false
+117,Seoul Bites Narayangarh,Korean,Chitwan,Narayangarh,2024,3.4,1,50,true,false
+118,Masala Darbar Thimi,Indian,Bhaktapur,Thimi,2024,3.7,2,0,false,false
+119,Noodle Box Rani,Chinese,Biratnagar,Rani,2021,4.5,2,80,true,false
+120,Samay Baji Ghar Mahendrapul,Newari,Pokhara,Mahendrapul,2018,4.9,2,50,false,true
+121,Sel Roti Pasal Pulchowk,Bakery,Lalitpur,Pulchowk,2023,4.3,1,50,true,true
+122,Slice House BP Chowk,Pizza,Dharan,BP Chowk,2012,3.5,2,50,true,false
+123,Jhol Momo House Baneshwor,Momo,Kathmandu,Baneshwor,2019,3.8,1,30,true,false
+124,Cheesy Bites Baneshwor,Pizza,Kathmandu,Baneshwor,2017,4.9,2,0,true,false
+125,Masala Darbar Jawalakhel,Indian,Lalitpur,Jawalakhel,2009,4.0,3,80,false,false
+126,Jhol Momo House Kupondole,Momo,Lalitpur,Kupondole,2016,4.0,2,30,true,false
+127,Crust Corner Narayangarh,Pizza,Chitwan,Narayangarh,2023,4.4,2,0,true,false
+128,Tukuche Bhojanalaya Prithvi Chowk,Thakali,Pokhara,Prithvi Chowk,2021,3.8,1,30,true,false
+129,Cheesy Bites Bagar,Pizza,Pokhara,Bagar,2022,4.2,3,50,true,false
+130,Tandoor Nights Narayangarh,Indian,Chitwan,Narayangarh,2024,3.6,3,50,true,false
+131,Momo Ghar Rani,Momo,Biratnagar,Rani,2021,4.1,1,80,false,false
+132,Thakali Bhanchha Baneshwor,Thakali,Kathmandu,Baneshwor,2026,4.6,2,50,true,false
+133,Kimchi Corner Kamalbinayak,Korean,Bhaktapur,Kamalbinayak,2023,4.0,3,50,true,false
+134,Curry Pot Lakeside,Indian,Pokhara,Lakeside,2015,3.8,1,80,true,false
+135,Sweet Oven Satdobato,Bakery,Lalitpur,Satdobato,2026,3.5,1,0,true,true
+136,Thakali Bhanchha Bharatpur,Thakali,Chitwan,Bharatpur,2020,3.9,2,50,true,false
+137,Cheesy Bites Bargachhi,Pizza,Biratnagar,Bargachhi,2012,4.3,1,30,true,false
+138,Pizza Corner Rani,Pizza,Biratnagar,Rani,2009,4.5,1,0,true,false
+139,Masala Darbar Lakeside,Indian,Pokhara,Lakeside,2009,3.8,2,50,true,false
+140,Newari Bhoj Thamel,Newari,Kathmandu,Thamel,2022,4.1,1,50,true,false
+141,Cheesy Bites Maharajgunj,Pizza,Kathmandu,Maharajgunj,2019,4.1,1,0,true,false
+142,Wok and Roll Kamalbinayak,Chinese,Bhaktapur,Kamalbinayak,2022,4.1,3,30,false,false
+143,Samay Baji Ghar Chabahil,Newari,Kathmandu,Chabahil,2020,3.7,1,80,true,false
+144,Tandoor Nights Chipledhunga,Indian,Pokhara,Chipledhunga,2020,4.3,2,30,true,false
+145,Jomsom Kitchen Maharajgunj,Thakali,Kathmandu,Maharajgunj,2024,3.7,3,0,true,false
+146,Burger Shack Milanchowk,Burger,Butwal,Milanchowk,2023,3.9,2,0,true,false
+147,Cake Studio Golpark,Bakery,Butwal,Golpark,2017,4.1,2,0,true,true
+148,Tandoor Nights Rani,Indian,Biratnagar,Rani,2010,4.6,1,30,true,false
+149,Samay Baji Ghar Traffic Chowk,Newari,Butwal,Traffic Chowk,2023,4.6,1,30,true,false
+150,Momo Ghar Kupondole,Momo,Lalitpur,Kupondole,2024,4.5,2,80,true,false
+151,Thakali Bhanchha Narayangarh,Thakali,Chitwan,Narayangarh,2008,3.9,2,80,true,false
+152,Cake Studio Bagar,Bakery,Pokhara,Bagar,2026,4.0,1,50,true,true
+153,Kalopani Thali Imadol,Thakali,Lalitpur,Imadol,2020,3.6,2,50,true,false
+154,Sweet Oven Kalanki,Bakery,Kathmandu,Kalanki,2018,4.3,2,80,true,true
+155,Momo Adda Chabahil,Momo,Kathmandu,Chabahil,2024,4.3,3,0,true,false
+156,Jhol Momo House Chabahil,Momo,Kathmandu,Chabahil,2021,4.4,2,30,true,false
+157,Mustang Thakali Rani,Thakali,Biratnagar,Rani,2010,3.6,3,0,true,false
+158,Sweet Oven Baneshwor,Bakery,Kathmandu,Baneshwor,2023,3.7,1,30,true,true
+159,Thakali Bhanchha Chipledhunga,Thakali,Pokhara,Chipledhunga,2015,4.5,3,30,true,false
+160,Thakali Bhanchha Rani,Thakali,Biratnagar,Rani,2026,3.4,1,50,true,false
+161,Sel Roti Pasal Milanchowk,Bakery,Butwal,Milanchowk,2022,3.1,1,0,true,true
+162,Cheesy Bites Traffic Chowk,Pizza,Butwal,Traffic Chowk,2012,4.5,2,50,true,false
+163,Morning Bakery BP Chowk,Bakery,Dharan,BP Chowk,2026,3.8,2,30,true,true
+164,Momo Ghar Chabahil,Momo,Kathmandu,Chabahil,2012,4.2,1,50,true,false
+165,Burger Shack Satdobato,Burger,Lalitpur,Satdobato,2025,4.6,3,50,true,false
+166,Dragon Kitchen Kirtipur,Chinese,Kathmandu,Kirtipur,2022,3.6,1,30,true,false
+167,Pizza Corner Golpark,Pizza,Butwal,Golpark,2018,4.1,2,0,true,false
+168,Khaja Ghar Baneshwor,Newari,Kathmandu,Baneshwor,2014,4.7,2,30,false,false
+169,Dumpling Dai Kirtipur,Momo,Kathmandu,Kirtipur,2018,3.8,2,80,true,false
+170,Crust Corner Jawalakhel,Pizza,Lalitpur,Jawalakhel,2011,3.6,2,80,true,false
+171,Momo Station Baneshwor,Momo,Kathmandu,Baneshwor,2013,4.7,1,80,false,false
+172,Bun Junction Main Road,Burger,Biratnagar,Main Road,2011,4.0,2,50,false,false
+173,Mustang Thakali Chipledhunga,Thakali,Pokhara,Chipledhunga,2013,3.8,3,30,true,false
+174,Curry Pot Chabahil,Indian,Kathmandu,Chabahil,2022,3.6,3,50,true,false
+175,Dumpling Dai Kamalbinayak,Momo,Bhaktapur,Kamalbinayak,2023,4.2,1,30,false,false
+176,Burger Bros Golpark,Burger,Butwal,Golpark,2017,3.2,3,0,true,false
+177,Tandoor Nights Bargachhi,Indian,Biratnagar,Bargachhi,2018,4.6,3,50,true,false
+178,Pizza Corner Kirtipur,Pizza,Kathmandu,Kirtipur,2015,3.6,2,0,true,true
+179,Noodle Box Main Road,Chinese,Biratnagar,Main Road,2024,3.9,2,50,true,false
+180,Himali Thakali Traffic Chowk,Thakali,Butwal,Traffic Chowk,2021,3.5,3,80,true,false
+181,Momo Ghar Bagar,Momo,Pokhara,Bagar,2024,3.4,1,50,true,false
+182,Pizza Corner Prithvi Chowk,Pizza,Pokhara,Prithvi Chowk,2024,3.4,2,30,true,false
+183,Momo Station Golpark,Momo,Butwal,Golpark,2019,4.6,1,30,true,false
+184,Momo Station Bharatpur,Momo,Chitwan,Bharatpur,2014,3.9,1,0,true,false
+185,Slice House Thamel,Pizza,Kathmandu,Thamel,2014,3.8,1,50,true,false
+186,Thakali Bhanchha BP Chowk,Thakali,Dharan,BP Chowk,2023,3.7,2,80,true,false
+187,Sel Roti Pasal Budhanilkantha,Bakery,Kathmandu,Budhanilkantha,2013,3.8,3,80,true,true
+188,Dragon Kitchen Kalanki,Chinese,Kathmandu,Kalanki,2023,4.2,1,30,true,false
+189,Crust Corner Main Road,Pizza,Biratnagar,Main Road,2021,3.9,2,50,true,true
+190,Jhol Momo House Imadol,Momo,Lalitpur,Imadol,2020,3.6,1,0,true,false
+191,Kimchi Corner Narayangarh,Korean,Chitwan,Narayangarh,2020,4.6,3,80,true,true
+192,Momo Ghar Koteshwor,Momo,Kathmandu,Koteshwor,2014,3.5,2,50,false,false
+193,Wok and Roll Kirtipur,Chinese,Kathmandu,Kirtipur,2021,4.2,1,80,true,false
+194,Yomari Ghar Main Road,Newari,Biratnagar,Main Road,2016,3.7,1,0,true,false
+195,Dragon Kitchen Thamel,Chinese,Kathmandu,Thamel,2019,4.4,2,30,false,false
+196,Chowmein Chautari Bharatpur,Chinese,Chitwan,Bharatpur,2011,3.4,2,0,true,false
+197,Burger Shack Mahendrapul,Burger,Pokhara,Mahendrapul,2023,4.0,2,50,true,false
+198,Wok and Roll Kalanki,Chinese,Kathmandu,Kalanki,2020,4.1,3,0,true,false
+199,Pizza Corner Baneshwor,Pizza,Kathmandu,Baneshwor,2015,3.9,3,50,true,false
+200,Dabali Bhoj Chipledhunga,Newari,Pokhara,Chipledhunga,2021,3.8,1,50,true,false
+201,Burger Bros BP Chowk,Burger,Dharan,BP Chowk,2024,3.6,1,0,true,false
+202,Ramen Ramen Bagar,Korean,Pokhara,Bagar,2021,4.3,2,50,true,false
+203,Momo Ghar BP Chowk,Momo,Dharan,BP Chowk,2025,4.9,2,50,false,false
+204,Momo Adda Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2017,4.5,1,0,true,false
+205,Burger Bros Koteshwor,Burger,Kathmandu,Koteshwor,2022,3.5,1,0,true,false
+206,Momo Adda Jawalakhel,Momo,Lalitpur,Jawalakhel,2026,4.1,2,80,true,false
+207,Newari Bhoj Kalanki,Newari,Kathmandu,Kalanki,2024,4.4,1,30,true,false
+208,Chowmein Chautari Prithvi Chowk,Chinese,Pokhara,Prithvi Chowk,2022,3.8,1,50,false,false
+209,Momo Hub Satdobato,Momo,Lalitpur,Satdobato,2024,4.1,1,30,true,false
+210,Biryani House Baneshwor,Indian,Kathmandu,Baneshwor,2013,4.2,3,50,true,false
+211,Tukuche Bhojanalaya BP Chowk,Thakali,Dharan,BP Chowk,2025,3.7,1,50,true,false
+212,Chowmein Chautari Golpark,Chinese,Butwal,Golpark,2020,4.2,2,50,true,false
+213,Newari Bhoj BP Chowk,Newari,Dharan,BP Chowk,2020,4.2,2,50,true,false
+214,Chowmein Chautari Baneshwor,Chinese,Kathmandu,Baneshwor,2015,4.1,2,0,true,false
+215,Dragon Kitchen Bargachhi,Chinese,Biratnagar,Bargachhi,2024,4.5,1,0,true,false
+216,Momo Ghar Suryabinayak,Momo,Bhaktapur,Suryabinayak,2014,3.4,1,30,true,false
+217,Jhol Momo House Budhanilkantha,Momo,Kathmandu,Budhanilkantha,2022,3.9,3,80,true,false
+218,Momo Ghar Thimi,Momo,Bhaktapur,Thimi,2020,3.9,1,30,true,false
+219,Tukuche Bhojanalaya Chipledhunga,Thakali,Pokhara,Chipledhunga,2021,3.9,3,50,true,false
+220,Momo Station Mahendrapul,Momo,Pokhara,Mahendrapul,2019,4.1,1,80,true,false
+221,Momo Magic BP Chowk,Momo,Dharan,BP Chowk,2009,4.6,2,30,true,false
+222,Momo Station Milanchowk,Momo,Butwal,Milanchowk,2019,4.4,3,30,true,false
+223,Tukuche Bhojanalaya Main Road,Thakali,Biratnagar,Main Road,2018,4.1,1,0,true,false
+224,Bara Pasal Sauraha,Newari,Chitwan,Sauraha,2018,3.9,2,50,true,false
+225,Sweet Oven Kamalbinayak,Bakery,Bhaktapur,Kamalbinayak,2017,4.3,1,30,true,true
+226,Morning Bakery Bagar,Bakery,Pokhara,Bagar,2021,3.7,3,0,true,true
+227,Ramen Ramen Kupondole,Korean,Lalitpur,Kupondole,2023,4.2,1,0,true,false
+228,Jhol Momo House Satdobato,Momo,Lalitpur,Satdobato,2024,4.2,2,50,true,false
+229,Dragon Kitchen Maharajgunj,Chinese,Kathmandu,Maharajgunj,2022,4.7,1,80,true,false
+230,Momo Adda Baneshwor,Momo,Kathmandu,Baneshwor,2021,4.2,3,30,true,false
+231,Jhol Momo House Bharatpur,Momo,Chitwan,Bharatpur,2026,3.4,3,50,true,false
+232,Crust Corner Bhanu Chowk,Pizza,Dharan,Bhanu Chowk,2023,4.4,2,50,false,true
+233,Burger Shack Bharatpur,Burger,Chitwan,Bharatpur,2018,4.4,3,30,true,false
+234,Dragon Kitchen Thimi,Chinese,Bhaktapur,Thimi,2012,3.4,1,0,true,false
+235,Wok and Roll Mahendrapul,Chinese,Pokhara,Mahendrapul,2019,4.3,1,0,true,false
+236,Momo Hub Koteshwor,Momo,Kathmandu,Koteshwor,2024,4.3,1,0,true,false
+237,Dumpling Dai BP Chowk,Momo,Dharan,BP Chowk,2011,4.2,1,30,true,false
+238,Chowmein Chautari Kirtipur,Chinese,Kathmandu,Kirtipur,2017,3.7,3,50,false,false
+239,Thakali Bhanchha Traffic Chowk,Thakali,Butwal,Traffic Chowk,2025,4.6,2,30,true,true
+240,Noodle Box Suryabinayak,Chinese,Bhaktapur,Suryabinayak,2023,4.5,2,0,true,false
+241,Dabali Bhoj Milanchowk,Newari,Butwal,Milanchowk,2021,4.6,1,50,true,false
+242,Seoul Bites Suryabinayak,Korean,Bhaktapur,Suryabinayak,2010,3.9,2,50,true,false
+243,Momo Adda Kirtipur,Momo,Kathmandu,Kirtipur,2026,4.0,1,50,true,false
+244,Masala Darbar Main Road,Indian,Biratnagar,Main Road,2023,4.6,1,50,true,false
+245,Patty Point Mahendrapul,Burger,Pokhara,Mahendrapul,2018,3.5,2,50,true,false
+246,Curry Pot Traffic Chowk,Indian,Butwal,Traffic Chowk,2014,4.2,1,0,true,false
+247,Noodle Box Budhanilkantha,Chinese,Kathmandu,Budhanilkantha,2024,3.7,1,80,true,false
+248,Samay Baji Ghar BP Chowk,Newari,Dharan,BP Chowk,2017,4.1,1,50,true,false
+249,Momo Ghar Satdobato,Momo,Lalitpur,Satdobato,2024,3.5,3,50,true,false
+250,Slice House Prithvi Chowk,Pizza,Pokhara,Prithvi Chowk,2016,3.2,2,30,true,false
+251,Momo Magic Traffic Chowk,Momo,Butwal,Traffic Chowk,2019,3.6,2,80,true,false
+252,Chowmein Chautari Thimi,Chinese,Bhaktapur,Thimi,2017,3.9,2,50,true,false
+253,Newari Bhoj Golpark,Newari,Butwal,Golpark,2013,4.0,1,80,true,false
+254,Wok and Roll Narayangarh,Chinese,Chitwan,Narayangarh,2013,4.3,2,50,true,false
+255,Momo Hub Budhanilkantha,Momo,Kathmandu,Budhanilkantha,2023,4.5,1,50,true,false
+256,Momo Mandir Imadol,Momo,Lalitpur,Imadol,2019,3.5,2,50,true,false
+257,Patty Point Suryabinayak,Burger,Bhaktapur,Suryabinayak,2025,3.8,2,80,true,false
+258,Momo Magic Narayangarh,Momo,Chitwan,Narayangarh,2021,4.9,3,30,true,false
+259,Noodle Box Kalanki,Chinese,Kathmandu,Kalanki,2026,3.6,1,50,true,false
+260,Jomsom Kitchen Lakeside,Thakali,Pokhara,Lakeside,2026,3.6,1,50,true,false
+261,Mustang Thakali Baneshwor,Thakali,Kathmandu,Baneshwor,2020,3.6,3,30,true,false
+262,Noodle Box BP Chowk,Chinese,Dharan,BP Chowk,2013,3.9,2,80,true,false
+263,Momo Mandir Koteshwor,Momo,Kathmandu,Koteshwor,2011,3.6,2,30,false,false
+264,Momo Mandir Bharatpur,Momo,Chitwan,Bharatpur,2014,3.7,1,50,false,false
+265,Curry Pot Main Road,Indian,Biratnagar,Main Road,2022,4.2,3,80,true,false
+266,Jomsom Kitchen Bhanu Chowk,Thakali,Dharan,Bhanu Chowk,2019,4.1,2,80,true,false
+267,Cake Studio Koteshwor,Bakery,Kathmandu,Koteshwor,2018,4.6,2,50,true,true
+268,Chowmein Chautari Bhanu Chowk,Chinese,Dharan,Bhanu Chowk,2021,4.9,1,80,true,false
+269,Momo Magic Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2025,4.0,3,80,true,false
+270,Tukuche Bhojanalaya Budhanilkantha,Thakali,Kathmandu,Budhanilkantha,2023,3.7,2,0,true,false
+271,Momo Mandir Suryabinayak,Momo,Bhaktapur,Suryabinayak,2015,3.3,2,50,true,false
+272,Masala Darbar Kirtipur,Indian,Kathmandu,Kirtipur,2022,4.3,2,30,true,false
+273,Dumpling Dai Kalanki,Momo,Kathmandu,Kalanki,2014,4.2,1,50,false,false
+274,Bun Junction Kirtipur,Burger,Kathmandu,Kirtipur,2019,4.4,1,0,true,false
+275,Momo Station Kalanki,Momo,Kathmandu,Kalanki,2020,4.0,2,0,true,false
+276,Kimchi Corner Kupondole,Korean,Lalitpur,Kupondole,2024,4.5,2,50,true,false
+277,Kimchi Corner Bargachhi,Korean,Biratnagar,Bargachhi,2020,4.6,2,50,true,true
+278,Burger Bros Baneshwor,Burger,Kathmandu,Baneshwor,2014,4.3,3,50,true,false
+279,Burger Bros Kamalbinayak,Burger,Bhaktapur,Kamalbinayak,2018,4.0,2,30,true,false
+280,Dabali Bhoj Bharatpur,Newari,Chitwan,Bharatpur,2022,4.2,1,50,true,false
+281,Morning Bakery Sauraha,Bakery,Chitwan,Sauraha,2024,3.7,1,30,true,true
+282,Morning Bakery Bargachhi,Bakery,Biratnagar,Bargachhi,2010,4.9,2,50,true,true
+283,Curry Pot Thamel,Indian,Kathmandu,Thamel,2019,3.5,3,0,true,true
+284,Momo Magic Sauraha,Momo,Chitwan,Sauraha,2023,3.8,1,0,true,false
+285,Dragon Kitchen Chabahil,Chinese,Kathmandu,Chabahil,2012,4.1,1,0,true,false
+286,Dragon Kitchen Suryabinayak,Chinese,Bhaktapur,Suryabinayak,2026,4.2,2,80,true,false
+287,Cheesy Bites Milanchowk,Pizza,Butwal,Milanchowk,2021,4.5,3,50,true,false
+288,Dragon Kitchen BP Chowk,Chinese,Dharan,BP Chowk,2019,4.4,1,50,true,false
+289,Samay Baji Ghar Putali Line,Newari,Dharan,Putali Line,2024,3.9,1,30,true,false
+290,Momo Station Thimi,Momo,Bhaktapur,Thimi,2019,3.8,2,0,true,false
+291,Chowmein Chautari Suryabinayak,Chinese,Bhaktapur,Suryabinayak,2018,3.5,2,0,true,false
+292,Momo Hub Putali Line,Momo,Dharan,Putali Line,2019,3.8,2,30,true,false
+293,Khaja Ghar Bagar,Newari,Pokhara,Bagar,2013,3.7,2,80,false,false
+294,Seoul Bites BP Chowk,Korean,Dharan,BP Chowk,2023,4.0,2,80,true,false
+295,Tandoor Nights Kupondole,Indian,Lalitpur,Kupondole,2020,3.5,2,80,true,false
+296,Slice House Kirtipur,Pizza,Kathmandu,Kirtipur,2017,4.0,3,50,true,false
+297,Burger Bros Thamel,Burger,Kathmandu,Thamel,2021,4.9,2,0,true,false
+298,Momo Hub Baneshwor,Momo,Kathmandu,Baneshwor,2024,3.8,1,0,true,false
+299,Jomsom Kitchen Bharatpur,Thakali,Chitwan,Bharatpur,2022,4.9,2,80,true,false
+300,Jomsom Kitchen Imadol,Thakali,Lalitpur,Imadol,2022,3.4,2,0,true,false
+301,Cheesy Bites BP Chowk,Pizza,Dharan,BP Chowk,2026,3.8,2,50,false,false
+302,Dragon Kitchen Pulchowk,Chinese,Lalitpur,Pulchowk,2021,2.8,1,50,true,false
+303,Chowmein Chautari Chabahil,Chinese,Kathmandu,Chabahil,2020,4.5,1,30,true,false
+304,Pizza Corner Chabahil,Pizza,Kathmandu,Chabahil,2017,4.2,2,0,true,true
+305,Noodle Box Satdobato,Chinese,Lalitpur,Satdobato,2021,3.1,1,30,true,false
+306,Momo Mandir Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2021,4.1,1,80,true,false
+307,Biryani House Pulchowk,Indian,Lalitpur,Pulchowk,2024,3.9,2,0,true,true
+308,Ramen Ramen Traffic Chowk,Korean,Butwal,Traffic Chowk,2024,3.9,2,50,true,false
+309,Jhol Momo House Rani,Momo,Biratnagar,Rani,2023,3.7,1,0,false,false
+310,Dabali Bhoj Narayangarh,Newari,Chitwan,Narayangarh,2020,4.2,1,0,true,true
+311,Burger Shack Thimi,Burger,Bhaktapur,Thimi,2013,4.1,1,80,true,false
+312,Patty Point Bargachhi,Burger,Biratnagar,Bargachhi,2018,3.8,3,0,true,false
+313,Crust Corner Sauraha,Pizza,Chitwan,Sauraha,2021,3.7,1,80,true,false
+314,Ramen Ramen Rani,Korean,Biratnagar,Rani,2022,3.6,2,0,true,false
+315,Kalopani Thali Suryabinayak,Thakali,Bhaktapur,Suryabinayak,2021,3.8,2,80,false,false
+316,Jomsom Kitchen Rani,Thakali,Biratnagar,Rani,2017,4.0,2,50,true,false
+317,Momo Mandir Maharajgunj,Momo,Kathmandu,Maharajgunj,2023,4.2,3,50,true,false
+318,Sweet Oven Putali Line,Bakery,Dharan,Putali Line,2023,4.0,1,50,true,true
+319,Ramen Ramen Imadol,Korean,Lalitpur,Imadol,2014,3.6,2,50,true,true
+320,Cake Studio Narayangarh,Bakery,Chitwan,Narayangarh,2021,3.7,1,50,true,true
+321,Chowmein Chautari Jawalakhel,Chinese,Lalitpur,Jawalakhel,2019,4.8,1,50,true,false
+322,Momo Magic Imadol,Momo,Lalitpur,Imadol,2025,3.8,3,30,true,false
+323,Patty Point Bharatpur,Burger,Chitwan,Bharatpur,2023,4.3,1,50,true,false
+324,Newari Bhoj Putali Line,Newari,Dharan,Putali Line,2018,3.7,1,30,false,false
+325,Momo Ghar Jawalakhel,Momo,Lalitpur,Jawalakhel,2024,3.9,1,0,true,false
+326,Newari Bhoj Milanchowk,Newari,Butwal,Milanchowk,2025,4.4,1,50,true,false
+327,Samay Baji Ghar Main Road,Newari,Biratnagar,Main Road,2020,4.3,2,80,true,false
+328,Kimchi Corner Budhanilkantha,Korean,Kathmandu,Budhanilkantha,2018,3.8,1,30,true,false
+329,Slice House Jawalakhel,Pizza,Lalitpur,Jawalakhel,2021,3.8,2,0,true,false
+330,Ramen Ramen Pulchowk,Korean,Lalitpur,Pulchowk,2023,3.8,1,80,true,false
+331,Ramen Ramen Chipledhunga,Korean,Pokhara,Chipledhunga,2021,3.7,2,80,true,false
+332,Crust Corner Bharatpur,Pizza,Chitwan,Bharatpur,2013,4.2,3,0,true,false
+333,Curry Pot Budhanilkantha,Indian,Kathmandu,Budhanilkantha,2025,3.7,2,0,true,false
+334,Oven Story Chabahil,Pizza,Kathmandu,Chabahil,2020,3.9,2,50,true,false
+335,Momo Adda Suryabinayak,Momo,Bhaktapur,Suryabinayak,2024,3.7,1,30,false,false
+336,Bun Junction Lakeside,Burger,Pokhara,Lakeside,2023,3.0,1,80,true,true
+337,Curry Pot Putali Line,Indian,Dharan,Putali Line,2024,3.8,2,0,true,false
+338,Dumpling Dai Satdobato,Momo,Lalitpur,Satdobato,2023,3.4,2,30,true,false
+339,Cheesy Bites Mahendrapul,Pizza,Pokhara,Mahendrapul,2016,4.2,1,50,true,false
+340,Yomari Ghar Putali Line,Newari,Dharan,Putali Line,2024,4.3,2,50,false,false
+341,Burger Shack Narayangarh,Burger,Chitwan,Narayangarh,2015,4.5,3,0,true,true
+342,Bara Pasal Bagar,Newari,Pokhara,Bagar,2025,3.8,1,0,true,false
+343,Burger Bros Chipledhunga,Burger,Pokhara,Chipledhunga,2024,3.9,3,30,true,false
+344,Momo Hub Bhanu Chowk,Momo,Dharan,Bhanu Chowk,2025,3.2,2,30,true,false
+345,Kimchi Corner Bagar,Korean,Pokhara,Bagar,2013,4.4,2,0,true,false
+346,Momo Ghar Bharatpur,Momo,Chitwan,Bharatpur,2013,4.1,1,30,true,false
+347,Momo Magic Koteshwor,Momo,Kathmandu,Koteshwor,2023,3.9,1,30,true,false
+348,Samay Baji Ghar Golpark,Newari,Butwal,Golpark,2023,4.2,1,50,true,false
+349,Sweet Oven Koteshwor,Bakery,Kathmandu,Koteshwor,2016,4.3,1,80,true,true
+350,Biryani House Rani,Indian,Biratnagar,Rani,2023,3.7,2,80,true,false
+351,Oven Story Imadol,Pizza,Lalitpur,Imadol,2022,4.3,2,0,true,false
+352,Patty Point Narayangarh,Burger,Chitwan,Narayangarh,2024,4.3,3,80,false,false
+353,Thakali Bhanchha Kirtipur,Thakali,Kathmandu,Kirtipur,2020,4.1,2,50,true,false
+354,Noodle Box Prithvi Chowk,Chinese,Pokhara,Prithvi Chowk,2017,4.2,3,50,true,false
+355,Masala Darbar Baneshwor,Indian,Kathmandu,Baneshwor,2016,4.0,2,50,false,false
+356,Patty Point Jawalakhel,Burger,Lalitpur,Jawalakhel,2024,4.3,1,50,true,false
+357,Morning Bakery Satdobato,Bakery,Lalitpur,Satdobato,2013,3.6,2,0,true,true
+358,Dabali Bhoj Imadol,Newari,Lalitpur,Imadol,2008,4.8,3,80,true,false
+359,Momo Hub Thamel,Momo,Kathmandu,Thamel,2012,3.7,1,30,true,false
+360,Patty Point Milanchowk,Burger,Butwal,Milanchowk,2009,4.6,3,30,true,false
+361,Momo Hub Sauraha,Momo,Chitwan,Sauraha,2020,3.9,2,80,true,false
+362,Momo Magic Satdobato,Momo,Lalitpur,Satdobato,2011,4.0,1,30,true,false
+363,Pizza Corner Chipledhunga,Pizza,Pokhara,Chipledhunga,2018,4.8,3,50,true,false
+364,Burger Bros Narayangarh,Burger,Chitwan,Narayangarh,2018,3.8,3,50,true,false
+365,Momo Magic Bharatpur,Momo,Chitwan,Bharatpur,2014,3.6,1,0,true,false
+366,Ramen Ramen Prithvi Chowk,Korean,Pokhara,Prithvi Chowk,2018,4.1,2,50,true,false
+367,Dabali Bhoj Baneshwor,Newari,Kathmandu,Baneshwor,2015,4.5,2,50,true,false
+368,Yomari Ghar Jawalakhel,Newari,Lalitpur,Jawalakhel,2020,4.8,2,50,true,false
+369,Oven Story Thimi,Pizza,Bhaktapur,Thimi,2009,4.2,2,30,true,false
+370,Wok and Roll Imadol,Chinese,Lalitpur,Imadol,2019,4.4,1,80,true,false
+371,Cake Studio Traffic Chowk,Bakery,Butwal,Traffic Chowk,2015,3.5,2,30,true,true
+372,Himali Thakali Kalanki,Thakali,Kathmandu,Kalanki,2022,3.7,3,80,true,false
+373,Momo Magic Maharajgunj,Momo,Kathmandu,Maharajgunj,2025,3.7,1,50,true,false
+374,Bara Pasal Narayangarh,Newari,Chitwan,Narayangarh,2012,4.2,1,30,true,false
+375,Curry Pot Bharatpur,Indian,Chitwan,Bharatpur,2022,4.5,1,80,true,false
+376,Dabali Bhoj Sauraha,Newari,Chitwan,Sauraha,2020,4.0,1,50,true,false
+377,Slice House Sauraha,Pizza,Chitwan,Sauraha,2024,4.1,2,80,true,false
+378,Samay Baji Ghar Kirtipur,Newari,Kathmandu,Kirtipur,2025,3.3,2,0,false,false
+379,Dragon Kitchen Golpark,Chinese,Butwal,Golpark,2019,4.6,1,30,true,false
+380,Masala Darbar Kupondole,Indian,Lalitpur,Kupondole,2009,3.7,3,80,true,false
+381,Sweet Oven Thimi,Bakery,Bhaktapur,Thimi,2014,3.6,1,50,true,true
+382,Mustang Thakali Chabahil,Thakali,Kathmandu,Chabahil,2008,4.2,1,50,true,false
+383,Samay Baji Ghar Lakeside,Newari,Pokhara,Lakeside,2021,3.3,2,30,true,false
+384,Dabali Bhoj Traffic Chowk,Newari,Butwal,Traffic Chowk,2022,4.6,2,0,true,false
+385,Ramen Ramen Main Road,Korean,Biratnagar,Main Road,2021,3.3,3,50,true,false
+386,Tandoor Nights Thamel,Indian,Kathmandu,Thamel,2021,4.4,2,50,true,false
+387,Mustang Thakali Budhanilkantha,Thakali,Kathmandu,Budhanilkantha,2024,3.3,3,80,false,false
+388,Thakali Bhanchha Suryabinayak,Thakali,Bhaktapur,Suryabinayak,2016,3.8,2,0,true,false
+389,Curry Pot Pulchowk,Indian,Lalitpur,Pulchowk,2023,4.5,2,50,true,false
+390,Burger Shack Chabahil,Burger,Kathmandu,Chabahil,2020,3.9,3,50,true,false
+391,Oven Story Sauraha,Pizza,Chitwan,Sauraha,2023,3.8,3,80,false,false
+392,Yomari Ghar Chabahil,Newari,Kathmandu,Chabahil,2018,4.3,1,80,true,true
+393,Samay Baji Ghar Maharajgunj,Newari,Kathmandu,Maharajgunj,2024,4.0,1,0,true,false
+394,Noodle Box Sauraha,Chinese,Chitwan,Sauraha,2021,3.9,2,50,true,false
+395,Noodle Box Bagar,Chinese,Pokhara,Bagar,2008,4.1,2,50,true,false
+396,Noodle Box Baneshwor,Chinese,Kathmandu,Baneshwor,2025,4.2,2,30,true,false
+397,Chowmein Chautari Kamalbinayak,Chinese,Bhaktapur,Kamalbinayak,2018,4.4,1,50,true,false
+398,Kalopani Thali Bhanu Chowk,Thakali,Dharan,Bhanu Chowk,2016,3.8,1,0,true,false
+399,Momo Ghar Baneshwor,Momo,Kathmandu,Baneshwor,2012,3.8,3,50,true,false
+400,Sweet Oven Main Road,Bakery,Biratnagar,Main Road,2012,3.6,2,80,true,true

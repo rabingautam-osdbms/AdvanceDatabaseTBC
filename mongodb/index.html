@@ -1125,8 +1125,7 @@ db.students.insertMany([ { name: "A" }, { name: "B" } ])
 // R = Read
 db.students.find()                          // all
 db.students.find({ city: "Pokhara" })       // some
-db.students.find({ age: { $gt: 22 } })
-  .sort({ age: -1 }).limit(3)
+db.students.find({ age: { $gt: 22 } }).sort({ age: -1 }).limit(3)
 db.students.countDocuments()
 
 // U = Update
@@ -1137,7 +1136,8 @@ db.students.updateOne({ name: "Asha Rai" },
 db.students.deleteOne({ name: "Asha Rai" })</code></pre></div>
     <div>
       <div class="icard pc"><h4>🧠 Remember</h4><ul class="chk" style="margin-top:4px"><li><b>JSON</b>: names in "double quotes", <span class="mono">{ }</span> = one thing, <span class="mono">[ ]</span> = a list</li><li><b>BSON</b>: JSON packed for the computer</li><li>Database → <b>collection</b> → <b>document</b> → field</li><li>The <b>server</b> must be running before Compass can connect</li><li>Count before you delete: <b>no undo</b></li></ul></div>
-      <a class="jump" href="class2.html" style="margin-top:14px"><b>📚 Class 2 →</b>SQL vs NoSQL, importing 100,000 food orders, reports and speed</a>
+      <a class="jump" href="class2.html" style="margin-top:14px"><b>📚 Class 2 →</b>Six big CSV files: create, import, CRUD and 30+ questions</a>
+      <a class="jump" href="class2.html#/js" style="margin-top:9px"><b>📜 Run a .js file →</b>All commands of today are in students_crud.js. See how to run it on Windows and Mac</a>
       <p class="big" style="font-size:38px;font-family:var(--display);font-weight:800;margin:18px 0 4px">Thank you! <span class="grad mg">Dhanyabad</span> 🍃</p>
       <p style="font-size:16px;color:var(--ink-dim)">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em></p>
     </div>

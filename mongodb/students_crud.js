@@ -1,8 +1,9 @@
 // Class 1 · every command from the slides, in order.
 // In Compass click "Open MongoDB shell", then paste one command at a time.
+// Or run the whole file in a terminal:  mongosh < students_crud.js
 
 // ---- Start
-use college
+use("college")      // in a file, write use with brackets and quotes
 
 // ---- C = Create
 db.students.insertOne({
